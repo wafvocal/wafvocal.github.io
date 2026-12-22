@@ -1005,6 +1005,7 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .act-day-p i { background: var(--muted); }
 .act-day-n { color: var(--muted); font: 500 12px/1 var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .act-day-l li { grid-template-columns: minmax(0, 1fr) auto; } .act-day-l i { grid-column: 1 / -1; grid-row: 2; } }
+
 /* v32: Projects stack on wide screens: each card sticks under the toolbar and the next one slides over it;
    the covered card settles back a little (site.js sets --sink). Off on phones and for reduced motion. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
@@ -1024,6 +1025,7 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .odo span { font-size: inherit; font-weight: inherit; font-family: inherit; color: inherit; margin: 0; padding: 0; letter-spacing: inherit; }
 .odo > span { display: inline-block; height: 1.15em; line-height: 1.15em; }
 .odo .odo-s { display: block; }
+
 /* Footer: two aligned rows, the same three columns; the second row is the build line. */
 .colophon { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--s6); row-gap: var(--s3); }
 .colophon > :nth-child(3n+2) { justify-self: center; text-align: center; }

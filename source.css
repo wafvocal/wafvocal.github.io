@@ -169,6 +169,7 @@
 .reader-stage img { max-width: none; max-height: none; height: auto; }
 .reader-stage.scrolls img { display: inline-block; margin: 0 auto; }
 .reader-bot[hidden] { display: none; }
+
 /* v32: the notebook's side column holds the section list and, at its foot, the map key, which sits on the
    same line as the "01 / 14" caption. The caption has room above it on every block. */
 .fsrc .src-view > .src-cap { margin-top: var(--s5); }

@@ -475,6 +475,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   }, { threshold: 0.05 });
   [cover, contact].forEach(t => t && (seen.set(t, true), io.observe(t)));
 })();
+
 /* Leadership and volunteering: pick the column split at which the two stacked leadership cards and the
    volunteer card have the same natural height, so neither side is left with empty space. */
 (() => {
@@ -500,6 +501,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   addEventListener('load', fit);
   if (document.fonts) document.fonts.ready.then(fit);
 })();
+
 /* Homepage: the toolbar names the section being read, with its place in the page ("04 / 08 Timeline"). */
 (() => {
   const crumb = document.getElementById('crumb');
@@ -519,6 +521,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   };
   addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
 })();
+
 /* Local time in Manila beside "Based in", with a dot that is filled during the day and hollow at night. */
 (() => {
   const els = document.querySelectorAll('time.mnl'); if (!els.length) return;
@@ -530,6 +533,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   };
   tick(); setInterval(tick, 20000);
 })();
+
 /* Build log: select a day to list the public repositories worked on that day; the rest is counted as private work. */
 (() => {
   const data = document.getElementById('act-data'), panel = document.getElementById('act-day');
@@ -570,6 +574,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   // Start on the most recent active day.
   const all = document.querySelectorAll('.act-svg rect[data-d]'); if (all.length) show(all[all.length - 1]);
 })();
+
 /* Stacking project cards (wide screens, motion allowed): each card sinks as the next one covers it. */
 (() => {
   const ul = document.querySelector('.projects'); if (!ul) return;
@@ -594,6 +599,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   };
   mq.addEventListener('change', apply); apply();
 })();
+
 /* Odometer: digits of real totals roll into place once, the first time they come into view. */
 (() => {
   const els = document.querySelectorAll('.act-tot b, .ms-v');
