@@ -1256,3 +1256,11 @@ tr.sel .sk-dot { background: var(--accent); transform: scale(1.15); }
 }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+/* Phones: the matrix becomes the list of skills; choosing one shows its evidence below. */
+@media (max-width: 640px) {
+  .sk-m { min-width: 0; }
+  .sk-m thead, .sk-m tbody td { display: none; }
+  .sk-m tr > :first-child { width: auto; position: static; }
+  .sk-m tbody th { display: block; }
+  .sk-m tbody tr:first-child th { border-top: 0; }
+}
