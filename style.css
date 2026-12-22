@@ -879,7 +879,7 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 
 /* v31: Leadership and volunteering share one section: two leadership cards stacked on the left, the volunteer card
    as one tall card on the right. */
-.lv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr 1fr; column-gap: var(--s5); row-gap: var(--s4); }
+.lv { display: grid; grid-template-columns: minmax(0, var(--lv-a, 1fr)) minmax(0, var(--lv-b, 1fr)); grid-template-rows: auto auto auto; column-gap: var(--s5); row-gap: var(--s4); }
 .lv-grid { display: contents; }
 .lv-k { margin: 0; font: 500 12px/1 var(--font-mono); letter-spacing: 0.02em; color: var(--muted); display: flex; align-items: center; gap: var(--s3); }
 .lv-k::after { content: ""; flex: 1; height: 1px; background: var(--line); }
@@ -970,3 +970,6 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 @media print { .cv-fab { display: none; } }
 .lv .job-top { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--s4); row-gap: var(--s2); }
 .lv .job-top > div { flex: 1 1 200px; }
+.lv .job-top { flex-direction: column; }
+.lv .job-top > div { flex: none; }
+.lv .when { display: flex; text-align: left; flex-direction: row; flex-wrap: wrap; gap: 0 var(--s3); }
