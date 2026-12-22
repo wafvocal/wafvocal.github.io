@@ -1,0 +1,25 @@
+name: Build log
+# Rebuilds the GitHub heatmap on the homepage once a day from the public contribution calendar.
+on:
+  schedule:
+    - cron: "10 16 * * *"   # 00:10 Manila time
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the heatmap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/gen_activity.py
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet index.html; then echo "No change"; exit 0; fi
+          git config user.name "build-log bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Build log: daily refresh"
+          git push

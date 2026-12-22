@@ -366,23 +366,33 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   const h = document.querySelector('.home'); if (h) h.focus({ preventScroll: true });
 }));
 
-/* Greeting and name share one line on desktop: the name is as big as the height cap allows, the greeting fills the rest */
+/* Greeting and name share one line on desktop. The greeting is a dictionary entry whose top and bottom
+   sit on the name's cap line and baseline; together they fill the row, with the name capped at 17vh. */
 (() => {
   const row = document.querySelector('.name-row');
   if (!row) return;
   const h1 = row.querySelector('.wordmark'), hi = row.querySelector('.hello');
+  const capOf = () => {
+    const cs = getComputedStyle(h1), c = document.createElement('canvas').getContext('2d');
+    const st = parseFloat(cs.fontStretch) || 100;
+    const kw = st <= 56 ? 'ultra-condensed' : st <= 68 ? 'extra-condensed' : st <= 81 ? 'condensed' : st <= 93 ? 'semi-condensed' : 'normal';
+    c.font = `${cs.fontStyle} ${cs.fontWeight} ${kw} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = c.measureText('WELCH'), size = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || size;
+    const cap = m.actualBoundingBoxAscent, asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
+    return { cap, pad: (lh - (asc + desc)) / 2 + (asc - cap) };
+  };
   const fit = () => {
-    if (innerWidth <= 860) { h1.style.fontSize = hi.style.fontSize = ''; return; }
+    if (innerWidth <= 860) { h1.style.fontSize = ''; row.style.removeProperty('--cap'); row.style.removeProperty('--pad'); return; }
     const avail = row.clientWidth, gap = parseFloat(getComputedStyle(row).columnGap) || 16;
-    h1.style.fontSize = '100px'; hi.style.fontSize = '100px';
-    const nw = h1.scrollWidth, gw = hi.scrollWidth;
-    // One reading line: greeting, then name, on a shared baseline. The greeting is about a quarter of the name's size;
-    // the name takes what is left, up to the height cap, and the row's space-between keeps both ends flush.
-    let ns = (avail - gap) / (nw / 100 + 0.26 * gw / 100);
+    h1.style.fontSize = '100px';
+    let m = capOf(); row.style.setProperty('--cap', m.cap + 'px');
+    const nw = h1.scrollWidth, gw = hi.scrollWidth;          // both scale with the name size
+    let ns = (avail - gap) / ((nw + gw) / 100);
     ns = Math.min(ns, innerHeight * 0.17);
-    const gs = Math.max(16, Math.min(ns * 0.3, (avail - gap - nw / 100 * ns) / (gw / 100)));
     h1.style.fontSize = ns.toFixed(1) + 'px';
-    hi.style.fontSize = gs.toFixed(1) + 'px';
+    m = capOf();
+    row.style.setProperty('--cap', m.cap.toFixed(1) + 'px');
+    row.style.setProperty('--pad', m.pad.toFixed(1) + 'px');
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   addEventListener('resize', fit); fit();

@@ -757,3 +757,26 @@ svg.tr.tr-in text { opacity: 1; }
   .act-svg { min-width: 640px; }
   .act-tot { margin: 0; }
 }
+
+/* v26: gain over a baseline (lift chart) */
+.c-gain { fill: color-mix(in srgb, var(--accent) 45%, var(--context)); }
+
+/* v27: greeting as a dictionary entry between the name's cap line and baseline (sizes from --cap, set by site.js) */
+.name-row { align-items: flex-start; --cap: 100px; --pad: 10px; }
+.name-row .hello.dict { display: flex; flex-direction: column; justify-content: space-between; height: var(--cap); margin: var(--pad) 0 0; padding-left: calc(var(--cap) * 0.1); border-left: 2px solid var(--accent); white-space: nowrap; }
+.dict-w { font: 600 calc(var(--cap) * 0.3)/0.8 var(--font-sans); color: var(--accent); letter-spacing: -0.01em; }
+.dict-p { margin-left: 0.5em; font: 400 calc(var(--cap) * 0.12)/1 var(--font-mono); color: var(--muted); letter-spacing: 0; }
+.dict-d { font: 400 calc(var(--cap) * 0.11)/1.35 var(--font-mono); color: var(--ink-2); }
+.dict-d i { font-style: normal; color: var(--muted); }
+.dict-t { display: flex; align-items: center; gap: 0.5em; font: 500 calc(var(--cap) * 0.16)/1 var(--font-sans); color: var(--ink); }
+.dict-t svg { width: 2.4em; height: 0.75em; color: var(--muted); }
+@media (max-width: 860px) {
+  .name-row .hello.dict { --cap: 84px; height: auto; gap: 6px; margin: 0; padding-left: 10px; }
+  .dict-w { font-size: 26px; }
+  .dict-p { font-size: 12px; }
+  .dict-d { font-size: 12px; }
+  .dict-t { font-size: 15px; }
+}
+
+/* v27: one-line outcome per internship */
+.outcome { margin: var(--s4) 0 0; max-width: 62ch; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.45; color: var(--ink); text-wrap: pretty; }
