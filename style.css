@@ -1244,3 +1244,15 @@ tr.sel .sk-dot { background: var(--accent); transform: scale(1.15); }
 .pdf-btn svg { width: 14px; height: 14px; }
 .pdf-btn:hover { color: var(--ink); border-color: var(--muted); }
 .pdf-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* v32: page changes. Same-site links cross-fade with a short rise; a project's title travels from its card
+   (homepage or Next project) into the case page heading. Off for reduced motion and in browsers without support. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out 220ms var(--ease) both; }
+  ::view-transition-new(root) { animation: vt-in 380ms var(--ease) both; }
+  ::view-transition-group(*) { animation-duration: 460ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .progress-pin { view-transition-name: progress; }
+}
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }

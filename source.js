@@ -78,7 +78,24 @@
       reader.querySelector('.r-n').textContent = srcs.length > 1 ? `${pad(k + 1)} / ${pad(srcs.length)}` : ''; layout(); onMove && onMove(k);
     };
     const move = d => { k = Math.max(0, Math.min(srcs.length - 1, k + d)); show(); };
-    const close = () => { reader.hidden = true; document.removeEventListener('keydown', key); removeEventListener('resize', layout); document.documentElement.style.overflow = ''; document.body.style.overflow = ''; prev && prev.focus(); };
+    // The picture grows out of the slide or board it was opened from, and shrinks back into it on close.
+    const origin = (prev && prev.closest && prev.closest('.fsrc')) ? (prev.closest('.fsrc').querySelector('.deck img, .board img, .src-poster img') || prev) : prev;
+    const fly = back => {
+      const im = reader.querySelector('.reader-stage img');
+      if (still || !origin || !im || !im.animate) return Promise.resolve();
+      const a = origin.getBoundingClientRect(), b = im.getBoundingClientRect();
+      if (!a.width || !b.width) return Promise.resolve();
+      const from = { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, transformOrigin: '0 0', borderRadius: '8px' };
+      const to = { transform: 'none', transformOrigin: '0 0', borderRadius: '0px' };
+      const o = { duration: back ? 300 : 440, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'both' };
+      reader.animate([{ backgroundColor: 'transparent' }, { backgroundColor: getComputedStyle(reader).backgroundColor }], { duration: o.duration, direction: back ? 'reverse' : 'normal', fill: 'both' });
+      [...reader.children].filter(c => !c.classList.contains('reader-stage')).forEach(c => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: o.duration, direction: back ? 'reverse' : 'normal', fill: 'both' }));
+      // Never wait on an animation longer than it should take (a hidden tab can pause animations).
+      return Promise.race([im.animate(back ? [to, from] : [from, to], o).finished.catch(() => {}), new Promise(r => setTimeout(r, o.duration + 120))]);
+    };
+    let closing = false;
+    const close = () => { if (closing) return; closing = true; fly(true).then(() => { reader.getAnimations({ subtree: true }).forEach(a => a.cancel()); closing = false; shut(); }); };
+    const shut = () => { reader.hidden = true; document.removeEventListener('keydown', key); removeEventListener('resize', layout); document.documentElement.style.overflow = ''; document.body.style.overflow = ''; prev && prev.focus(); };
     const key = e => {
       if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' && !stage.classList.contains('scrolls')) move(1); else if (e.key === 'ArrowLeft' && !stage.classList.contains('scrolls')) move(-1);
       else if (e.key === '+' || e.key === '=') zoom(1); else if (e.key === '-') zoom(-1);
@@ -92,6 +109,8 @@
     reader.querySelector('.reader-bot').hidden = srcs.length < 2;
     reader.hidden = false; document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', key); addEventListener('resize', layout); show(); reader.querySelector('.r-x').focus();
+    const im0 = reader.querySelector('.reader-stage img');
+    (im0 && im0.decode ? im0.decode().catch(() => {}) : Promise.resolve()).then(() => requestAnimationFrame(() => fly(false)));
   };
 
   /* ---------- Slides ---------- */
