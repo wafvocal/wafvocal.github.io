@@ -19,6 +19,7 @@
   --fig: #f3f2ef;
   --context: #5d5d5d;
   --shadow-pop: 0 24px 64px rgb(0 0 0 / 0.45);
+  --shadow-sheet: 0 6px 18px rgb(0 0 0 / 0.28);
   --backdrop: rgb(0 0 0 / 0.55);
   --cap-shade: rgb(0 0 0 / 0.78);
   --white: #ffffff;
@@ -948,25 +949,34 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) { .cg-row, .cg-p, .cg-dot, .cg-merge, .cg-chip { transition: none; } }
 
-/* v31: Floating résumé button. Shows once the cover (which has its own link) is out of view, hides at Contact. */
-.cv-fab { position: fixed; right: max(var(--s4), env(safe-area-inset-right)); bottom: max(var(--s4), env(safe-area-inset-bottom)); z-index: 40;
-  display: inline-flex; align-items: center; gap: var(--s2); height: 44px; padding: 0 var(--s3) 0 var(--s2); border: 1px solid var(--line-2); border-radius: 999px;
-  background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  color: var(--ink); text-decoration: none; font: 500 14px/1 var(--font-sans); box-shadow: var(--shadow-pop);
-  transition: transform 260ms var(--ease), opacity 200ms var(--ease), border-color 160ms var(--ease); }
-.cv-fab[hidden] { display: inline-flex; opacity: 0; transform: translateY(12px); pointer-events: none; visibility: hidden; transition: transform 260ms var(--ease), opacity 200ms var(--ease), visibility 0s 260ms; }
-.cv-page { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); }
-.cv-page svg { width: 15px; height: 18px; overflow: visible; }
-.cv-sheet { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.4; stroke-linejoin: round; }
-.cv-fold { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-linejoin: round; }
-.cv-ln { stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 10; stroke-dashoffset: 0; }
+/* v32: Résumé button: a miniature of the real first page rises out of a tray in the corner. The contact
+   lines on the miniature are blurred, so the phone number and school email are unreadable. */
+.cv-fab { position: fixed; right: max(var(--s5), env(safe-area-inset-right)); bottom: 0; z-index: 40; display: flex; align-items: flex-end; gap: var(--s3);
+  color: var(--ink); text-decoration: none; transition: transform 320ms var(--ease), opacity 200ms var(--ease); }
+.cv-fab[hidden] { display: flex; opacity: 0; transform: translateY(40px); pointer-events: none; visibility: hidden; transition: transform 320ms var(--ease), opacity 200ms var(--ease), visibility 0s 320ms; }
+.cv-lab { display: inline-flex; align-items: center; gap: var(--s2); height: 36px; margin-bottom: var(--s4); padding: 0 var(--s3); border: 1px solid var(--line-2); border-radius: 999px;
+  background: color-mix(in oklab, var(--surface) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 14px/1 var(--font-sans);
+  transition: opacity 200ms var(--ease), transform 260ms var(--ease); }
 .cv-pdf { font: 600 11px/1 var(--font-mono); color: var(--muted); padding: 4px; border: 1px solid var(--line-2); border-radius: 4px; }
-.cv-fab:hover { border-color: var(--muted); }
-.cv-fab:hover .cv-ln { animation: cv-write 520ms var(--ease) both; }
-.cv-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@keyframes cv-write { from { stroke-dashoffset: 10; } to { stroke-dashoffset: 0; } }
-.cl-note { color: var(--muted); font-size: 13px; }
-@media (prefers-reduced-motion: reduce) { .cv-fab, .cv-fab[hidden] { transition: none; } .cv-fab:hover .cv-ln { animation: none; } }
+.cv-tray { position: relative; display: block; width: 104px; height: 64px; border: 1px solid var(--line-2); border-bottom: 0; border-radius: 14px 14px 0 0;
+  background: var(--surface-2); clip-path: inset(-160px -24px 0 -24px); box-shadow: var(--shadow-pop); }
+.cv-tray::after { content: ""; position: absolute; inset: auto 0 0; height: 22px; background: linear-gradient(transparent, var(--surface-2) 70%); }
+.cv-sheet { position: absolute; left: 12px; top: 12px; width: 80px; height: auto; border-radius: 3px; background: var(--white); box-shadow: var(--shadow-sheet);
+  transform-origin: 50% 100%; transition: transform 360ms var(--ease); }
+.cv-fab:hover .cv-sheet, .cv-fab:focus-visible .cv-sheet { transform: translateY(-46px) rotate(-3deg); }
+.cv-fab:hover .cv-lab, .cv-fab:focus-visible .cv-lab { border-color: var(--muted); }
+.cv-fab:focus-visible { outline: none; }
+.cv-fab:focus-visible .cv-tray { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 640px) { .cv-tray { width: 84px; height: 52px; } .cv-sheet { left: 10px; top: 10px; width: 64px; } .cv-lab { height: 32px; margin-bottom: var(--s3); font-size: 13px; } }
+/* Contact: the same page, larger, with its own lift */
+.cv-card { display: inline-flex; align-items: center; gap: var(--s4); text-decoration: none; color: var(--ink); }
+.cv-card img { width: 72px; height: auto; border-radius: 3px; background: var(--white); box-shadow: var(--shadow-sheet); transform: rotate(-2deg); transition: transform 300ms var(--ease); }
+.cv-card:hover img, .cv-card:focus-visible img { transform: rotate(0deg) translateY(-4px) scale(1.04); }
+.cv-card-t { display: flex; flex-direction: column; gap: 2px; }
+.cv-card-t b { font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+.cv-card:hover .cv-card-t b { text-decoration-color: currentColor; }
+.cv-card-t span { color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .cv-fab, .cv-fab[hidden], .cv-sheet, .cv-lab, .cv-card img { transition: none; } }
 @media print { .cv-fab { display: none; } }
 .lv .job-top { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--s4); row-gap: var(--s2); }
 .lv .job-top > div { flex: 1 1 200px; }
