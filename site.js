@@ -312,7 +312,7 @@ document.documentElement.classList.add("js");
       ind.style.opacity = '1';
       ind.style.transform = `translateX(${r.left - p.left}px) scaleX(${r.width / 100})`;
     }
-    const name = a && document.body.classList.contains('case-page') ? 'Case study' : a ? a.textContent : '';
+    const name = a && document.body.classList.contains('case-page') ? (document.body.dataset.short || 'Case study') : a ? a.textContent : '';
     if (crumb && name !== last && document.body.classList.contains('case-page')) {
       last = name; crumb.textContent = name;
       crumb.parentElement.classList.toggle('has', !!name);
