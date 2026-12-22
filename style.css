@@ -1421,3 +1421,10 @@ svg.fv-pic { width: min(1100px, 100%); height: auto; max-height: 100%; padding: 
 .case-body .cfig .frame > a { cursor: zoom-in; }
 @media (prefers-reduced-motion: reduce) { .fv, .fv-bar { transition: none; } }
 @media print { .fv { display: none; } }
+
+/* v36: case headings: one quick left-to-right wipe instead of word-by-word motion. */
+.js .case-head h1 .w { animation: none !important; opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .case-head h1 > span[aria-hidden] { display: inline-block; animation: h1wipe 450ms cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+}
+@keyframes h1wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
