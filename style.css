@@ -1026,15 +1026,16 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .odo > span { display: inline-block; height: 1.15em; line-height: 1.15em; }
 .odo .odo-s { display: block; }
 
-/* Footer: two aligned rows, the same three columns; the second row is the build line. */
-.colophon { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--s6); row-gap: var(--s3); }
-.colophon > :nth-child(3n+2) { justify-self: center; text-align: center; }
-.colophon > :nth-child(3n) { justify-self: end; text-align: right; }
-.colophon .cl-2 { color: var(--muted); opacity: 0.8; font-weight: 400; }
-.colophon a.cl-2 { color: var(--muted); text-underline-offset: 4px; }
-.colophon a.cl-2:hover { color: var(--ink); opacity: 1; }
-@media (max-width: 860px) {
-  .colophon { grid-template-columns: minmax(0, 1fr); }
-  .colophon > :nth-child(n) { justify-self: start; text-align: left; }
-  .colophon > :nth-child(4) { margin-top: var(--s3); }
-}
+/* Footer: grouped by meaning. Who this is (left), what this site is (middle), and one action (right). */
+.colophon { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; column-gap: var(--s7); row-gap: var(--s4); }
+.cl-g { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.cl-1 { color: var(--ink-2); }
+.cl-2 { color: var(--muted); font-weight: 400; }
+.cl-2 a { color: var(--muted); text-underline-offset: 4px; }
+.cl-2 a:hover { color: var(--ink); }
+.cl-top { display: inline-flex; align-items: center; gap: var(--s2); height: 40px; padding: 0 var(--s4); border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); text-decoration: none; }
+.cl-top svg { width: 14px; height: 14px; transition: transform 200ms var(--ease); }
+.cl-top:hover { color: var(--ink); border-color: var(--muted); text-decoration: none; }
+.cl-top:hover svg { transform: translateY(-2px); }
+@media (max-width: 860px) { .colophon { grid-template-columns: minmax(0, 1fr); } .cl-top { justify-self: start; } }
+@media (prefers-reduced-motion: reduce) { .cl-top svg { transition: none; } }
