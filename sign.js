@@ -1,0 +1,58 @@
+/* Dot-matrix sign-off in the contact band (the site's dot style, after xiaoyanghu's closing thank-you):
+   when the band comes into view, scattered dots fly in to spell the line; the pointer pushes them aside. */
+(() => {
+  const cv = document.querySelector('.dots-sign');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = 5, SQ = 3;
+  let W = 0, H = 0, pts = [], t0 = 0, raf = 0, px = -999, py = -999, shown = false;
+  const color = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+  const dim = () => getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
+  let col = color(), grid = dim();
+  const build = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    W = Math.round(r.width); H = Math.round(r.height);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    const o = off.getContext('2d'), fam = getComputedStyle(document.documentElement).getPropertyValue('--font-display');
+    let size = H * 0.9; o.font = `800 ${size}px ${fam}`;
+    const txt = cv.dataset.text, w = o.measureText(txt).width;
+    if (w > W * 0.98) { size *= (W * 0.98) / w; o.font = `800 ${size}px ${fam}`; }
+    o.fillStyle = '#f00'; o.textBaseline = 'middle'; o.fillText(txt, 0, H / 2);
+    const d = o.getImageData(0, 0, W, H).data;
+    pts = [];
+    for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) if (d[(Math.floor(y) * W + Math.floor(x)) * 4 + 3] > 120)
+      pts.push({ tx: x, ty: y, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * 500 });
+  };
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const draw = now => {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = grid;
+    for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) ctx.fillRect(x - 0.6, y - 0.6, 1.2, 1.2);
+    ctx.fillStyle = col;
+    let moving = false;
+    for (const p of pts) {
+      const u = reduce ? 1 : Math.min(1, Math.max(0, (now - t0 - p.d) / 1100));
+      if (u < 1) moving = true;
+      const e = shown ? ease(u) : 0;
+      let x = p.sx + (p.tx - p.sx) * e, y = p.sy + (p.ty - p.sy) * e;
+      const dx = x - px, dy = y - py, dd = dx * dx + dy * dy;
+      if (dd < 1600) { const m = Math.sqrt(dd) || 1, f = (1 - m / 40) * 12; x += dx / m * f; y += dy / m * f; }
+      ctx.globalAlpha = shown ? 0.25 + 0.75 * e : 0.15;
+      ctx.fillRect(x - SQ / 2, y - SQ / 2, SQ, SQ);
+    }
+    ctx.globalAlpha = 1;
+    raf = (moving || px > -999) ? requestAnimationFrame(draw) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  const start = () => { build(); t0 = performance.now(); kick(); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    build(); kick();
+    new IntersectionObserver((es, io) => es.forEach(x => { if (x.isIntersecting) { shown = true; t0 = performance.now(); kick(); io.disconnect(); } }), { threshold: 0.6 }).observe(cv);
+  });
+  cv.addEventListener('pointermove', e => { if (reduce) return; const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; kick(); });
+  cv.addEventListener('pointerleave', () => { px = py = -999; kick(); });
+  new MutationObserver(() => { col = color(); grid = dim(); kick(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); kick(); }, 150); });
+})();

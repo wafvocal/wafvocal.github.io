@@ -1,0 +1,150 @@
+/* Dot-matrix chart viewer on the cover: square dots fly between six shapes, each drawn from one project's real numbers.
+   Shapes are rasterized offscreen (red = highlight, green = context, blue = dim) and sampled on a fixed grid. */
+(() => {
+  const stage = document.getElementById('v-stage');
+  if (!stage) return;
+  const cv = document.createElement('canvas');
+  cv.setAttribute('aria-hidden', 'true');
+  stage.prepend(cv);
+  stage.classList.add('live');
+  const ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = 5, SQ = 3;
+  let W = 0, H = 0, dpr = 1, shapes = [], parts = [], cur = 0, t0 = 0, raf = 0, px = -999, py = -999;
+  const css = () => { const s = getComputedStyle(document.documentElement); return { hi: s.getPropertyValue('--accent').trim(), ctx: s.getPropertyValue('--ink-2').trim(), dim: s.getPropertyValue('--line-2').trim(), grid: s.getPropertyValue('--line').trim() }; };
+  let col = css();
+  const disp = () => getComputedStyle(document.documentElement).getPropertyValue('--font-display').trim();
+
+  // Each shape draws into an offscreen 2D context of size w x h. R = highlight, G = context, B = dim.
+  const HI = '#ff0000', CX = '#00ff00', DM = '#0000ff';
+  const big = (o, txt, x, y, size, color, align = 'left') => { o.fillStyle = color; o.textAlign = align; o.textBaseline = 'alphabetic'; o.font = `800 ${size}px ${disp()}`; o.fillText(txt, x, y); };
+  const DRAW = [
+    // Ranked match: number line, arcs from the hero average to +3.4 and -2.6
+    (o, w, h) => {
+      const y = h * 0.8, X = v => w * 0.08 + (v + 4) / 8 * w * 0.84;
+      o.fillStyle = DM; o.fillRect(X(-4), y - 2, X(4) - X(-4), 4);
+      for (let v = -4; v <= 4; v++) o.fillRect(X(v) - 2, y - (v ? 8 : 16), 4, v ? 16 : 32);
+      const arc = (v, c) => { o.strokeStyle = c; o.lineWidth = 11; o.beginPath(); o.moveTo(X(0), y); o.quadraticCurveTo((X(0) + X(v)) / 2, y - h * 0.08 * Math.abs(v), X(v), y); o.stroke(); o.fillStyle = c; o.beginPath(); o.arc(X(v), y, 13, 0, 7); o.fill(); };
+      arc(-2.6, CX); arc(3.4, HI);
+      big(o, '+3.4', X(3.4), h * 0.3, h * 0.27, HI, 'right'); big(o, '−2.6', X(-2.6), h * 0.46, h * 0.2, CX, 'left');
+    },
+    // Wikipedia: slope from 2018 to 2025, article links highlighted
+    (o, w, h) => {
+      const x1 = w * 0.24, x2 = w * 0.58, Y = v => h * 0.88 - (v - 20) / 30 * h * 0.72;
+      o.fillStyle = DM; o.fillRect(x1 - 2, h * 0.1, 4, h * 0.8); o.fillRect(x2 - 2, h * 0.1, 4, h * 0.8);
+      const line = (a, b, c) => { o.strokeStyle = c; o.lineWidth = 11; o.beginPath(); o.moveTo(x1, Y(a)); o.lineTo(x2, Y(b)); o.stroke(); o.fillStyle = c; for (const [x, v] of [[x1, a], [x2, b]]) { o.beginPath(); o.arc(x, Y(v), 12, 0, 7); o.fill(); } };
+      line(46.8, 44.5, CX); line(24, 36, HI);
+      big(o, '36%', x2 + w * 0.04, Y(36) + h * 0.09, h * 0.22, HI); big(o, '24%', x1 - 18, Y(24) + h * 0.05, h * 0.13, HI, 'right');
+    },
+    // Coursera: two 10 x 10 unit grids, each square 1% of test learners
+    (o, w, h) => {
+      const c = 4 * G, s = 3 * G - 1;
+      const grid = (gx, n, on) => { for (let i = 0; i < 100; i++) { const r = Math.floor(i / 10), k = i % 10; o.fillStyle = i < n ? on : DM; o.fillRect(gx + k * c, h * 0.06 + r * c, s, s); } };
+      grid(w * 0.06, 36, HI); grid(w * 0.06 + 11 * c, 16, CX);
+      big(o, '2.2×', w * 0.95, h * 0.97, h * 0.26, HI, 'right');
+    },
+    // Address: three dots on one axis, target zone under 2% shaded
+    (o, w, h) => {
+      const x0 = w * 0.08, X = v => x0 + v / 20 * w * 0.84, rows = [[18.6, HI], [2.4, CX], [2.1, CX]];
+      o.fillStyle = DM; o.fillRect(x0, h * 0.1, X(2) - x0, h * 0.72);
+      rows.forEach(([v, c], i) => { const y = h * (0.2 + i * 0.24); o.fillStyle = c; o.fillRect(x0, y - 3, X(v) - x0, 6); o.beginPath(); o.arc(X(v), y, 14, 0, 7); o.fill(); });
+      o.fillStyle = DM; o.fillRect(x0, h * 0.86, w * 0.84, 4);
+      big(o, '18.6%', X(18.6), h * 0.74, h * 0.24, HI, 'right');
+    },
+    // Pokémon: recall as a ring, the other three metrics as small rings
+    (o, w, h) => {
+      const ring = (cx, cy, r, th, v, c) => { o.lineWidth = th; o.strokeStyle = DM; o.beginPath(); o.arc(cx, cy, r, 0, 7); o.stroke(); o.strokeStyle = c; o.beginPath(); o.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * v / 100); o.stroke(); };
+      const R = h * 0.34; ring(w * 0.3, h * 0.5, R, 18, 66, HI);
+      big(o, '66%', w * 0.3, h * 0.5 + R * 0.28, R * 0.8, HI, 'center');
+      [63, 62, 60].forEach((v, i) => ring(w * 0.68 + (i % 2) * w * 0.17, h * (0.3 + (i > 1 ? 0.42 : 0)) + (i === 1 ? 0 : 0), h * 0.13, 10, v, CX));
+    },
+    // Reddit: four groups as circles with area proportional to share, bridge users highlighted
+    (o, w, h) => {
+      const sh = [[37.5, CX], [34.9, CX], [15.1, CX], [12.3, HI]], k = sh.reduce((a, [v]) => a + Math.sqrt(v / 37.5), 0), rmax = Math.min(h * 0.34, (w * 0.82) / (2 * k));
+      let x = w * 0.06; const base = h * 0.94;
+      sh.forEach(([v, c]) => { const r = rmax * Math.sqrt(v / 37.5); o.fillStyle = c; o.beginPath(); o.arc(x + r, base - r, r, 0, 7); o.fill(); x += 2 * r + w * 0.03; });
+      big(o, '12.3%', w * 0.95, h * 0.3, h * 0.22, HI, 'right');
+    },
+  ];
+
+  const sample = fn => {
+    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    const o = off.getContext('2d'); fn(o, W, H);
+    const d = o.getImageData(0, 0, W, H).data, pts = [];
+    for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) {
+      const i = (Math.floor(y) * W + Math.floor(x)) * 4;
+      if (d[i + 3] > 120) pts.push({ x, y, c: d[i] > 128 ? 'hi' : d[i + 1] > 128 ? 'ctx' : 'dim' });
+    }
+    return pts.sort((a, b) => a.x - b.x || a.y - b.y);
+  };
+
+  const size = () => {
+    const r = stage.getBoundingClientRect();
+    W = Math.max(200, Math.round(r.width)); H = Math.max(120, Math.round(r.height)); dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    shapes = DRAW.map(sample);
+    const n = Math.max(...shapes.map(s => s.length));
+    parts = Array.from({ length: n }, (_, i) => { const p = shapes[cur][i % shapes[cur].length]; return { x: p.x, y: p.y, sx: p.x, sy: p.y, tx: p.x, ty: p.y, c: p.c, pc: p.c, c2: p.c, a: i < shapes[cur].length ? 1 : 0, pa: 1, ta: 1, d: 0, bend: 0 }; });
+    parts.forEach(p => { p.ta = p.pa = p.a = 1; });
+  };
+
+  const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const DUR = 950, SPREAD = 420;
+  const go = i => {
+    const tgt = shapes[i];
+    const order = parts.map((p, k) => k).sort((a, b) => parts[a].x - parts[b].x || parts[a].y - parts[b].y);
+    order.forEach((k, j) => {
+      const p = parts[k], q = tgt[Math.floor(j * tgt.length / parts.length)];
+      p.sx = p.x; p.sy = p.y; p.pc = p.c; p.pa = p.a;
+      p.tx = q.x; p.ty = q.y; p.c2 = q.c; p.ta = 1;
+      p.d = Math.random() * SPREAD; p.bend = (Math.random() - 0.5) * 80;
+    });
+    cur = i; t0 = performance.now();
+    if (reduce) { parts.forEach(p => { p.x = p.tx; p.y = p.ty; p.c = p.c2; p.a = p.ta; }); draw(); return; }
+    loop();
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = col.grid;
+    for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
+    for (const p of parts) {
+      if (p.a < 0.02) continue;
+      let x = p.x, y = p.y;
+      const dx = x - px, dy = y - py, dd = dx * dx + dy * dy;
+      if (dd < 2500) { const f = (1 - Math.sqrt(dd) / 50) * 14; const m = Math.sqrt(dd) || 1; x += dx / m * f; y += dy / m * f; }
+      ctx.globalAlpha = p.a;
+      ctx.fillStyle = col[p.c] || col.ctx;
+      ctx.fillRect(x - SQ / 2, y - SQ / 2, SQ, SQ);
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  const loop = () => {
+    cancelAnimationFrame(raf);
+    const step = now => {
+      let moving = false;
+      for (const p of parts) {
+        const t = Math.min(1, Math.max(0, (now - t0 - p.d) / DUR));
+        if (t < 1) moving = true;
+        const e = ease(t), s = Math.sin(Math.PI * e);
+        p.x = p.sx + (p.tx - p.sx) * e + s * p.bend * 0.5;
+        p.y = p.sy + (p.ty - p.sy) * e - s * Math.abs(p.bend) * 0.4;
+        p.a = p.pa + (p.ta - p.pa) * e;
+        p.c = e < 0.5 ? p.pc : p.c2;
+      }
+      draw();
+      if (moving || px > -999) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+
+  stage.addEventListener('pointermove', e => { if (reduce) return; const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; loop(); });
+  stage.addEventListener('pointerleave', () => { px = py = -999; loop(); });
+  new MutationObserver(() => { col = css(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  let rt = 0; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { size(); draw(); }, 120); }).observe(stage);
+
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { size(); draw(); });
+  window.__morphTo = i => { if (shapes.length) go(i); };
+})();
