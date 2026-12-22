@@ -1151,3 +1151,51 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
   footer.contact .wrap { display: block !important; padding: 0 !important; }
   img, svg { max-width: 100% !important; }
 }
+
+/* v32: reading progress pinned to the window's top edge (moved out of the toolbar by site.js). */
+.progress.progress-pin { position: fixed; top: 0; left: 0; right: 0; width: auto; height: 2px; z-index: 60; transform: none; opacity: 1 !important; border-radius: 0; pointer-events: none; }
+.progress.progress-pin i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; will-change: transform; }
+/* v32: the toolbar eases into its floating pill: width, margin, padding, corners and fill change together. */
+.top .wrap { border: 1px solid transparent; border-radius: 0; transition: max-width 380ms var(--ease), margin-top 380ms var(--ease), padding 380ms var(--ease), min-height 380ms var(--ease), border-radius 380ms var(--ease), border-color 260ms var(--ease), background-color 260ms var(--ease), box-shadow 260ms var(--ease); }
+.top { transition: transform 380ms var(--ease), background-color 260ms var(--ease), border-color 260ms var(--ease); }
+@media (prefers-reduced-motion: reduce) { .top, .top .wrap { transition: none; } }
+
+/* v32: one spacing scale on case pages.
+   24px inside a group, 32px between parts of the header, 48px between body sections, 64px between page regions
+   (header / body / next project / footer). */
+.case-page .case-head { padding-bottom: 0; }
+.case-page .case-head .lede { margin-top: var(--s5); }
+.case-page .role-row { margin-top: var(--s6); }
+.case-page .case-meta { margin-top: var(--s6); margin-bottom: 0; }
+.case-page .tldr { margin-top: var(--s6); margin-bottom: 0; }
+.case-page .case-grid { margin-top: var(--s8); padding-top: 0; }
+.case-page .case-body > section, .case-page .case-body > .fsrc, .case-page .case-body > .try { margin: 0 0 var(--s7); padding-bottom: 0; }
+.case-page .case-body > :last-child { margin-bottom: 0; }
+.case-page .case-body > section > h2 { margin-bottom: var(--s4); }
+.case-page main > .next, .case-page .next { margin-top: var(--s8); padding-top: 0; }
+.case-page .next-side { margin-top: var(--s4); }
+.case-page main { padding-bottom: 0; }
+
+/* v32: Leadership leads: two equal cards side by side. Volunteering follows as one shorter card across the same
+   two columns: its heading sits over the first leadership card, its work over the second, so every edge lines up. */
+.lv2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s5); }
+.lv2 > .lv-k { grid-column: 1 / -1; margin: 0 0 var(--s4); }
+.lv2 > .lv-k:not(:first-child) { margin-top: var(--s6); }
+.lv2-lead { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 0; margin: 0; }
+.lv2-lead > li.job { grid-row: auto; display: flex; flex-direction: column; gap: var(--s5); }
+.lv2-lead .tools { margin-top: auto; }
+.lv2-vol { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; row-gap: var(--s4); }
+.lv2-vol .job-top { grid-column: 1; display: flex; flex-direction: column; gap: var(--s2); }
+.lv2-vol .lv2-body { grid-column: 2; display: flex; flex-direction: column; gap: var(--s5); }
+.lv2 .job-top { display: flex; flex-direction: column; gap: var(--s2); }
+.lv2 .when { display: flex; flex-wrap: wrap; gap: 0 var(--s3); text-align: left; }
+@media (max-width: 860px) {
+  .lv2, .lv2-lead { grid-template-columns: minmax(0, 1fr); row-gap: var(--s4); }
+  .lv2-vol { grid-template-columns: minmax(0, 1fr); }
+  .lv2-vol .job-top, .lv2-vol .lv2-body { grid-column: 1; }
+}
+.lv2 .tools, .lv2 .did { align-self: stretch; }
+.lv2-vol .lv2-body { padding-left: calc(var(--s6) + 1px); }
+@media (max-width: 860px) { .lv2-vol .lv2-body { padding-left: 0; } }
+@media (max-width: 560px) { .lv2-vol .lv2-body { padding-left: 0; } }
+.lv2-vol .did { list-style-type: circle; }

@@ -322,10 +322,14 @@ document.documentElement.classList.add("js");
   new MutationObserver(move).observe(links, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
   addEventListener('resize', move); move();
   if (document.fonts) document.fonts.ready.then(move);
+  // Reading progress: a 2px line pinned to the top edge of the window, outside the toolbar, so it stays in view
+  // while the toolbar hides on the way down. Pages and case studies both have it.
   const bar = document.getElementById('progress');
-  if (bar && !document.body.classList.contains('case-page')) {
-    const P = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
-    addEventListener('scroll', P, { passive: true }); P();
+  if (bar) {
+    const track = bar.parentElement; track.classList.add('progress-pin'); document.body.append(track);
+    let q = 0;
+    const P = () => { q = 0; const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+    addEventListener('scroll', () => { q = q || requestAnimationFrame(P); }, { passive: true }); addEventListener('resize', P); P();
   }
 })();
 
@@ -476,31 +480,6 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   [cover, contact].forEach(t => t && (seen.set(t, true), io.observe(t)));
 })();
 
-/* Leadership and volunteering: pick the column split at which the two stacked leadership cards and the
-   volunteer card have the same natural height, so neither side is left with empty space. */
-(() => {
-  const lv = document.querySelector('.lv'); if (!lv) return;
-  const [l1, l2] = lv.querySelectorAll('.lv-lead'), v = lv.querySelector('.lv-vol');
-  if (!l1 || !l2 || !v) return;
-  const fit = () => {
-    lv.style.removeProperty('--lv-a'); lv.style.removeProperty('--lv-b');
-    if (getComputedStyle(lv).gridTemplateColumns.split(' ').length < 2) return; // one column on phones
-    const gap = parseFloat(getComputedStyle(lv).rowGap) || 0;
-    [l1, l2, v].forEach(e => e.style.alignSelf = 'start');
-    const diff = s => { lv.style.setProperty('--lv-a', s + 'fr'); lv.style.setProperty('--lv-b', (1 - s) + 'fr');
-      return l1.offsetHeight + gap + l2.offsetHeight - v.offsetHeight; };
-    let lo = 0.36, hi = 0.64;
-    if (diff(lo) <= 0) hi = lo; else if (diff(hi) >= 0) lo = hi;
-    for (let i = 0; i < 14 && hi - lo > 0.002; i++) { const m = (lo + hi) / 2; if (diff(m) > 0) lo = m; else hi = m; }
-    diff((lo + hi) / 2);
-    [l1, l2, v].forEach(e => e.style.alignSelf = '');
-  };
-  let q = 0, w = 0;
-  const soon = () => { clearTimeout(q); q = setTimeout(fit, 120); };
-  new ResizeObserver(() => { if (lv.clientWidth === w) return; w = lv.clientWidth; soon(); }).observe(lv);
-  addEventListener('load', fit);
-  if (document.fonts) document.fonts.ready.then(fit);
-})();
 
 /* Homepage: the toolbar names the section being read, with its place in the page ("04 / 08 Timeline"). */
 (() => {
