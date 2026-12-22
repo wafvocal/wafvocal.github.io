@@ -1123,8 +1123,8 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .pal-keys { margin: 0; padding: var(--s2) var(--s4); border-top: 1px solid var(--line); font: 400 12px/1 var(--font-mono); color: var(--muted); display: flex; align-items: center; gap: var(--s2); }
 .pal-keys kbd { padding: 2px 6px; border: 1px solid var(--line-2); border-radius: 4px; font: inherit; color: var(--ink-2); }
 .pal-keys kbd + kbd, .pal-keys kbd:not(:first-child) { margin-left: var(--s3); }
-.next-main::after { content: "J"; margin-left: var(--s2); padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 4px; font: 400 11px/1.4 var(--font-mono); color: var(--muted); }
-@media (hover: none) { .next-main::after { display: none; } }
+
+
 
 /* v32: viewed project cards */
 .seen-tag { display: inline-flex; align-items: center; gap: 4px; margin-left: var(--s3); padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font: 500 11px/1.4 var(--font-mono); vertical-align: 1px; }
@@ -1264,3 +1264,19 @@ tr.sel .sk-dot { background: var(--accent); transform: scale(1.15); }
   .sk-m tbody th { display: block; }
   .sk-m tbody tr:first-child th { border-top: 0; }
 }
+@media print {
+  html, body { width: auto !important; overflow: visible !important; }
+  .case-page main, .case-page .wrap, .case-page .case-body, .case-page .case-grid { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .case-page * { max-width: 100%; box-sizing: border-box; }
+  .role-row { grid-template-columns: minmax(0, 1fr) !important; }
+  .repo-card { flex-direction: row; justify-content: space-between; align-items: center; }
+  .repo-card-t { display: none; }
+  .try { display: block !important; padding: 12pt !important; border: 1px solid var(--line-2) !important; }
+  .try .try-seg, .try .try-ctl { display: none !important; }
+  .try-waffle-wrap { grid-template-columns: 200px minmax(0, 1fr) !important; }
+  .tldr { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .tldr li { padding: 10pt !important; }
+}
+/* Boxed sections keep equal padding on all sides (the section rhythm only removes the bottom padding of plain sections). */
+.case-page .case-body > .try, .case-page .case-body > section.try { padding: var(--s6); }
+.case-page .case-body > .fsrc { padding: var(--s6); }

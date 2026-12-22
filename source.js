@@ -17,7 +17,8 @@
     if (getComputedStyle(rail).overflowX === 'auto' && rail.scrollWidth > rail.clientWidth) {
       const l = btn.offsetLeft - rail.clientWidth / 2 + btn.offsetWidth / 2; rail.scrollTo({ left: l, behavior: still ? 'auto' : 'smooth' }); return;
     }
-    const t = btn.offsetTop - rail.offsetTop, b = t + btn.offsetHeight;
+    // Position inside the list's scroll area, measured on screen (offsetTop depends on which ancestor is positioned).
+    const t = btn.getBoundingClientRect().top - rail.getBoundingClientRect().top + rail.scrollTop, b = t + btn.offsetHeight;
     if (t < rail.scrollTop || b > rail.scrollTop + rail.clientHeight) rail.scrollTo({ top: t - rail.clientHeight / 3, behavior: still ? 'auto' : 'smooth' });
   };
   const railItems = (rail, items, onPick) => {
