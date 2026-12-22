@@ -13,6 +13,7 @@
   const build = () => {
     const r = cv.getBoundingClientRect(), dpr = Math.min(3, devicePixelRatio || 1); D = dpr;
     W = Math.round(r.width); H = Math.round(r.height);
+    if (!W || !H) { pts = []; return; }  // hidden (print, or a collapsed layout): nothing to draw
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(1, 0, 0, 1, 0, 0);
     const off = document.createElement('canvas'); off.width = W; off.height = H;
     const o = off.getContext('2d'), fam = getComputedStyle(document.documentElement).getPropertyValue('--font-display');
