@@ -1336,3 +1336,15 @@ tr.sel .sk-chev { transform: rotate(45deg); border-color: var(--accent); }
   /* The interactive Explore block stays on screen; the printed study keeps the real charts under Findings. */
   .case-page .case-body > .try, section.try { display: none !important; }
 }
+
+/* v32: skill evidence in rows by group (the matrix's own groups), six columns wide, so nine items read as 6 + 3 and
+   every card lines up with the cards above it. Pointing at a card lights its mark in the matrix. */
+.sk-p .sk-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--s4); align-items: start; padding-block: var(--s3); border-top: 1px solid var(--line); }
+.sk-p .sk-row:first-of-type { border-top: 0; padding-top: 0; }
+.sk-row-g { margin: 0; padding-top: var(--s3); display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); font: 500 12px/1.3 var(--font-mono); color: var(--ink-2); }
+.sk-row-g small { color: var(--muted); }
+.sk-p .sk-row ul { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+.sk-p .sk-row a { min-height: 100%; }
+.sk-m td.ping .sk-dot { transform: scale(1.7); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 25%, transparent); }
+@media (max-width: 1100px) { .sk-p .sk-row ul { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (max-width: 640px) { .sk-p .sk-row { grid-template-columns: minmax(0, 1fr); } .sk-p .sk-row ul { grid-template-columns: minmax(0, 1fr) !important; } }

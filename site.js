@@ -147,6 +147,12 @@ document.documentElement.classList.add("js");
     td.addEventListener('mouseenter', () => cols(td.dataset.col).forEach(c => c.classList.add('col')));
     td.addEventListener('mouseleave', () => cols(td.dataset.col).forEach(c => c.classList.remove('col')));
   });
+  // Pointing at an evidence card lights its mark in the matrix row above.
+  document.querySelectorAll('.sk-p li[data-col]').forEach(li => {
+    const on = v => { const r = rows.find(r => r.classList.contains('sel')); const td = r && r.querySelector(`td[data-col="${li.dataset.col}"]`); if (td) td.classList.toggle('ping', v); };
+    li.addEventListener('mouseenter', () => on(true)); li.addEventListener('mouseleave', () => on(false));
+    li.addEventListener('focusin', () => on(true)); li.addEventListener('focusout', () => on(false));
+  });
   pick(0);
 })();
 
