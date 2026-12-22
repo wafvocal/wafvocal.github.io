@@ -52,3 +52,15 @@
 }
 @media (prefers-reduced-motion: reduce) { .try-waffle i, .try-dots i, .try-svg circle { transition: none; } }
 .case-body > .try { margin-bottom: var(--s8); }
+
+/* v32: one rhythm. Every element in the block sits on a 24px gap; the readout closes the block above a hairline;
+   padding is the same on all sides. */
+.try { display: flex; flex-direction: column; gap: var(--s5); padding: var(--s6); }
+.try > * { margin: 0 !important; }
+.try h2 { font-size: clamp(22px, 2vw, 26px); }
+.try-q { margin-top: calc(-1 * var(--s3)) !important; }
+.try-seg { align-self: flex-start; }
+.try-out { padding-top: var(--s4); border-top: 1px solid var(--line); }
+.try-note { margin-top: calc(-1 * var(--s4)) !important; }
+.try-ctl { margin-top: calc(-1 * var(--s2)) !important; }
+.case-body > section.try { padding: var(--s6); }
