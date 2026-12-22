@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Kumusta, this is Welch Allyn Vocal, data science and business administration student">
+<defs><pattern id="ink" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="4" height="4" rx="0.6" fill="#161616"/></pattern><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="2" height="2" rx="0.6" fill="#dddcd7"/></pattern>
+<clipPath id="reveal"><rect x="0" y="0" width="0" height="300"><animate attributeName="width" from="0" to="1200" dur="1.6s" begin="0.2s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1"/></rect></clipPath></defs>
+<rect width="1200" height="300" rx="18" fill="#f4f3ef"/>
+<rect x="1" y="1" width="1198" height="298" rx="17" fill="url(#grid)" stroke="#dddcd7"/>
+<rect x="56" y="54" width="3" height="58" fill="#1b64be"/>
+<text x="72" y="80" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="#1b64be">kumusta <tspan font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#5f5e59">/ku-MUS-ta/  Tagalog: hello, how are you</tspan></text>
+<text x="72" y="106" font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" fill="#33332f">this is &#8594;</text>
+<g clip-path="url(#reveal)"><text x="52" y="222" font-family="'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif" font-size="128" font-weight="900" letter-spacing="-2" textLength="1096" lengthAdjust="spacingAndGlyphs" fill="url(#ink)">WELCH ALLYN VOCAL</text></g>
+<text x="56" y="268" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#33332f">Data science and business administration student · AIM and University of Houston · Data Science Intern, Converge ICT</text>
+<circle cx="1140" cy="80" r="6" fill="#d9531a"><animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="3"/></circle>
+</svg>

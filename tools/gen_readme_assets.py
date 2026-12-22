@@ -1,0 +1,85 @@
+"""Images for the GitHub profile README (github.com/wafvocal), in the site's own look, each in a dark and a light
+version: a dot-matrix header, one card per project with its key result, and the Build log heatmap.
+Written to readme/ and served from the site, so the README always shows the latest (the nightly job reruns this).
+Run: python gen_readme_assets.py   (reads index.html for the heatmap)"""
+import html, os, re
+E = html.escape
+OUT = "readme"
+THEMES = {
+    "dark": dict(paper="#121314", surface="#1a1b1d", ink="#ecebe8", ink2="#c9c8c4", muted="#9a9995", line="#2a2b2e", accent="#6aa5f2", hi="#f47230",
+                 heat=["#202124", "#1d3a5f", "#2f5f9a", "#4a86d4", "#8bb9f5"]),
+    "light": dict(paper="#f4f3ef", surface="#fefefc", ink="#161616", ink2="#33332f", muted="#5f5e59", line="#dddcd7", accent="#1b64be", hi="#d9531a",
+                  heat=["#e6e5e0", "#bcd3ef", "#7fa9df", "#3f7ccc", "#1b64be"]),
+}
+SANS = "'Segoe UI', Helvetica, Arial, sans-serif"
+CONDENSED = "'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif"
+MONO = "ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace"
+
+def dots(pid, color, step=6, size=4):
+    """A fill made of square dots, the site's dot-matrix style."""
+    return (f'<pattern id="{pid}" width="{step}" height="{step}" patternUnits="userSpaceOnUse">'
+            f'<rect width="{size}" height="{size}" rx="0.6" fill="{color}"/></pattern>')
+
+def header(t):
+    W, H = 1200, 300
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Kumusta, this is Welch Allyn Vocal, data science and business administration student">
+<defs>{dots("ink", t["ink"])}{dots("grid", t["line"], 12, 2)}
+<clipPath id="reveal"><rect x="0" y="0" width="0" height="{H}"><animate attributeName="width" from="0" to="{W}" dur="1.6s" begin="0.2s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1"/></rect></clipPath></defs>
+<rect width="{W}" height="{H}" rx="18" fill="{t["paper"]}"/>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="17" fill="url(#grid)" stroke="{t["line"]}"/>
+<rect x="56" y="54" width="3" height="58" fill="{t["accent"]}"/>
+<text x="72" y="80" font-family="{SANS}" font-size="30" font-weight="600" fill="{t["accent"]}">kumusta <tspan font-family="{MONO}" font-size="15" font-weight="400" fill="{t["muted"]}">/ku-MUS-ta/  Tagalog: hello, how are you</tspan></text>
+<text x="72" y="106" font-family="{MONO}" font-size="15" fill="{t["ink2"]}">this is &#8594;</text>
+<g clip-path="url(#reveal)"><text x="52" y="222" font-family="{CONDENSED}" font-size="128" font-weight="900" letter-spacing="-2" textLength="1096" lengthAdjust="spacingAndGlyphs" fill="url(#ink)">WELCH ALLYN VOCAL</text></g>
+<text x="56" y="268" font-family="{SANS}" font-size="20" fill="{t["ink2"]}">Data science and business administration student · AIM and University of Houston · Data Science Intern, Converge ICT</text>
+<circle cx="1140" cy="80" r="6" fill="{t["hi"]}"><animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="3"/></circle>
+</svg>'''
+
+CARDS = [  # slug, project, big figure, what it means, data trail
+    ("deadlock-playstyles", "Ranked match playstyles", "+3.4", "points: Fighters win more often than their hero's average", "100 GB · 65.4M rows · AWS EMR"),
+    ("wikipedia-routes", "Wikipedia traffic routes", "24→36%", "of arrivals came from article links, 2018 to 2025", "2.48B referral records · Spark SQL"),
+    ("coursera-recommender", "Coursera next-course recommender", "2.2×", "the hit rate of a popular-courses list", "1.45M reviews · six recommenders"),
+    ("ph-address-intelligence", "Philippine address intelligence", "90%", "of the baseline's wrong towns: province names read as towns", "50,000 addresses per suite · in development"),
+    ("pokemon-team-performance", "Pokélytics", "62%", "test accuracy predicting a 57% win rate from the team alone", "1,365 teams · 86 features"),
+    ("reddit-bridges", "Reddit network and bridge users", "12.3%", "of active users connect the communities", "46.7M interactions · 500 subreddits"),
+]
+
+def card(t, slug, name, fig, what, trail):
+    W, H = 580, 210
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{E(name)}: {E(fig)} {E(what)}">
+<defs>{dots("acc", t["accent"], 5, 3.4)}</defs>
+<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t["surface"]}" stroke="{t["line"]}"/>
+<text x="28" y="40" font-family="{MONO}" font-size="13" fill="{t["muted"]}">{E(name)}</text>
+<text x="24" y="122" font-family="{CONDENSED}" font-size="84" font-weight="900" letter-spacing="-1" fill="url(#acc)">{E(fig)}</text>
+<text x="28" y="152" font-family="{SANS}" font-size="16" fill="{t["ink2"]}">{E(what)}</text>
+<line x1="28" x2="{W - 28}" y1="172" y2="172" stroke="{t["line"]}"/>
+<text x="28" y="194" font-family="{MONO}" font-size="12" fill="{t["muted"]}">{E(trail)}</text>
+<text x="{W - 28}" y="194" text-anchor="end" font-family="{SANS}" font-size="13" font-weight="600" fill="{t["accent"]}">Case study &#8594;</text>
+</svg>'''
+
+def heatmap(t):
+    s = open("index.html", encoding="utf-8").read()
+    m = re.search(r'<svg class="act-svg" viewBox="0 0 (\d+) (\d+)"[^>]*>(.*?)</svg>', s, re.S)
+    w, h, body = int(m.group(1)), int(m.group(2)), m.group(3)
+    total = re.search(r'<p class="act-tot"><b>([\d,]+)</b>', s).group(1)
+    upd = re.search(r'Updated daily, last on ([^<]+)<', s).group(1)
+    body = re.sub(r'<title>.*?</title>', '', body)
+    body = re.sub(r' (?:data-d|data-n|tabindex|role|aria-label)="[^"]*"', '', body)
+    body = re.sub(r' style="--w:\d+"', '', body)
+    for i in range(5): body = body.replace(f'class="c g{i}"', f'fill="{t["heat"][i]}"')
+    body = re.sub(r'<text class="act-m"', f'<text font-family="{MONO}" font-size="11" fill="{t["muted"]}"', body)
+    PAD, TOP = 24, 56
+    W, H = w + 2 * PAD, h + TOP + 20
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub contributions per day, {total} in the last year, updated {E(upd)}">
+<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t["surface"]}" stroke="{t["line"]}"/>
+<text x="{PAD}" y="34" font-family="{SANS}" font-size="16" font-weight="600" fill="{t["ink"]}">Build log <tspan font-weight="400" fill="{t["muted"]}">· {total} contributions · updated {E(upd)}</tspan></text>
+<g transform="translate({PAD} {TOP})">{body}</g>
+</svg>'''
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    for k, t in THEMES.items():
+        open(f"{OUT}/header-{k}.svg", "w", encoding="utf-8").write(header(t))
+        open(f"{OUT}/build-log-{k}.svg", "w", encoding="utf-8").write(heatmap(t))
+        for c in CARDS: open(f"{OUT}/card-{c[0]}-{k}.svg", "w", encoding="utf-8").write(card(t, *c))
+    print("readme images written:", len(os.listdir(OUT)))
