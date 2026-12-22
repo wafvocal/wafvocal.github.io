@@ -96,7 +96,7 @@ document.documentElement.classList.add("js");
   pal.addEventListener('click', e => { if (e.target === pal) pal.close(); });
 })();
 
-/* Floating nav: becomes a pill after the first screen, hides while scrolling down, returns on scroll up */
+/* Floating nav: becomes a pill after the first screen and stays in view */
 (() => {
   const top = document.getElementById('top');
   if (!top) return;
@@ -106,8 +106,7 @@ document.documentElement.classList.add("js");
     const y = scrollY, d = y - last;
     const threshold = document.body.classList.contains('case-page') ? 120 : innerHeight * 0.6;
     top.classList.toggle('pill', y > threshold);
-    if (y < threshold || d < -6 || menuOpen() || top.contains(document.activeElement)) top.classList.remove('hide');
-    else if (d > 6) top.classList.add('hide');
+    top.classList.remove('hide');  // the toolbar stays in view; it only changes into the floating pill
     last = y; ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });

@@ -27,6 +27,13 @@
     const w = Math.max(...lines.map(t => o.measureText(t).width));
     if (w > W * 0.98) { size *= (W * 0.98) / w; o.font = `800 ${size}px ${fam}`; }
     o.fillStyle = '#f00'; o.textBaseline = 'middle'; lines.forEach((t, i) => o.fillText(t, 0, H * (i + 0.5) / n));
+    // In the space the words leave, an arrow points across to the contact details.
+    const tw = Math.max(...lines.map(t => o.measureText(t).width)), gap = size * 0.35, x1 = tw + gap, x2 = W - G * 2;
+    if (x2 - x1 > size * 0.9) {
+      const th = Math.max(G * 2, Math.round(size * 0.14)), y = H / 2, head = Math.min(size * 0.55, (x2 - x1) * 0.45);
+      o.fillRect(x1, y - th / 2, x2 - x1 - head * 0.6, th);
+      o.beginPath(); o.moveTo(x2, y); o.lineTo(x2 - head, y - head * 0.8); o.lineTo(x2 - head, y + head * 0.8); o.closePath(); o.fill();
+    }
     const d = o.getImageData(0, 0, W, H).data;
     pts = [];
     for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) if (d[(Math.floor(y) * W + Math.floor(x)) * 4 + 3] > 120)

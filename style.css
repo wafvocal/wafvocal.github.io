@@ -1286,3 +1286,6 @@ tr.sel .sk-dot { background: var(--accent); transform: scale(1.15); }
 tr.sel .sk-chev { transform: rotate(45deg); border-color: var(--accent); }
 .sk-name small { margin-left: auto; }
 .sk-m tbody tr { cursor: pointer; }
+.nav-crumb, .nav-crumb #crumb { white-space: nowrap; }
+.nav-crumb { max-width: 34ch; }
+.nav-crumb #crumb { overflow: hidden; text-overflow: ellipsis; }

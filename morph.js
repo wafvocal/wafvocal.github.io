@@ -51,12 +51,18 @@
       o.fillStyle = DM; o.fillRect(x0, h * 0.86, w * 0.84, 4);
       big(o, '18.6%', X(18.6), h * 0.74, h * 0.24, HI, 'right');
     },
-    // Pokémon: recall as a ring, the other three metrics as small rings
+    // Pokémon: recall as a ring; F1, accuracy and precision as labeled bars on one 0 to 100% track, so they read
+    // as scores to compare, not as groups
     (o, w, h) => {
       const ring = (cx, cy, r, th, v, c) => { o.lineWidth = th; o.strokeStyle = DM; o.beginPath(); o.arc(cx, cy, r, 0, 7); o.stroke(); o.strokeStyle = c; o.beginPath(); o.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * v / 100); o.stroke(); };
-      const R = h * 0.34; ring(w * 0.3, h * 0.5, R, 18, 66, HI);
-      big(o, '66%', w * 0.3, h * 0.5 + R * 0.28, R * 0.8, HI, 'center');
-      [63, 62, 60].forEach((v, i) => ring(w * 0.68 + (i % 2) * w * 0.17, h * (0.3 + (i > 1 ? 0.42 : 0)) + (i === 1 ? 0 : 0), h * 0.13, 10, v, CX));
+      const R = h * 0.34; ring(w * 0.25, h * 0.5, R, 18, 66, HI);
+      big(o, '66%', w * 0.25, h * 0.5 + R * 0.28, R * 0.8, HI, 'center');
+      const x0 = w * 0.56, len = w * 0.4;
+      [['F1', 63], ['ACC', 62], ['PREC', 60]].forEach(([k, v], i) => {
+        const y = h * (0.3 + i * 0.25);
+        big(o, `${k} ${v}`, x0, y - h * 0.035, h * 0.11, CX);
+        o.fillStyle = DM; o.fillRect(x0, y, len, 8); o.fillStyle = CX; o.fillRect(x0, y, len * v / 100, 8);
+      });
     },
     // Reddit: four groups as circles with area proportional to share, bridge users highlighted
     (o, w, h) => {
