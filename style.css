@@ -983,3 +983,4 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .lv .job-top { flex-direction: column; }
 .lv .job-top > div { flex: none; }
 .lv .when { display: flex; text-align: left; flex-direction: row; flex-wrap: wrap; gap: 0 var(--s3); }
+.crumb-n { font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
