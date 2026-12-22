@@ -984,3 +984,6 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .lv .job-top > div { flex: none; }
 .lv .when { display: flex; text-align: left; flex-direction: row; flex-wrap: wrap; gap: 0 var(--s3); }
 .crumb-n { font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+.mnl { display: inline-flex; align-items: center; gap: 6px; margin-left: var(--s3); color: var(--muted); font: 500 12px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.mnl::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--highlight); }
+.mnl.night::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
