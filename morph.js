@@ -69,7 +69,9 @@
 
   const sample = fn => {
     const off = document.createElement('canvas'); off.width = W; off.height = H;
-    const o = off.getContext('2d'); fn(o, W, H);
+    const o = off.getContext('2d');
+    const bw = Math.min(W, H * 1.6), bh = bw / 1.6;
+    o.translate(Math.round((W - bw) / 2), Math.round((H - bh) / 2)); fn(o, bw, bh); o.setTransform(1, 0, 0, 1, 0, 0);
     const d = o.getImageData(0, 0, W, H).data, pts = [];
     for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) {
       const i = (Math.floor(y) * W + Math.floor(x)) * 4;
