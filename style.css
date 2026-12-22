@@ -1024,3 +1024,15 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .odo span { font-size: inherit; font-weight: inherit; font-family: inherit; color: inherit; margin: 0; padding: 0; letter-spacing: inherit; }
 .odo > span { display: inline-block; height: 1.15em; line-height: 1.15em; }
 .odo .odo-s { display: block; }
+/* Footer: two aligned rows, the same three columns; the second row is the build line. */
+.colophon { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--s6); row-gap: var(--s3); }
+.colophon > :nth-child(3n+2) { justify-self: center; text-align: center; }
+.colophon > :nth-child(3n) { justify-self: end; text-align: right; }
+.colophon .cl-2 { color: var(--muted); opacity: 0.8; font-weight: 400; }
+.colophon a.cl-2 { color: var(--muted); text-underline-offset: 4px; }
+.colophon a.cl-2:hover { color: var(--ink); opacity: 1; }
+@media (max-width: 860px) {
+  .colophon { grid-template-columns: minmax(0, 1fr); }
+  .colophon > :nth-child(n) { justify-self: start; text-align: left; }
+  .colophon > :nth-child(4) { margin-top: var(--s3); }
+}
