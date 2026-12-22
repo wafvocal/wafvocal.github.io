@@ -766,3 +766,47 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   };
   chips.forEach(c => c.addEventListener('click', () => apply(c.dataset.g)));
 })();
+
+/* Figure viewer: an image or chart grows out of its place on the page into a full view, and shrinks back on close.
+   Closes with Esc, the close button, a click on the backdrop, or the browser's Back button. */
+(() => {
+  const figs = [...document.querySelectorAll('.case-body figure.cfig')]; if (!figs.length) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let view = null, src = null, back = null;
+  const visible = f => [...f.querySelectorAll('.frame > a img, .frame > svg.chart, .frame > a > img')].find(e => e.getBoundingClientRect().width > 0) || f.querySelector('.frame img, .frame svg');
+  const fly = (el, from, to, ms) => still || !el.animate ? Promise.resolve() :
+    el.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` }, { transform: 'none' }],
+      { duration: ms, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'both', direction: 'normal' }).finished.catch(() => {});
+  const open = f => {
+    src = visible(f); if (!src) return;
+    back = document.activeElement;
+    const title = f.querySelector('figcaption b')?.textContent || '', sub = f.querySelector('figcaption span')?.textContent || '';
+    view = document.createElement('div'); view.className = 'fv'; view.setAttribute('role', 'dialog'); view.setAttribute('aria-modal', 'true'); view.setAttribute('aria-label', title);
+    const pic = src.cloneNode(true); pic.classList.add('fv-pic'); pic.removeAttribute('loading');
+    if (pic.tagName === 'svg') { pic.classList.add('tr-in'); pic.classList.remove('chart-m'); }
+    view.innerHTML = `<div class="fv-bar"><p class="fv-t"><b></b><span></span></p><button type="button" class="iconbtn fv-x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="fv-stage"></div>`;
+    view.querySelector('.fv-t b').textContent = title; view.querySelector('.fv-t span').textContent = sub;
+    view.querySelector('.fv-stage').append(pic); document.body.append(view);
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => { view.classList.add('on'); fly(pic, src.getBoundingClientRect(), pic.getBoundingClientRect(), 420); });
+    view.querySelector('.fv-x').addEventListener('click', () => history.back());
+    view.addEventListener('click', e => { if (e.target === view || e.target.classList.contains('fv-stage')) history.back(); });
+    view.querySelector('.fv-x').focus();
+    history.pushState({ fv: 1 }, '');
+  };
+  const close = async () => {
+    if (!view) return; const v = view, pic = v.querySelector('.fv-pic'); view = null;
+    v.classList.remove('on');
+    const to = src.getBoundingClientRect(), from = pic.getBoundingClientRect();
+    if (!still && pic.animate && to.width) await Promise.race([pic.animate([{ transform: 'none' }, { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width}, ${to.height / from.height})` }], { duration: 300, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'both' }).finished.catch(() => {}), new Promise(r => setTimeout(r, 420))]);
+    v.remove(); document.documentElement.style.overflow = ''; back && back.focus && back.focus({ preventScroll: true });
+  };
+  addEventListener('popstate', () => { if (view) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && view) { e.preventDefault(); history.back(); } });
+  figs.forEach(f => {
+    const a = f.querySelector('.frame > a'), frame = f.querySelector('.frame');
+    if (a) a.addEventListener('click', e => { e.preventDefault(); open(f); });
+    else if (frame) { frame.classList.add('fv-zoomable'); frame.tabIndex = 0; frame.setAttribute('role', 'button'); frame.setAttribute('aria-label', 'Open the chart larger');
+      frame.addEventListener('click', () => open(f)); frame.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(f); } }); }
+  });
+})();
