@@ -169,3 +169,18 @@
 .reader-stage img { max-width: none; max-height: none; height: auto; }
 .reader-stage.scrolls img { display: inline-block; margin: 0 auto; }
 .reader-bot[hidden] { display: none; }
+/* v32: the notebook's side column holds the section list and, at its foot, the map key, which sits on the
+   same line as the "01 / 14" caption. The caption has room above it on every block. */
+.fsrc .src-view > .src-cap { margin-top: var(--s5); }
+.src-side { display: flex; flex-direction: column; contain: size; min-height: 100%; }
+.src-side .src-ix { flex: 1 1 auto; min-height: 0; max-height: none; }
+.src-side .mini-key { flex: none; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: var(--s3); margin: var(--s5) 0 0; padding: 0; border: 0;
+  font: 400 12px/1 var(--font-mono); height: 29px; align-items: center; }
+.mini-key li { white-space: nowrap; gap: 6px; }
+.mini-key .k-text { background: none; height: 10px; border-top: 1.5px solid var(--line-2); border-bottom: 1.5px solid var(--line-2); border-radius: 0; box-sizing: border-box; }
+.mini-key .k-code { opacity: 0.55; }
+.mini-key .k-head { height: 3px; border-radius: 1px; }
+@media (max-width: 960px) {
+  .src-side { display: contents; }
+  .src-side .mini-key { order: 2; justify-content: flex-start; gap: var(--s4); margin-top: var(--s3); height: auto; }
+}
