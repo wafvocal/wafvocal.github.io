@@ -1085,3 +1085,14 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .next-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .next-top svg { transition: none; } }
 @media (max-width: 860px) { .dots-sign { height: clamp(110px, 30vw, 200px); } }
+
+/* v32: the code link is a card beside Role, the same height, with the same label voice. */
+.role-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4); align-items: stretch; margin-top: var(--s6); }
+.role-row .case-role { margin: 0; }
+.repo-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s2); min-width: 200px; padding: var(--s4) var(--s5); border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+.repo-card-k { font: 500 13px/1.8 var(--font-mono); color: var(--accent); }
+.repo-card-t { display: inline-flex; align-items: center; gap: var(--s2); font-size: 17px; font-weight: 500; }
+.repo-card .ext { width: 12px; height: 12px; }
+.repo-card:hover { border-color: var(--muted); background: var(--surface-2); }
+.repo-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .role-row { grid-template-columns: minmax(0, 1fr); } .repo-card { min-width: 0; } }
