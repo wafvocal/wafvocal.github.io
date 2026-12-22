@@ -1103,3 +1103,9 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .case-page .contact .wrap { padding-top: var(--s8); }
 .case-page footer.contact { margin-top: 0; }
 .case-page main > .next, .case-page .next { padding-bottom: var(--s8); }
+
+/* v32: reading progress in the case menu: a fill along each link's left rule, a check once the section is read. */
+.toc a { position: relative; }
+.toc a::before { content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: calc(var(--read, 0) * 100%); background: color-mix(in oklab, var(--accent) 45%, transparent); }
+.toc a[aria-current]::before { background: var(--accent); }
+.toc a.read::after { content: ""; display: inline-block; width: 7px; height: 4px; margin-left: var(--s2); border: solid var(--muted); border-width: 0 0 1.5px 1.5px; transform: translateY(-3px) rotate(-45deg); }
