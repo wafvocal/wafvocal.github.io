@@ -1375,3 +1375,14 @@ tr.sel .sk-chev { transform: rotate(45deg); border-color: var(--accent); }
 .dt thead th { font: 500 12px/1.4 var(--font-mono); color: var(--muted); }
 @media print { .dt { display: block; } .dt summary { display: none; } .dt table { display: table; } }
 .dt table { width: min(100%, 560px); }
+
+/* v35: Related work: other work that shares this project's skills */
+.rel-lede { margin: 0 0 var(--s4); color: var(--muted); }
+.rel { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.rel a { display: grid; gap: var(--s1); height: 100%; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color 160ms var(--ease); }
+.rel a:hover { border-color: var(--muted); }
+.rel a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rel-g { font: 500 11px/1.4 var(--font-mono); color: var(--muted); }
+.rel b { font-size: 16px; font-weight: 600; }
+.rel-s { font-size: 13px; line-height: 1.45; color: var(--accent); }
+@media (max-width: 640px) { .rel { grid-template-columns: minmax(0, 1fr); } }

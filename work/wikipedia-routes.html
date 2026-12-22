@@ -18,9 +18,9 @@
 <script>(()=>{const ok=v=>v==="light"||v==="dark";let t=null;try{t=new URLSearchParams(location.search).get("theme")}catch(e){}if(!ok(t))try{t=localStorage.getItem("theme")}catch(e){}if(!ok(t))try{t=sessionStorage.getItem("theme")}catch(e){}if(!ok(t))t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=124">
-<link rel="stylesheet" href="../source.css?v=124">
-<link rel="stylesheet" href="../tryit.css?v=124">
+<link rel="stylesheet" href="../style.css?v=125">
+<link rel="stylesheet" href="../source.css?v=125">
+<link rel="stylesheet" href="../tryit.css?v=125">
 </head>
 <body class="case-page" data-short="Wikipedia traffic routes" data-slug="wikipedia-routes">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -54,7 +54,7 @@
 </header>
 <ol class="tldr" aria-label="Key results"><li><b>24% → 36%</b><span>Share of arrivals from another article, 2018 to 2025</span></li><li><b>46.8% → 44.5%</b><span>Search engine share over the same matched months</span></li><li><b>79%</b><span>Of the fall in search share that happened within the same articles</span></li></ol>
 <div class="case-grid">
-<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#try">Explore</a></li><li><a href="#question">Question</a></li><li><a href="#data">Data</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#method">Method</a></li><li><a href="#checks">Validation</a></li><li><a href="#findings">Findings</a></li><li><a href="#source">Materials</a></li><li><a href="#why">Implications</a></li><li><a href="#limits">Limits</a></li><li><a href="#code">Code</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#try">Explore</a></li><li><a href="#question">Question</a></li><li><a href="#data">Data</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#method">Method</a></li><li><a href="#checks">Validation</a></li><li><a href="#findings">Findings</a></li><li><a href="#source">Materials</a></li><li><a href="#why">Implications</a></li><li><a href="#limits">Limits</a></li><li><a href="#code">Code</a></li><li><a href="#related">Related</a></li></ol></nav>
 <div class="case-body">
 <section id="try" class="try" aria-labelledby="h-try"><h2 id="h-try">Explore the data</h2><script type="application/json">{"kind":"waffle","states":["2018","2025"],"rows":[["Search engine",[46.84,44.46],[99993611,94721488]],["Article link",[24.01,35.88],[51248484,76443232]],["Unattributed",[25.04,16.64],[53449440,35453153]],["Other Wikimedia",[1.82,2.17],[3874510,4621173]],["External site",[2.29,0.84],[4897957,1797753]]],"hi":1}</script><p class="try-q">Each square is 1% of arrivals at English Wikipedia articles, in the eight calendar months shared by 2018 and 2025.</p><div class="seg try-seg" role="group" aria-label="Year"><button type="button" aria-pressed="true" data-i="0">2018</button><button type="button" aria-pressed="false" data-i="1">2025</button></div><div class="try-waffle-wrap"><div class="try-waffle" aria-hidden="true"></div><ul class="try-key" aria-live="polite"></ul></div></section>
 <section id="question" aria-labelledby="h-q"><h2 id="h-q">Question</h2><p>Readers reach an article from a search engine, another article, another Wikimedia site, an external site or an unrecorded source. How has that mix changed, and did search lose share because readers moved to other articles or because the same articles are reached differently?</p></section>
@@ -67,6 +67,7 @@
 <section id="why" aria-labelledby="h-w"><h2 id="h-w">Implications</h2><p>Internal links now bring in more than a third of arrivals, so how articles link to each other affects reach more than it did in 2018. Because 79% of the search decline happened inside the same articles, the shift reflects how readers navigate, not which topics they read.</p></section>
 <section id="limits" aria-labelledby="h-l"><h2 id="h-l">Limits</h2><ul class="lim"><li>The clickstream drops referrer pairs seen fewer than ten times a month, so rare routes are undercounted</li><li>Route shares count arrivals, not readers, so one person can count many times</li></ul></section>
 <section id="code" aria-labelledby="h-code"><h2 id="h-code">Code</h2><div class="code-card"><div><span class="code-repo" translate="no">wafvocal/BDCC-Lab-2</span><span class="code-note">Full code, documentation and outputs for this project</span></div><a class="btn btn--primary" href="https://github.com/wafvocal/BDCC-Lab-2">Open on GitHub<svg class="ext" aria-hidden="true"><use href="#ext"/></svg></a></div></section>
+<section id="related" aria-labelledby="h-rel"><h2 id="h-rel">Related work</h2><p class="rel-lede">Other work that used the same skills.</p><ul class="rel"><li><a href="../#j1"><span class="rel-g">Internships</span><b>Converge ICT</b><span class="rel-s">Data engineering at scale, Analytics and BI</span></a></li><li><a href="deadlock-playstyles.html"><span class="rel-g">Projects</span><b>Ranked match</b><span class="rel-s">Data engineering at scale, Technical, process and editorial writing</span></a></li><li><a href="coursera-recommender.html"><span class="rel-g">Projects</span><b>Coursera</b><span class="rel-s">Data engineering at scale, Technical, process and editorial writing</span></a></li><li><a href="../#j2"><span class="rel-g">Internships</span><b>Novo Nordisk</b><span class="rel-s">Analytics and BI</span></a></li></ul></section>
 </div>
 </div>
 </main>
@@ -94,11 +95,11 @@
 <ul class="pal-list" id="pal-list" role="listbox" aria-label="Results"></ul>
 <p class="pal-count" id="pal-count" aria-live="polite"></p>
 </dialog>
-<script src="../figures.js?v=124"></script>
-<script src="../site.js?v=124"></script>
-<script src="../source.js?v=124" defer></script>
-<script src="../tryit.js?v=124" defer></script>
-<script src="../sign.js?v=124" defer></script>
+<script src="../figures.js?v=125"></script>
+<script src="../site.js?v=125"></script>
+<script src="../source.js?v=125" defer></script>
+<script src="../tryit.js?v=125" defer></script>
+<script src="../sign.js?v=125" defer></script>
 <script>
 {
 const m=document.getElementById('menu-btn'),n=document.getElementById('nav-links');const S=o=>{m.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o)};

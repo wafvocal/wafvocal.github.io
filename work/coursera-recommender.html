@@ -18,9 +18,9 @@
 <script>(()=>{const ok=v=>v==="light"||v==="dark";let t=null;try{t=new URLSearchParams(location.search).get("theme")}catch(e){}if(!ok(t))try{t=localStorage.getItem("theme")}catch(e){}if(!ok(t))try{t=sessionStorage.getItem("theme")}catch(e){}if(!ok(t))t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=124">
-<link rel="stylesheet" href="../source.css?v=124">
-<link rel="stylesheet" href="../tryit.css?v=124">
+<link rel="stylesheet" href="../style.css?v=125">
+<link rel="stylesheet" href="../source.css?v=125">
+<link rel="stylesheet" href="../tryit.css?v=125">
 </head>
 <body class="case-page" data-short="Coursera recommender" data-slug="coursera-recommender">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -54,7 +54,7 @@
 </header>
 <ol class="tldr" aria-label="Key results"><li><b>0.355</b><span>Hit rate at 10 for tuned association rules, against 0.161 for popularity</span></li><li><b>81 to 85%</b><span>Hit rate when the next course comes from an institution the learner already knows</span></li><li><b>11 of 829</b><span>Cross-institution rules that pass the significance, stability and identity tests</span></li></ol>
 <div class="case-grid">
-<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#try">Explore</a></li><li><a href="#question">Question</a></li><li><a href="#data">Data</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#method">Method</a></li><li><a href="#checks">Validation</a></li><li><a href="#findings">Findings</a></li><li><a href="#source">Materials</a></li><li><a href="#why">Implications</a></li><li><a href="#limits">Limits</a></li><li><a href="#code">Code</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#try">Explore</a></li><li><a href="#question">Question</a></li><li><a href="#data">Data</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#method">Method</a></li><li><a href="#checks">Validation</a></li><li><a href="#findings">Findings</a></li><li><a href="#source">Materials</a></li><li><a href="#why">Implications</a></li><li><a href="#limits">Limits</a></li><li><a href="#code">Code</a></li><li><a href="#related">Related</a></li></ol></nav>
 <div class="case-body">
 <section id="try" class="try" aria-labelledby="h-try"><h2 id="h-try">Explore the data</h2><script type="application/json">{"kind":"dots","n":200,"states":[["A list of popular courses",16.12],["Association rules, tuned",35.5]],"total":"57,290"}</script><p class="try-q">Each dot is half a percent of the 57,290 test learners. A dot fills when the recommender’s top 10 contains the course that learner actually took next.</p><div class="seg try-seg" role="group" aria-label="Recommender"><button type="button" aria-pressed="true" data-i="0">Popular courses</button><button type="button" aria-pressed="false" data-i="1">Association rules</button></div><div class="try-dots" aria-hidden="true"></div><p class="try-out" aria-live="polite"></p></section>
 <section id="question" aria-labelledby="h-q"><h2 id="h-q">Question</h2><p>Each model gets one job: produce a top-10 list from the full catalog for every learner whose latest review is held out. Which approach finds that course, and how much of the result survives checks on identity, popularity and time?</p></section>
@@ -67,6 +67,7 @@
 <section id="why" aria-labelledby="h-w"><h2 id="h-w">Implications</h2><p>A model can beat popularity by a wide margin and still mostly recommend popular courses. Testing on popularity-adversarial samples showed which model actually personalizes, and the institution split showed where prediction works at all: for 71.4% of learners, every model is within 3 points of popularity.</p></section>
 <section id="limits" aria-labelledby="h-l"><h2 id="h-l">Limits</h2><ul class="lim"><li>The rules’ lead over item-based CF is smaller than the possible bias from merged reviewer names</li><li>Item-based CF covers 99.8% of the catalog, against 44.8% for the rules, so the winner depends on the goal</li></ul></section>
 <section id="code" aria-labelledby="h-code"><h2 id="h-code">Code</h2><div class="code-card"><div><span class="code-repo" translate="no">wafvocal/coursera-next-course-recommender</span><span class="code-note">Full code, documentation and outputs for this project</span></div><a class="btn btn--primary" href="https://github.com/wafvocal/coursera-next-course-recommender">Open on GitHub<svg class="ext" aria-hidden="true"><use href="#ext"/></svg></a></div></section>
+<section id="related" aria-labelledby="h-rel"><h2 id="h-rel">Related work</h2><p class="rel-lede">Other work that used the same skills.</p><ul class="rel"><li><a href="deadlock-playstyles.html"><span class="rel-g">Projects</span><b>Ranked match</b><span class="rel-s">Data engineering at scale, Machine learning and evaluation, Technical, process and editorial writing</span></a></li><li><a href="wikipedia-routes.html"><span class="rel-g">Projects</span><b>Wikipedia</b><span class="rel-s">Data engineering at scale, Technical, process and editorial writing</span></a></li><li><a href="pokemon-team-performance.html"><span class="rel-g">Projects</span><b>Pokélytics</b><span class="rel-s">Machine learning and evaluation, Technical, process and editorial writing</span></a></li><li><a href="reddit-bridges.html"><span class="rel-g">Projects</span><b>Reddit</b><span class="rel-s">Machine learning and evaluation, Technical, process and editorial writing</span></a></li></ul></section>
 </div>
 </div>
 </main>
@@ -94,11 +95,11 @@
 <ul class="pal-list" id="pal-list" role="listbox" aria-label="Results"></ul>
 <p class="pal-count" id="pal-count" aria-live="polite"></p>
 </dialog>
-<script src="../figures.js?v=124"></script>
-<script src="../site.js?v=124"></script>
-<script src="../source.js?v=124" defer></script>
-<script src="../tryit.js?v=124" defer></script>
-<script src="../sign.js?v=124" defer></script>
+<script src="../figures.js?v=125"></script>
+<script src="../site.js?v=125"></script>
+<script src="../source.js?v=125" defer></script>
+<script src="../tryit.js?v=125" defer></script>
+<script src="../sign.js?v=125" defer></script>
 <script>
 {
 const m=document.getElementById('menu-btn'),n=document.getElementById('nav-links');const S=o=>{m.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o)};

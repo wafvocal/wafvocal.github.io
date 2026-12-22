@@ -18,9 +18,9 @@
 <script>(()=>{const ok=v=>v==="light"||v==="dark";let t=null;try{t=new URLSearchParams(location.search).get("theme")}catch(e){}if(!ok(t))try{t=localStorage.getItem("theme")}catch(e){}if(!ok(t))try{t=sessionStorage.getItem("theme")}catch(e){}if(!ok(t))t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=124">
-<link rel="stylesheet" href="../source.css?v=124">
-<link rel="stylesheet" href="../tryit.css?v=124">
+<link rel="stylesheet" href="../style.css?v=125">
+<link rel="stylesheet" href="../source.css?v=125">
+<link rel="stylesheet" href="../tryit.css?v=125">
 </head>
 <body class="case-page" data-short="Ranked match playstyles" data-slug="deadlock-playstyles">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -54,7 +54,7 @@
 </header>
 <ol class="tldr" aria-label="Key results"><li><b>0.96</b><span>Half-sample agreement (ARI) of the Laner and Fighter split, found in 42 of 44 heroes</span></li><li><b>+3.4</b><span>Points of win rate for Fighters over their own hero’s average</span></li><li><b>+0.0008</b><span>Test AUC from archetypes once the 6:00 soul lead is in the model</span></li></ol>
 <div class="case-grid">
-<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#question">Question</a></li><li><a href="#data">Data</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#method">Method</a></li><li><a href="#checks">Validation</a></li><li><a href="#findings">Findings</a></li><li><a href="#source">Materials</a></li><li><a href="#why">Implications</a></li><li><a href="#limits">Limits</a></li><li><a href="#code">Code</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#question">Question</a></li><li><a href="#data">Data</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#method">Method</a></li><li><a href="#checks">Validation</a></li><li><a href="#findings">Findings</a></li><li><a href="#source">Materials</a></li><li><a href="#why">Implications</a></li><li><a href="#limits">Limits</a></li><li><a href="#code">Code</a></li><li><a href="#related">Related</a></li></ol></nav>
 <div class="case-body">
 
 <section id="question" aria-labelledby="h-q"><h2 id="h-q">Question</h2><p>Within the same hero, does early-game playstyle predict winning a ranked match beyond hero choice, rank and the team’s soul lead at six minutes?</p></section>
@@ -67,6 +67,7 @@
 <section id="why" aria-labelledby="h-w"><h2 id="h-w">Implications</h2><p>Fighters do win more often, but a model that already knows the 6:00 soul lead gains almost nothing from knowing how someone plays. In this data the early economy carries the signal, so advice built on playstyle labels alone would add little.</p></section>
 <section id="limits" aria-labelledby="h-l"><h2 id="h-l">Limits</h2><ul class="lim"><li>Stat snapshots are three minutes apart early in a match, so features lean on the 6:00 snapshot plus exact item and death times</li><li>The data covers matches from 6 to 30 November 2026 only</li></ul></section>
 <section id="code" aria-labelledby="h-code"><h2 id="h-code">Code</h2><div class="code-card"><div><span class="code-repo" translate="no">wafvocal/BDCC-Final-Project</span><span class="code-note">Full code, documentation and outputs for this project</span></div><a class="btn btn--primary" href="https://github.com/wafvocal/BDCC-Final-Project">Open on GitHub<svg class="ext" aria-hidden="true"><use href="#ext"/></svg></a></div></section>
+<section id="related" aria-labelledby="h-rel"><h2 id="h-rel">Related work</h2><p class="rel-lede">Other work that used the same skills.</p><ul class="rel"><li><a href="coursera-recommender.html"><span class="rel-g">Projects</span><b>Coursera</b><span class="rel-s">Data engineering at scale, Machine learning and evaluation, Technical, process and editorial writing</span></a></li><li><a href="wikipedia-routes.html"><span class="rel-g">Projects</span><b>Wikipedia</b><span class="rel-s">Data engineering at scale, Technical, process and editorial writing</span></a></li><li><a href="pokemon-team-performance.html"><span class="rel-g">Projects</span><b>Pokélytics</b><span class="rel-s">Machine learning and evaluation, Technical, process and editorial writing</span></a></li><li><a href="reddit-bridges.html"><span class="rel-g">Projects</span><b>Reddit</b><span class="rel-s">Machine learning and evaluation, Technical, process and editorial writing</span></a></li></ul></section>
 </div>
 </div>
 </main>
@@ -94,11 +95,11 @@
 <ul class="pal-list" id="pal-list" role="listbox" aria-label="Results"></ul>
 <p class="pal-count" id="pal-count" aria-live="polite"></p>
 </dialog>
-<script src="../figures.js?v=124"></script>
-<script src="../site.js?v=124"></script>
-<script src="../source.js?v=124" defer></script>
-<script src="../tryit.js?v=124" defer></script>
-<script src="../sign.js?v=124" defer></script>
+<script src="../figures.js?v=125"></script>
+<script src="../site.js?v=125"></script>
+<script src="../source.js?v=125" defer></script>
+<script src="../tryit.js?v=125" defer></script>
+<script src="../sign.js?v=125" defer></script>
 <script>
 {
 const m=document.getElementById('menu-btn'),n=document.getElementById('nav-links');const S=o=>{m.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o)};
