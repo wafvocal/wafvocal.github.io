@@ -571,8 +571,9 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   const lis = [...ul.children];
   let raf = 0;
   const upd = () => { raf = 0;
-    lis.forEach((li, i) => {
-      const card = li.firstElementChild, next = lis[i + 1];
+    const vis = lis.filter(li => !li.hidden);
+    vis.forEach((li, i) => {
+      const card = li.firstElementChild, next = vis[i + 1];
       if (!next) { card.style.setProperty('--sink', 0); return; }
       const a = li.getBoundingClientRect(), b = next.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, 1 - (b.top - a.top) / a.height));
@@ -745,4 +746,22 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   const dd = row.querySelector('dd'); dd.textContent = `${when}, `;
   const a = document.createElement('a'); a.textContent = top[0]; if (top[2]) a.href = top[2]; else a.removeAttribute('href');
   dd.append(top[2] ? a : top[0]); row.hidden = false;
+})();
+
+/* Projects: filter by where the work came from (course, lab, internship). Visible cards renumber so the
+   stacking layout keeps its even offsets; cards that return fade in. */
+(() => {
+  const bar = document.querySelector('.pf-bar'), ul = document.querySelector('.projects'); if (!bar || !ul) return;
+  const chips = [...bar.querySelectorAll('.pf-chip')], lis = [...ul.children];
+  const apply = g => {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.g === g)));
+    let k = 0;
+    lis.forEach(li => {
+      const on = !g || li.dataset.g === g;
+      if (on && li.hidden) { li.classList.remove('pf-in'); void li.offsetWidth; li.classList.add('pf-in'); }
+      li.hidden = !on; if (on) li.style.setProperty('--i', k++);
+    });
+    dispatchEvent(new Event('scroll'));
+  };
+  chips.forEach(c => c.addEventListener('click', () => apply(c.dataset.g)));
 })();
