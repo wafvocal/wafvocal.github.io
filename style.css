@@ -1018,3 +1018,9 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
   .projects.stack .proj-name { grid-area: name; } .projects.stack .proj-title { grid-area: title; } .projects.stack .proj-role { grid-area: role; } .projects.stack .proj-meta { grid-area: meta; }
   .projects.stack .proj-chart { grid-area: chart; height: auto; min-height: 290px; }
 }
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; }
+.odo-c { display: inline-block; height: 1.15em; line-height: 1.15em; overflow: hidden; vertical-align: bottom; }
+.odo-s { display: block; white-space: pre; line-height: 1.15em; transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); }
+.odo span { font-size: inherit; font-weight: inherit; font-family: inherit; color: inherit; margin: 0; padding: 0; letter-spacing: inherit; }
+.odo > span { display: inline-block; height: 1.15em; line-height: 1.15em; }
+.odo .odo-s { display: block; }
