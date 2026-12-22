@@ -82,9 +82,9 @@
 
   const size = () => {
     const r = stage.getBoundingClientRect();
-    W = Math.max(200, Math.round(r.width)); H = Math.max(120, Math.round(r.height)); dpr = Math.min(2, devicePixelRatio || 1);
+    W = Math.max(200, Math.round(r.width)); H = Math.max(120, Math.round(r.height)); dpr = Math.min(3, devicePixelRatio || 1);
     cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);   // draw in device pixels so every dot lands on whole pixels at any zoom
     shapes = DRAW.map(sample);
     const n = Math.max(...shapes.map(s => s.length));
     parts = Array.from({ length: n }, (_, i) => { const p = shapes[cur][i % shapes[cur].length]; return { x: p.x, y: p.y, sx: p.x, sy: p.y, tx: p.x, ty: p.y, c: p.c, pc: p.c, c2: p.c, a: i < shapes[cur].length ? 1 : 0, pa: 1, ta: 1, d: 0, bend: 0 }; });
@@ -107,10 +107,12 @@
     loop();
   };
 
+  // Dots snap to whole device pixels: same size and spacing at every browser zoom level.
   const draw = () => {
-    ctx.clearRect(0, 0, W, H);
+    const D = dpr, sq = Math.max(2, Math.round(SQ * D)), gd = Math.max(1, Math.round(1.5 * D)), half = Math.floor(sq / 2), gh = Math.floor(gd / 2);
+    ctx.clearRect(0, 0, cv.width, cv.height);
     ctx.fillStyle = col.grid;
-    for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
+    for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) ctx.fillRect(Math.round(x * D) - gh, Math.round(y * D) - gh, gd, gd);
     for (const p of parts) {
       if (p.a < 0.02) continue;
       let x = p.x, y = p.y;
@@ -118,7 +120,7 @@
       if (dd < 2500) { const f = (1 - Math.sqrt(dd) / 50) * 14; const m = Math.sqrt(dd) || 1; x += dx / m * f; y += dy / m * f; }
       ctx.globalAlpha = p.a;
       ctx.fillStyle = col[p.c] || col.ctx;
-      ctx.fillRect(x - SQ / 2, y - SQ / 2, SQ, SQ);
+      ctx.fillRect(Math.round(x * D) - half, Math.round(y * D) - half, sq, sq);
     }
     ctx.globalAlpha = 1;
   };
@@ -145,7 +147,11 @@
   stage.addEventListener('pointermove', e => { if (reduce) return; const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; loop(); });
   stage.addEventListener('pointerleave', () => { px = py = -999; loop(); });
   new MutationObserver(() => { col = css(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  let rt = 0; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { size(); draw(); }, 120); }).observe(stage);
+  let rt = 0; const redo = () => { clearTimeout(rt); rt = setTimeout(() => { size(); draw(); }, 120); };
+  new ResizeObserver(redo).observe(stage);
+  // Browser zoom changes the device pixel ratio without always resizing the stage; watch for that too.
+  const watchDpr = () => { const mq = matchMedia(`(resolution: ${devicePixelRatio}dppx)`); mq.addEventListener('change', () => { redo(); watchDpr(); }, { once: true }); };
+  watchDpr();
 
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { size(); draw(); });
   window.__morphTo = i => { if (shapes.length) go(i); };

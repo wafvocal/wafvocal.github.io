@@ -345,15 +345,72 @@ document.documentElement.classList.add("js");
   }));
 })();
 
-/* Timeline: pointing at or focusing an item reads its result below the chart */
+/* Journey timeline: the track scrolls sideways (drag, swipe, wheel with shift, slider, arrows). A playhead at the
+   track's center reads out the milestone under it. The first time it comes into view it plays once from May 2024 to now. */
 (() => {
-  const read = document.getElementById('tl-read');
-  if (!read) return;
-  const evs = [...document.querySelectorAll('.tl-ev')];
-  const plate = document.querySelector('.tl-plate');
-  if (plate && plate.scrollWidth > plate.clientWidth) plate.scrollLeft = plate.scrollWidth;
-  const say = el => { evs.forEach(e => e.classList.toggle('on', e === el)); read.innerHTML = ''; const b = document.createElement('b'); b.textContent = el.dataset.t + '. '; read.append(b, el.dataset.d); };
-  evs.forEach(el => { el.setAttribute('tabindex', '0'); el.addEventListener('mouseenter', () => say(el)); el.addEventListener('focus', () => say(el)); });
+  const plate = document.querySelector('.tl-plate'); if (!plate) return;
+  const track = plate.querySelector('.tl-track'), range = plate.querySelector('.tl-range'), when = plate.querySelector('.tl-when');
+  const read = document.getElementById('tl-read'), evs = [...plate.querySelectorAll('.tl-ev')];
+  const P = +plate.dataset.p, PAD = +plate.dataset.pad, NOW = +plate.dataset.now, END = +plate.dataset.end;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const label = v => { const t = Math.floor(v) + 4, y = 2024 + Math.floor(t / 12); return `${MON[t % 12]} ${y}`; };
+  const inner = () => track.querySelector('.tl-inner');
+  // The inner box has half a track of padding on each side, so month v sits under the playhead at this scrollLeft.
+  const toLeft = v => PAD + v * P;
+  const atHead = () => (track.scrollLeft - PAD) / P;
+  let cur = null, playing = false;
+  const say = el => {
+    if (el === cur) return; cur = el;
+    evs.forEach(e => e.classList.toggle('on', e === el));
+    if (!el) return;
+    read.innerHTML = ''; const b = document.createElement('b'); b.textContent = el.dataset.t + '. '; read.append(b, el.dataset.d);
+  };
+  const pick = v => {
+    let best = null, bd = 1e9;
+    evs.forEach(e => { const a = +e.dataset.a, b = +e.dataset.b; const d = v < a ? a - v : v > b ? v - b : 0; const w = b - a; if (d < bd - 1e-6 || (d === bd && w < (best ? best.dataset.b - best.dataset.a : 1e9))) { bd = d; best = e; } });
+    return bd <= 1.2 ? best : null;
+  };
+  // Bar labels slide along their bar so a bar that starts off-screen stays named.
+  const bars = evs.map(e => ({ r: e.querySelector('rect'), t: e.querySelector('.tl-lab') })).filter(o => o.r && o.t);
+  bars.forEach(o => { o.x1 = +o.r.getAttribute('x') + 2; o.x2 = +o.r.getAttribute('x') + +o.r.getAttribute('width'); o.w = o.t.getComputedTextLength(); });
+  const slide = () => { const left = track.scrollLeft - track.clientWidth / 2 + 10; bars.forEach(o => o.t.setAttribute('x', Math.max(o.x1, Math.min(left, o.x2 - o.w - 4)).toFixed(1))); };
+  const sync = () => {
+    slide();
+    const v = Math.max(0, Math.min(END, atHead()));
+    range.value = v.toFixed(2); when.textContent = label(v);
+    plate.classList.toggle('past-now', v > NOW + 0.3);
+    const e = pick(v); if (e) say(e);
+  };
+  track.addEventListener('scroll', sync, { passive: true });
+  const goTo = (v, smooth = true) => track.scrollTo({ left: toLeft(v), behavior: smooth && !still ? 'smooth' : 'auto' });
+  range.addEventListener('input', () => { stop(); goTo(+range.value, false); });
+  // Milestones in time order: starts of bars and points.
+  const marks = [...new Set(evs.map(e => +e.dataset.a))].sort((a, b) => a - b);
+  const step = d => { stop(); const v = atHead(); const t = d > 0 ? marks.find(x => x > v + 0.05) : [...marks].reverse().find(x => x < v - 0.05); if (t != null) goTo(t); };
+  plate.querySelector('.tl-prev').addEventListener('click', () => step(-1));
+  plate.querySelector('.tl-next').addEventListener('click', () => step(1));
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
+  evs.forEach(el => { el.setAttribute('tabindex', '-1'); el.addEventListener('click', () => { stop(); goTo(+el.dataset.a); }); el.addEventListener('mouseenter', () => say(el)); });
+  // Drag to pan with a mouse; touch uses native scrolling.
+  let x0 = null, s0 = 0;
+  track.addEventListener('pointerdown', e => { stop(); if (e.pointerType !== 'mouse') return; x0 = e.clientX; s0 = track.scrollLeft; track.classList.add('drag'); });
+  addEventListener('pointermove', e => { if (x0 == null) return; track.scrollLeft = s0 - (e.clientX - x0); });
+  addEventListener('pointerup', () => { x0 = null; track.classList.remove('drag'); });
+  track.addEventListener('wheel', () => stop(), { passive: true });
+  // One play-through from the start of the journey to now; any input stops it.
+  let raf = 0;
+  function stop() { if (playing) { cancelAnimationFrame(raf); playing = false; } }
+  const play = () => {
+    if (still) { goTo(NOW, false); return; }
+    playing = true; const t0 = performance.now(), D = 2600;
+    const tick = t => { if (!playing) return; const u = Math.min(1, (t - t0) / D), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      track.scrollLeft = toLeft(NOW * e); if (u < 1) raf = requestAnimationFrame(tick); else playing = false; };
+    raf = requestAnimationFrame(tick);
+  };
+  goTo(0, false); sync();
+  const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); play(); } }, { threshold: 0.4 });
+  io.observe(plate);
 })();
 
 /* Back to top goes to the very top (the sticky header is not a scroll target) */
@@ -393,6 +450,8 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     m = capOf();
     row.style.setProperty('--cap', m.cap.toFixed(1) + 'px');
     row.style.setProperty('--pad', m.pad.toFixed(1) + 'px');
+    // Short caps leave too little room for the definition at a readable size: keep the headword and "this is" only.
+    hi.classList.toggle('dict-compact', m.cap < 76);
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   addEventListener('resize', fit); fit();

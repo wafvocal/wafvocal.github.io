@@ -13,7 +13,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, u) => a + (b - a) * u;
   const mapX = d => Math.sign(d) * (54 * Math.abs(d) + 34 * (1 - Math.exp(-Math.abs(d) * 1.25)));
-  const mapS = d => 1 + 0.9 * Math.exp((-d * d) / 0.42);
+  const mapS = d => 1 + 0.45 * Math.exp((-d * d) / 0.42);
   const DRAG = 72, TAP_TAU = 0.13, THROW_TAU = 0.3;
   let W = 0, c = 1, v = 0, glide = null, drag = null, samples = [], raf = 0, shown = 1;
   const css = () => getComputedStyle(document.documentElement);
@@ -36,7 +36,7 @@
       el.style.transform = `translate(${CX + mapX(d) - 24}px,0) scale(${s * (1 + Math.min(sp, 14) * 0.02)},${s})`;
       el.style.filter = sp > 1.5 && !reduce ? `blur(${Math.min(4, sp * 0.2) * (1 - w * 0.5)}px)` : 'none';
     });
-    const lw = 64 + Math.min(sp, 14) * 4, hop = Math.pow(Math.abs(Math.cos(Math.PI * c)), 8) * (sp > 0.3 ? 1 : 0);
+    const lw = 56 + Math.min(sp, 14) * 4, hop = Math.pow(Math.abs(Math.cos(Math.PI * c)), 8) * (sp > 0.3 ? 1 : 0);
     lens.style.width = lw + 'px';
     lens.style.transform = `translate(${CX - lw / 2 - clamp(v, -14, 14)}px,${hop * -1.5}px)`;
     tk.clearRect(0, 0, W, 40);
