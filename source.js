@@ -1,4 +1,4 @@
-/* "From the source" blocks. Each block carries its own config in a JSON script tag. */
+/* "Original materials" blocks. Each block carries its own config in a JSON script tag. */
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = n => String(n).padStart(2, '0');

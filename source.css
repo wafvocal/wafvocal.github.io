@@ -1,4 +1,4 @@
-/* "From the source": one block shape for slides, a display board and a report notebook.
+/* "Original materials": one block shape for slides, a display board and a report notebook.
    Shared spine: head row, viewer, index rail (active item ink, the rest muted), caption bar. */
 
 .fsrc { margin-top: var(--s9); padding: var(--s6); border: 1px solid var(--line-2); border-radius: 14px; background: var(--surface); }
