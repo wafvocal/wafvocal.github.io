@@ -676,8 +676,30 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   });
 })();
 
-/* Save as PDF: opens the print dialog, which uses the print layout (one clean column). */
-document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => print()));
+/* Print-ready: a printed page is never scrolled, so nothing that waits for scrolling may stay empty.
+   - After the page loads, images marked to load on scroll are fetched in the background.
+   - Just before printing, everything that appears on scroll is switched to its finished state.
+   - Save as PDF waits until every image has loaded, then opens the print dialog. */
+(() => {
+  const eager = () => document.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = 'eager'; });
+  const finish = () => {
+    eager();
+    document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));
+    document.querySelectorAll('svg.tr').forEach(e => e.classList.add('tr-in'));
+    document.querySelectorAll('.act-row, .cg-row').forEach(e => e.classList.add('in'));
+  };
+  const loaded = () => Promise.all([...document.images].map(im => im.complete && im.naturalWidth ? null
+    : new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); setTimeout(r, 8000); })));
+  addEventListener('load', () => (window.requestIdleCallback || setTimeout)(eager, { timeout: 2500 }));
+  addEventListener('beforeprint', finish);
+  document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', async () => {
+    const label = b.querySelector('span'), was = label && label.textContent;
+    b.disabled = true; if (label) label.textContent = 'Preparing…';
+    finish(); await loaded();
+    b.disabled = false; if (label) label.textContent = was;
+    print();
+  }));
+})();
 
 
 /* Project previews: pointing at (or focusing) a link to a case study shows its headline, date and key results. */
