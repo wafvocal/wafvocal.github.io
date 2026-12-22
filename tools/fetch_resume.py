@@ -30,7 +30,8 @@ def thumbs(pdf="resume.pdf"):
         for line in blk.get("lines", []):
             text = "".join(sp["text"] for sp in line["spans"])
             digits = sum(ch.isdigit() for ch in text)
-            phone_like = digits >= 10 and not re.search(r"\d,\d{3}", text)  # any 10+ digit run that is not a counted figure
+            # Safety net for the header only, where contact details sit: any line there with 10 or more digits.
+            phone_like = line["bbox"][1] < page.rect.height * 0.15 and digits >= 10
             if private.search(text) or phone_like: boxes.append(fitz.Rect(line["bbox"]))
     for w in (168, 336):
         z = w / page.rect.width
