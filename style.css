@@ -1454,3 +1454,9 @@ svg.fv-pic { width: min(1100px, 100%); height: auto; max-height: 100%; padding: 
 .dm-y li .tie { display: inline-block; margin-left: 6px; font: 500 10px/1.4 var(--font-mono); padding: 1px 6px; border-radius: 999px; background: var(--surface-2); color: var(--accent); text-decoration: none; }
 @media (max-width: 960px) { .dm-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .dm-cols { grid-template-columns: minmax(0, 1fr); } }
+.fv-bar { align-items: center; }
+.fv-t { flex: 1; }
+.fv-n { font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.fv-keys { font: 500 11px/1 var(--font-mono); color: var(--muted); }
+.fv-keys kbd { display: inline-block; min-width: 20px; padding: 3px 5px; margin-right: 2px; border: 1px solid var(--line-2); border-radius: 4px; text-align: center; font: inherit; }
+@media (max-width: 700px) { .fv-keys { display: none; } }

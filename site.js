@@ -772,7 +772,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
 (() => {
   const figs = [...document.querySelectorAll('.case-body figure.cfig')]; if (!figs.length) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let view = null, src = null, back = null;
+  let view = null, src = null, back = null, cur = 0;
   const visible = f => [...f.querySelectorAll('.frame > a img, .frame > svg.chart, .frame > a > img')].find(e => e.getBoundingClientRect().width > 0) || f.querySelector('.frame img, .frame svg');
   const fly = (el, from, to, ms) => still || !el.animate ? Promise.resolve() :
     el.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` }, { transform: 'none' }],
@@ -784,7 +784,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     view = document.createElement('div'); view.className = 'fv'; view.setAttribute('role', 'dialog'); view.setAttribute('aria-modal', 'true'); view.setAttribute('aria-label', title);
     const pic = src.cloneNode(true); pic.classList.add('fv-pic'); pic.removeAttribute('loading');
     if (pic.tagName === 'svg') { pic.classList.add('tr-in'); pic.classList.remove('chart-m'); }
-    view.innerHTML = `<div class="fv-bar"><p class="fv-t"><b></b><span></span></p><button type="button" class="iconbtn fv-x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="fv-stage"></div>`;
+    view.innerHTML = `<div class="fv-bar"><p class="fv-t"><b></b><span></span></p><span class="fv-n" aria-hidden="true"></span><span class="fv-keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> figures · <kbd>Esc</kbd> close</span><button type="button" class="iconbtn fv-x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="fv-stage"></div>`;
     view.querySelector('.fv-t b').textContent = title; view.querySelector('.fv-t span').textContent = sub;
     view.querySelector('.fv-stage').append(pic); document.body.append(view);
     document.documentElement.style.overflow = 'hidden';
@@ -792,7 +792,25 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     view.querySelector('.fv-x').addEventListener('click', () => history.back());
     view.addEventListener('click', e => { if (e.target === view || e.target.classList.contains('fv-stage')) history.back(); });
     view.querySelector('.fv-x').focus();
+    cur = figs.indexOf(f);
+    view.querySelector('.fv-n').textContent = `${cur + 1} / ${figs.length}`;
     history.pushState({ fv: 1 }, '');
+  };
+  /* Arrow keys step through the page's figures without closing the view; the page behind follows. */
+  const step = d => {
+    if (!view) return; const i = cur + d; if (i < 0 || i >= figs.length) return;
+    const f = figs[i], next = visible(f); if (!next) return;
+    f.scrollIntoView({ block: 'center', behavior: 'instant' });
+    src = next; cur = i;
+    const old = view.querySelector('.fv-pic'), pic = next.cloneNode(true);
+    pic.classList.add('fv-pic'); pic.removeAttribute('loading');
+    if (pic.tagName === 'svg') { pic.classList.add('tr-in'); pic.classList.remove('chart-m'); }
+    view.querySelector('.fv-t b').textContent = f.querySelector('figcaption b')?.textContent || '';
+    view.querySelector('.fv-t span').textContent = f.querySelector('figcaption span')?.textContent || '';
+    view.querySelector('.fv-n').textContent = `${i + 1} / ${figs.length}`;
+    view.setAttribute('aria-label', view.querySelector('.fv-t b').textContent);
+    old.replaceWith(pic);
+    if (!still && pic.animate) pic.animate([{ opacity: 0, transform: `translateX(${d * 40}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
   };
   const close = async () => {
     if (!view) return; const v = view, pic = v.querySelector('.fv-pic'); view = null;
@@ -802,7 +820,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     v.remove(); document.documentElement.style.overflow = ''; back && back.focus && back.focus({ preventScroll: true });
   };
   addEventListener('popstate', () => { if (view) close(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && view) { e.preventDefault(); history.back(); } });
+  addEventListener('keydown', e => { if (!view) return; if (e.key === 'Escape') { e.preventDefault(); history.back(); } else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
   figs.forEach(f => {
     const a = f.querySelector('.frame > a'), frame = f.querySelector('.frame');
     if (a) a.addEventListener('click', e => { e.preventDefault(); open(f); });
