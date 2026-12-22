@@ -987,3 +987,21 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .mnl { display: inline-flex; align-items: center; gap: 6px; margin-left: var(--s3); color: var(--muted); font: 500 12px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
 .mnl::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--highlight); }
 .mnl.night::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+/* Build log day panel */
+.act-svg rect[data-d] { cursor: pointer; }
+.act-svg rect[data-d]:focus-visible { outline: none; stroke: var(--accent); stroke-width: 2; }
+.act-svg rect.sel { stroke: var(--ink); stroke-width: 2; }
+.act-day { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); min-height: 96px; }
+.act-hint { margin: 0; color: var(--muted); font-size: 14px; }
+.act-day-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s3); margin: 0 0 var(--s3); }
+.act-day-h b { font-weight: 500; }
+.act-day-h span { color: var(--muted); font: 500 13px/1 var(--font-mono); }
+.act-day-l { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.act-day-l li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 7.5rem; align-items: center; gap: var(--s4); font-size: 14px; }
+.act-day-l li > a, .act-day-l li > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.act-day-l a { text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+.act-day-l i { height: 6px; border-radius: 3px; background: var(--accent); width: calc(var(--f) * 100%); min-width: 4px; }
+.act-day-p > span:first-child { color: var(--muted) !important; }
+.act-day-p i { background: var(--muted); }
+.act-day-n { color: var(--muted); font: 500 12px/1 var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .act-day-l li { grid-template-columns: minmax(0, 1fr) auto; } .act-day-l i { grid-column: 1 / -1; grid-row: 2; } }

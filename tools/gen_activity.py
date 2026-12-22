@@ -17,6 +17,27 @@ def github():
     days = {x["date"]: x["contributionCount"] for w in u["contributionsCollection"]["contributionCalendar"]["weeks"] for x in w["contributionDays"]}
     return days, dt.date.fromisoformat(u["createdAt"][:10])
 
+# Repository names as the site shows them. The pair project's repo carries a partner's name, so it gets a label.
+LABELS = {"Accesslab_MiniProject_Alcantara-Vocal": "Accesslab mini project"}
+
+def by_day():
+    """Public commits per repository per day, for the day panel. Private work is never named."""
+    q = ('{ user(login:"%s"){ contributionsCollection{ commitContributionsByRepository(maxRepositories:100){ '
+         'repository{ name owner{ login } isPrivate url } contributions(first:100){ nodes{ occurredAt commitCount } } } } } }') % USER
+    out = subprocess.run(["gh", "api", "graphql", "-f", f"query={q}"], capture_output=True, text=True, check=True).stdout
+    days = {}
+    for r in json.loads(out)["data"]["user"]["contributionsCollection"]["commitContributionsByRepository"]:
+        repo = r["repository"]
+        if repo["isPrivate"]: continue
+        name = LABELS.get(repo["name"], repo["name"])
+        url = repo["url"] if repo["owner"]["login"] == USER and name == repo["name"] else None
+        for n in r["contributions"]["nodes"]:
+            d = n["occurredAt"][:10]
+            row = next((x for x in days.setdefault(d, []) if x[0] == name), None)
+            if row: row[1] += n["commitCount"]
+            else: days[d].append([name, n["commitCount"], url])
+    return days
+
 def heatmap(counts, start, end, cuts, cls, unit, note=None):
     s0 = start - dt.timedelta(days=(start.weekday() + 1) % 7)  # weeks start on Sunday
     P, C, TOP = 16, 13, 22
@@ -36,7 +57,8 @@ def heatmap(counts, start, end, cuts, cls, unit, note=None):
             n = counts.get(d.isoformat(), 0)
             lv = sum(n >= c for c in cuts)
             label = f"{d:%a %d %b %Y}: {n} {unit if n != 1 else unit[:-1]}"
-            o.append(f'<rect class="c {cls}{lv}" style="--w:{w}" x="{w * P}" y="{TOP + k * P}" width="{C}" height="{C}" rx="3"><title>{label}</title></rect>')
+            act = f' data-d="{d.isoformat()}" data-n="{n}" tabindex="0" role="button" aria-label="{label}"' if n else ""
+            o.append(f'<rect class="c {cls}{lv}" style="--w:{w}" x="{w * P}" y="{TOP + k * P}" width="{C}" height="{C}" rx="3"{act}><title>{label}</title></rect>')
     if note:
         a, b, text = note
         xa = ((a - s0).days // 7) * P; xb = ((b - s0).days // 7) * P + C
@@ -58,7 +80,8 @@ def build():
             f'{legend("g", "GitHub")}</div><p class="act-tot"><b>{total:,}</b> contributions<span>{active} active days since {start:%B %Y}</span></p></div>')
     return ('<!--ACTIVITY:start--><section class="wrap sec" id="activity" aria-labelledby="act-h">\n'
             f'<h2 class="sec-title" id="act-h">Build log <span>Updated daily, last on {END.day} {END:%b %Y}</span></h2>\n'
-            f'<div class="act-plate">{body}</div>\n</section><!--ACTIVITY:end-->')
+            f'<div class="act-plate">{body}<div class="act-day" id="act-day" aria-live="polite"><p class="act-hint">Select a day to see what was worked on.</p></div></div>\n'
+            f'<script type="application/json" id="act-data">{json.dumps({d: v for d, v in by_day().items() if start.isoformat() <= d}, ensure_ascii=False, separators=(",", ":"))}</script>\n</section><!--ACTIVITY:end-->')
 
 if __name__ == "__main__":
     s = open("index.html", encoding="utf-8").read()
