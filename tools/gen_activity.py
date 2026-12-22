@@ -8,7 +8,7 @@ calendar is read. Writes the section into index.html between the ACTIVITY marker
 import datetime as dt, json, re, subprocess
 
 USER = "wafvocal"
-END = dt.date.today()
+END = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).date()  # Manila date, also on the UTC build server
 
 def github():
     q = '{ user(login:"%s"){ createdAt contributionsCollection{ contributionCalendar{ weeks{ contributionDays{ date contributionCount }}}}}}' % USER

@@ -1,7 +1,7 @@
 """Builds the homepage Scale and Timeline sections from figures already on the site, and inserts them into index.html.
 Run: python gen_sections.py (idempotent: it replaces the sections between their markers)."""
 import datetime, html, math, re
-TODAY = datetime.date.today()
+TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).date()  # Manila date, also on UTC servers
 E = html.escape
 
 ITEMS = [("Wikipedia referral records", 2.48e9, "2.48B", "work/wikipedia-routes.html"),

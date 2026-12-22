@@ -23,14 +23,21 @@ def thumbs(pdf="resume.pdf"):
     except ImportError:
         print("PyMuPDF or Pillow missing: miniatures not refreshed"); return
     page = fitz.open(pdf)[0]
-    private = re.compile(r"@|\+?\d[\d\s()-]{6,}\d")
-    boxes = [fitz.Rect(b[:4]) for b in page.get_text("blocks") if private.search(b[4])]
+    # An email address, or a Philippine mobile number (+63 9xx xxx xxxx or 09xx xxx xxxx). Date ranges do not match.
+    private = re.compile(r"\S+@\S+\.\w+|(?:\+?63|0)\s?9\d{2}[\s-]?\d{3}[\s-]?\d{4}")
+    boxes = []
+    for blk in page.get_text("dict")["blocks"]:
+        for line in blk.get("lines", []):
+            text = "".join(sp["text"] for sp in line["spans"])
+            digits = sum(ch.isdigit() for ch in text)
+            phone_like = digits >= 10 and not re.search(r"\d,\d{3}", text)  # any 10+ digit run that is not a counted figure
+            if private.search(text) or phone_like: boxes.append(fitz.Rect(line["bbox"]))
     for w in (168, 336):
         z = w / page.rect.width
         pix = page.get_pixmap(matrix=fitz.Matrix(z, z), alpha=False)
         im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
         for r in boxes:
-            box = (0, max(0, int((r.y0 - 2) * z)), im.width, min(im.height, int((r.y1 + 2) * z) + 1))
+            box = (max(0, int((r.x0 - 2) * z)), max(0, int((r.y0 - 1) * z)), min(im.width, int((r.x1 + 2) * z) + 1), min(im.height, int((r.y1 + 1) * z) + 1))
             im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(w / 56)), box)
         im.save(f"resume-thumb-{w}.webp", quality=82)
     print(f"miniatures refreshed, {len(boxes)} contact line(s) blurred")
