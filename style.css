@@ -1065,4 +1065,13 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
   .dots-sign { grid-column: 1; grid-row: 2; align-self: end; height: clamp(150px, 15vw, 210px); }
   .colophon { grid-row: 3; }
 }
+
+/* v32: Timeline: the kind buttons share the title's row, right-aligned, as controls for the box below. */
+@media (min-width: 900px) {
+  #timeline { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--s6); }
+  #timeline > .sec-title { grid-column: 1; grid-row: 1; }
+  #timeline .cg { display: contents; }
+  #timeline .cg-bar { grid-column: 2; grid-row: 1; justify-self: end; justify-content: flex-end; margin-bottom: var(--s6); }
+  #timeline .cg-body { grid-column: 1 / -1; grid-row: 2; }
+}
 @media (max-width: 860px) { .dots-sign { height: clamp(110px, 30vw, 200px); } }
