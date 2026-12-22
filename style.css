@@ -1280,3 +1280,9 @@ tr.sel .sk-dot { background: var(--accent); transform: scale(1.15); }
 /* Boxed sections keep equal padding on all sides (the section rhythm only removes the bottom padding of plain sections). */
 .case-page .case-body > .try, .case-page .case-body > section.try { padding: var(--s6); }
 .case-page .case-body > .fsrc { padding: var(--s6); }
+/* Volunteering: Focus sits under the dates in the left column, so the card is only as tall as its bullets. */
+.lv2-vol .job-top .tools { margin-top: var(--s4); }
+.sk-chev { width: 7px; height: 7px; margin-left: var(--s2); border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform 200ms var(--ease), border-color 200ms var(--ease); flex: none; }
+tr.sel .sk-chev { transform: rotate(45deg); border-color: var(--accent); }
+.sk-name small { margin-left: auto; }
+.sk-m tbody tr { cursor: pointer; }

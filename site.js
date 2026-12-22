@@ -139,6 +139,8 @@ document.documentElement.classList.add("js");
     b.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + btns.length) % btns.length; btns[j].focus(); pick(j); });
   });
   rows.forEach((r, i) => r.querySelectorAll('td.on').forEach(td => td.addEventListener('click', () => pick(i))));
+  // With a mouse, pointing at a row is enough to show its work.
+  if (matchMedia('(hover: hover)').matches) rows.forEach((r, i) => r.addEventListener('mouseenter', () => pick(i)));
   const cols = col => m.querySelectorAll(`[data-col="${col}"]`);
   m.querySelectorAll('td[data-col]').forEach(td => {
     td.addEventListener('mouseenter', () => cols(td.dataset.col).forEach(c => c.classList.add('col')));
