@@ -856,3 +856,4 @@ svg.tr.tr-in text { opacity: 1; }
 .dict-compact .dict-t { font-size: max(13px, calc(var(--cap) * 0.2)); }
 @media (max-width: 860px) { .dict-compact .dict-d { display: block; } .dict-compact .dict-w { font-size: 26px; } }
 .code-repo { overflow-wrap: anywhere; }
+
