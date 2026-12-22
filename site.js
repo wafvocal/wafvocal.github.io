@@ -570,3 +570,27 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   // Start on the most recent active day.
   const all = document.querySelectorAll('.act-svg rect[data-d]'); if (all.length) show(all[all.length - 1]);
 })();
+/* Stacking project cards (wide screens, motion allowed): each card sinks as the next one covers it. */
+(() => {
+  const ul = document.querySelector('.projects'); if (!ul) return;
+  const mq = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+  const lis = [...ul.children];
+  let raf = 0;
+  const upd = () => { raf = 0;
+    lis.forEach((li, i) => {
+      const card = li.firstElementChild, next = lis[i + 1];
+      if (!next) { card.style.setProperty('--sink', 0); return; }
+      const a = li.getBoundingClientRect(), b = next.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, 1 - (b.top - a.top) / a.height));
+      card.style.setProperty('--sink', p.toFixed(3));
+    });
+  };
+  const on = () => { raf = raf || requestAnimationFrame(upd); };
+  const apply = () => {
+    const yes = mq.matches; ul.classList.toggle('stack', yes);
+    lis.forEach((li, i) => li.style.setProperty('--i', i));
+    if (yes) { addEventListener('scroll', on, { passive: true }); upd(); }
+    else { removeEventListener('scroll', on); lis.forEach(li => li.firstElementChild.style.removeProperty('--sink')); }
+  };
+  mq.addEventListener('change', apply); apply();
+})();

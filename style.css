@@ -1005,3 +1005,16 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .act-day-p i { background: var(--muted); }
 .act-day-n { color: var(--muted); font: 500 12px/1 var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .act-day-l li { grid-template-columns: minmax(0, 1fr) auto; } .act-day-l i { grid-column: 1 / -1; grid-row: 2; } }
+/* v32: Projects stack on wide screens: each card sticks under the toolbar and the next one slides over it;
+   the covered card settles back a little (site.js sets --sink). Off on phones and for reduced motion. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .projects.stack { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .projects.stack > li { display: block; position: sticky; top: calc(96px + var(--i) * 14px); grid-row: auto; }
+  .projects.stack .proj { grid-row: auto; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "chart name" "chart title" "chart role" "chart meta"; column-gap: var(--s6); row-gap: var(--s3); min-height: 340px;
+    transform-origin: 50% 0; transform: scale(calc(1 - var(--sink, 0) * 0.05)); box-shadow: var(--shadow-pop); }
+  .projects.stack .proj::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--paper); opacity: calc(var(--sink, 0) * 0.55); pointer-events: none; }
+  .projects.stack .proj { position: relative; }
+  .projects.stack .proj-name { grid-area: name; } .projects.stack .proj-title { grid-area: title; } .projects.stack .proj-role { grid-area: role; } .projects.stack .proj-meta { grid-area: meta; }
+  .projects.stack .proj-chart { grid-area: chart; height: auto; min-height: 290px; }
+}
