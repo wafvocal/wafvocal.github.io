@@ -6,12 +6,16 @@ document.documentElement.classList.add("js");
   const home = inCase ? '../' : '';
   const sec = id => (inCase ? '../#' : '#') + id;
 
-  // Theme: icon button. The choice is kept in storage and, where storage is blocked, carried on links between pages.
+  // Theme: icon button. The choice is kept in storage, never in the address.
   const tb = document.getElementById('theme');
   const save = t => { try { localStorage.setItem('theme', t); } catch (e) {} try { sessionStorage.setItem('theme', t); } catch (e) {} };
   let chosen = false;
   try { chosen = !!(localStorage.getItem('theme') || sessionStorage.getItem('theme')); } catch (e) {}
-  if (new URLSearchParams(location.search).get('theme')) { chosen = true; save(root.dataset.theme); }
+  // An old link may still carry ?theme=: keep the choice in storage and take it out of the address bar.
+  if (new URLSearchParams(location.search).get('theme')) {
+    chosen = true; save(root.dataset.theme);
+    try { const u = new URL(location.href); u.searchParams.delete('theme'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {}
+  }
   const label = () => { if (tb) tb.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); };
   label();
   if (tb) tb.addEventListener('click', () => {
@@ -20,15 +24,6 @@ document.documentElement.classList.add("js");
     chosen = true; save(root.dataset.theme); label();
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theming')));
   });
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]');
-    if (!a || !chosen) return;
-    const u = new URL(a.getAttribute('href'), location.href);
-    if (u.origin !== location.origin || u.pathname === location.pathname) return;
-    u.searchParams.set('theme', root.dataset.theme);
-    a.href = u.href;
-  }, true);
-
   // Courses list opens when linked to directly
   const openCourses = () => { const d = document.getElementById('courses'); if (d && location.hash === '#courses') d.open = true; };
   openCourses(); addEventListener('hashchange', openCourses);
