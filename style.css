@@ -1056,3 +1056,13 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
   .projects.stack .proj-pipe { grid-area: pipe; }
 }
 @media (max-width: 420px) { .proj-pipe { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--s3); } .proj-pipe::before { display: none; } }
+
+/* v32: Contact: the dot sign fills the left column under the heading; its bottom meets the last contact row. */
+@media (min-width: 861px) {
+  .contact .wrap { grid-template-rows: auto 1fr; }
+  .contact .wrap > .sec-title { grid-column: 1; grid-row: 1; }
+  .contact-list { grid-column: 2; grid-row: 1 / 3; align-self: start; }
+  .dots-sign { grid-column: 1; grid-row: 2; align-self: end; height: clamp(150px, 15vw, 210px); }
+  .colophon { grid-row: 3; }
+}
+@media (max-width: 860px) { .dots-sign { height: clamp(110px, 30vw, 200px); } }

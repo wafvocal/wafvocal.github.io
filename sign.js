@@ -16,10 +16,12 @@
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(1, 0, 0, 1, 0, 0);
     const off = document.createElement('canvas'); off.width = W; off.height = H;
     const o = off.getContext('2d'), fam = getComputedStyle(document.documentElement).getPropertyValue('--font-display');
-    let size = H * 0.9; o.font = `800 ${size}px ${fam}`;
-    const txt = cv.dataset.text, w = o.measureText(txt).width;
+    // A "|" in data-text breaks the sign into lines; each line gets an equal band of the height.
+    const lines = cv.dataset.text.split('|'), n = lines.length;
+    let size = H * 0.9 / n; o.font = `800 ${size}px ${fam}`;
+    const w = Math.max(...lines.map(t => o.measureText(t).width));
     if (w > W * 0.98) { size *= (W * 0.98) / w; o.font = `800 ${size}px ${fam}`; }
-    o.fillStyle = '#f00'; o.textBaseline = 'middle'; o.fillText(txt, 0, H / 2);
+    o.fillStyle = '#f00'; o.textBaseline = 'middle'; lines.forEach((t, i) => o.fillText(t, 0, H * (i + 0.5) / n));
     const d = o.getImageData(0, 0, W, H).data;
     pts = [];
     for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) if (d[(Math.floor(y) * W + Math.floor(x)) * 4 + 3] > 120)
