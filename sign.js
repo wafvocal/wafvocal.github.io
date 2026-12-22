@@ -10,7 +10,11 @@
   const color = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
   const dim = () => getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
   let col = color(), grid = dim();
+  // On wide screens the sign runs from under the Contact heading to the bottom of the contact list.
+  const list = document.querySelector('.contact-list'), wide = matchMedia('(min-width: 861px)');
+  const fit = () => { if (!list) return; cv.style.height = wide.matches ? Math.max(150, Math.round(list.getBoundingClientRect().bottom - cv.getBoundingClientRect().top)) + 'px' : ''; };
   const build = () => {
+    fit();
     const r = cv.getBoundingClientRect(), dpr = Math.min(3, devicePixelRatio || 1); D = dpr;
     W = Math.round(r.width); H = Math.round(r.height);
     if (!W || !H) { pts = []; return; }  // hidden (print, or a collapsed layout): nothing to draw

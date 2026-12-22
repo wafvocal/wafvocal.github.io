@@ -658,3 +658,6 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     a.querySelector('.proj-name').append(t);
   });
 })();
+
+/* Save as PDF: opens the print dialog, which uses the print layout (one clean column). */
+document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => print()));
