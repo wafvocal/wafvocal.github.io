@@ -6,9 +6,9 @@ import html, os, re
 E = html.escape
 OUT = "readme"
 THEMES = {
-    "dark": dict(paper="#121314", surface="#1a1b1d", ink="#ecebe8", ink2="#c9c8c4", muted="#9a9995", line="#2a2b2e", accent="#6aa5f2", hi="#f47230",
+    "dark": dict(paper="#121314", surface="#1a1b1d", ink="#ecebe8", ink2="#c9c8c4", muted="#9a9995", line="#2a2b2e", line2="#4a4b50", accent="#6aa5f2", hi="#f47230",
                  heat=["#202124", "#1d3a5f", "#2f5f9a", "#4a86d4", "#8bb9f5"]),
-    "light": dict(paper="#f4f3ef", surface="#fefefc", ink="#161616", ink2="#33332f", muted="#5f5e59", line="#dddcd7", accent="#1b64be", hi="#d9531a",
+    "light": dict(paper="#f4f3ef", surface="#fefefc", ink="#161616", ink2="#33332f", muted="#5f5e59", line="#dddcd7", line2="#b9b8b2", accent="#1b64be", hi="#d9531a",
                   heat=["#e6e5e0", "#bcd3ef", "#7fa9df", "#3f7ccc", "#1b64be"]),
 }
 SANS = "'Segoe UI', Helvetica, Arial, sans-serif"
@@ -76,10 +76,29 @@ def heatmap(t):
 <g transform="translate({PAD} {TOP})">{body}</g>
 </svg>'''
 
+BUTTONS = [  # name, label, small icon path (16x16 box), primary
+    ("portfolio", "Portfolio", "M3 8h10M9 4l4 4-4 4", True),
+    ("resume", "Résumé PDF", "M4.5 2.5h5l3 3v8h-8zM9.5 2.5v3h3", False),
+    ("linkedin", "LinkedIn", "M3 6.5v6.5M3 3.4v.2M6.5 13V9.2c0-1.6 1-2.7 2.4-2.7S11 7.6 11 9.2V13M6.5 6.5V13", False),
+    ("email", "Email", "M2.5 4.5h11v7h-11zM2.5 4.8l5.5 4 5.5-4", False),
+]
+
+def button(t, name, label, path, primary):
+    """A pill button in the site's look: the portfolio is filled with the accent, the rest are outlined so they show
+    on both a dark and a light GitHub page."""
+    w = 40 + int(len(label) * 8.6) + 26
+    fill, stroke, text = (t["accent"], t["accent"], t["paper"]) if primary else (t["surface"], t["line2"], t["ink"])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="40" viewBox="0 0 {w} 40" role="img" aria-label="{E(label)}">
+<rect x="0.75" y="0.75" width="{w - 1.5}" height="38.5" rx="19.25" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>
+<g transform="translate(16 12)" fill="none" stroke="{text}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{path}"/></g>
+<text x="40" y="25.5" font-family="{SANS}" font-size="15" font-weight="600" fill="{text}">{E(label)}</text>
+</svg>'''
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for k, t in THEMES.items():
         open(f"{OUT}/header-{k}.svg", "w", encoding="utf-8").write(header(t))
         open(f"{OUT}/build-log-{k}.svg", "w", encoding="utf-8").write(heatmap(t))
         for c in CARDS: open(f"{OUT}/card-{c[0]}-{k}.svg", "w", encoding="utf-8").write(card(t, *c))
+        for b in BUTTONS: open(f"{OUT}/btn-{b[0]}-{k}.svg", "w", encoding="utf-8").write(button(t, *b))
     print("readme images written:", len(os.listdir(OUT)))

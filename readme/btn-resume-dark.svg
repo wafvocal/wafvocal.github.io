@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="40" viewBox="0 0 152 40" role="img" aria-label="Résumé PDF">
+<rect x="0.75" y="0.75" width="150.5" height="38.5" rx="19.25" fill="#1a1b1d" stroke="#4a4b50" stroke-width="1.5"/>
+<g transform="translate(16 12)" fill="none" stroke="#ecebe8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l3 3v8h-8zM9.5 2.5v3h3"/></g>
+<text x="40" y="25.5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ecebe8">Résumé PDF</text>
+</svg>
