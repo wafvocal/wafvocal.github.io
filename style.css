@@ -1074,4 +1074,14 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
   #timeline .cg-bar { grid-column: 2; grid-row: 1; justify-self: end; justify-content: flex-end; margin-bottom: var(--s6); }
   #timeline .cg-body { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* v32: next project at the top of a case page too, beside the code link. */
+.crumb-end { display: flex; align-items: center; gap: var(--s5); flex-wrap: wrap; }
+.next-top { display: inline-flex; align-items: center; gap: var(--s2); min-height: 36px; padding: 0 var(--s3) 0 var(--s4); border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); font-size: 14px; text-decoration: none; }
+.next-top span { font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.next-top svg { width: 14px; height: 14px; transition: transform 200ms var(--ease); }
+.next-top:hover { color: var(--ink); border-color: var(--muted); }
+.next-top:hover svg { transform: translateX(2px); }
+.next-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .next-top svg { transition: none; } }
 @media (max-width: 860px) { .dots-sign { height: clamp(110px, 30vw, 200px); } }
