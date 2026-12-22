@@ -376,13 +376,24 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     const avail = row.clientWidth, gap = parseFloat(getComputedStyle(row).columnGap) || 16;
     h1.style.fontSize = '100px'; hi.style.fontSize = '100px';
     const nw = h1.scrollWidth, gw = hi.scrollWidth;
-    // Shared scale so both fill the row with the greeting at about 30% of the name's size
-    let ns = (avail - gap) / (nw / 100 + 0.3 * gw / 100);
+    // One reading line: greeting, then name, on a shared baseline. The greeting is about a quarter of the name's size;
+    // the name takes what is left, up to the height cap, and the row's space-between keeps both ends flush.
+    let ns = (avail - gap) / (nw / 100 + 0.26 * gw / 100);
     ns = Math.min(ns, innerHeight * 0.17);
-    const gs = Math.max(14, (avail - gap - nw / 100 * ns) / (gw / 100));
+    const gs = Math.max(16, Math.min(ns * 0.3, (avail - gap - nw / 100 * ns) / (gw / 100)));
     h1.style.fontSize = ns.toFixed(1) + 'px';
-    hi.style.fontSize = Math.min(gs, ns * 0.7).toFixed(1) + 'px';
+    hi.style.fontSize = gs.toFixed(1) + 'px';
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   addEventListener('resize', fit); fit();
+})();
+
+/* Build log: each heatmap fills in week by week, once, as it comes into view */
+(() => {
+  const rows = document.querySelectorAll('.act-row');
+  if (!rows.length || !('IntersectionObserver' in window)) { rows.forEach(r => r.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
+  rows.forEach(r => io.observe(r));
+  // On narrow screens the maps scroll sideways; start them at the latest weeks.
+  document.querySelectorAll('.act-map').forEach(m => { m.scrollLeft = m.scrollWidth; });
 })();
