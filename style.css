@@ -1477,3 +1477,12 @@ svg.chart.c-focus .c-row:not(.on) { opacity: 0.28; }
 .ctip { position: fixed; z-index: 70; max-width: 320px; padding: 6px 10px; border-radius: 6px; background: var(--ink); color: var(--paper); font: 500 12px/1.4 var(--font-mono); pointer-events: none; opacity: 0; transition: opacity 120ms var(--ease); }
 .ctip.on { opacity: 1; }
 @media print { .ctip { display: none; } svg.chart .c-row { opacity: 1 !important; } }
+
+/* v36: course and project cross-links */
+.x-dim .x-lit { outline: 2px solid var(--accent); outline-offset: 3px; transition: outline-color 300ms var(--ease); }
+.dm.x-dim li:not(.x-lit) { opacity: 0.35; transition: opacity 300ms var(--ease); }
+.proj-tag[data-course] { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.proj-tag[data-course]:hover { color: var(--accent); }
+
+.pf-course { border-color: var(--accent); color: var(--accent); }
+.pf-course b { margin-left: 6px; font-weight: 500; }

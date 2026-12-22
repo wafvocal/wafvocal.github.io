@@ -754,17 +754,27 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
 (() => {
   const bar = document.querySelector('.pf-bar'), ul = document.querySelector('.projects'); if (!bar || !ul) return;
   const chips = [...bar.querySelectorAll('.pf-chip')], lis = [...ul.children];
-  const apply = g => {
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.g === g)));
+  let extra = null;
+  const apply = (g, keep) => {
+    if (extra && !keep) { extra.remove(); extra = null; }
+    chips.forEach(c => c.setAttribute('aria-pressed', String(!keep && c.dataset.g === g)));
     let k = 0;
     lis.forEach(li => {
-      const on = !g || li.dataset.g.split(' ').includes(g);
+      const on = keep ? keep.includes(li) : !g || li.dataset.g.split(' ').includes(g);
       if (on && li.hidden) { li.classList.remove('pf-in'); void li.offsetWidth; li.classList.add('pf-in'); }
       li.hidden = !on; if (on) li.style.setProperty('--i', k++);
     });
     dispatchEvent(new Event('scroll'));
   };
   chips.forEach(c => c.addEventListener('click', () => apply(c.dataset.g)));
+  /* A course link filters the projects to those made in that course, shown as a chip that clears the filter. */
+  window.pfCourse = (name, keep) => {
+    apply('', keep);
+    extra = document.createElement('button'); extra.type = 'button'; extra.className = 'pf-chip pf-course'; extra.setAttribute('aria-pressed', 'true');
+    extra.innerHTML = '<span></span><small></small><b aria-hidden="true">×</b>'; extra.querySelector('span').textContent = name; extra.querySelector('small').textContent = keep.length;
+    extra.setAttribute('aria-label', `${name}, ${keep.length} projects. Show all`);
+    extra.addEventListener('click', () => apply('')); bar.append(extra);
+  };
 })();
 
 /* Figure viewer: an image or chart grows out of its place on the page into a full view, and shrinks back on close.
@@ -872,4 +882,27 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     tip.style.left = `${Math.min(e.clientX + 14, innerWidth - w - 8)}px`; tip.style.top = `${e.clientY + 18}px`;
   }, { passive: true });
   addEventListener('scroll', off, { passive: true });
+})();
+
+/* Courses and projects point at each other: a course's tag jumps to the projects made in it and lights them up;
+   a project's course tag jumps back to the course in the degree map. Matching uses the project tags on the page. */
+(() => {
+  const cards = [...document.querySelectorAll('#work li[data-g]')]; const tiles = [...document.querySelectorAll('.dm-y li')];
+  if (!cards.length || !tiles.length) return;
+  const name = li => (li.firstChild?.textContent || '').trim();
+  const flash = (els, scope) => {
+    scope.classList.add('x-dim'); els.forEach(e => e.classList.add('x-lit'));
+    setTimeout(() => { scope.classList.remove('x-dim'); els.forEach(e => e.classList.remove('x-lit')); }, 2400);
+  };
+  const go = (el, then) => { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' }); setTimeout(then, 450); };
+  tiles.forEach(t => {
+    const n = name(t); const mine = cards.filter(c => (c.querySelector('.proj-tag')?.textContent || '').startsWith(n));
+    if (!mine.length) return;
+    const tie = t.querySelector('.tie'); if (!tie) return;
+    tie.addEventListener('click', e => { e.preventDefault(); if (window.pfCourse) window.pfCourse(n, mine); go(document.querySelector('.pf-bar') || mine[0], () => {}); });
+    mine.forEach(c => { const tag = c.querySelector('.proj-tag'); if (!tag || tag.dataset.course) return;
+      tag.dataset.course = n; tag.setAttribute('role', 'link'); tag.tabIndex = 0; tag.title = 'See the course';
+      const jump = e => { e.preventDefault(); e.stopPropagation(); const d = document.getElementById('courses'); if (d) d.open = true; go(t, () => flash([t], t.closest('.dm'))); };
+      tag.addEventListener('click', jump); tag.addEventListener('keydown', e => { if (e.key === 'Enter') jump(e); }); });
+  });
 })();
