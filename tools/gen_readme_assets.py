@@ -20,6 +20,24 @@ def dots(pid, color, step=6, size=4):
     return (f'<pattern id="{pid}" width="{step}" height="{step}" patternUnits="userSpaceOnUse">'
             f'<rect width="{size}" height="{size}" rx="0.6" fill="{color}"/></pattern>')
 
+GREET = [  # the dictionary entry cycles through the greeting, its English sense and its Spanish origin
+    ("kumusta", "/ku-MUS-ta/", "Tagalog: hello, how are you"),
+    ("hello", "/heh-LOH/", "English: the same greeting"),
+    ("¿cómo está?", "/KO-mo es-TA/", "Spanish: where kumusta comes from"),
+]
+
+def greetings(t):
+    n, each = len(GREET), 3.2
+    out = []
+    for i, (w, p, d) in enumerate(GREET):
+        # visible for its own third of the cycle, with a short cross-fade
+        a, b = i / n, (i + 1) / n
+        anim = (f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{a:.3f};{a + 0.03:.3f};{b - 0.03:.3f};{b:.3f};1" dur="{n * each}s" repeatCount="indefinite"/>' if i else
+                f'<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;{b - 0.03:.3f};{b:.3f};{1 - 0.03:.3f};1" dur="{n * each}s" repeatCount="indefinite"/>')
+        out.append(f'<g opacity="{0 if i else 1}">{anim}<text x="72" y="80" font-family="{SANS}" font-size="30" font-weight="600" fill="{t["accent"]}">{E(w)} '
+                   f'<tspan font-family="{MONO}" font-size="15" font-weight="400" fill="{t["muted"]}">{E(p)}  {E(d)}</tspan></text></g>')
+    return "".join(out)
+
 def header(t):
     W, H = 1200, 300
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Kumusta, this is Welch Allyn Vocal, data science and business administration student">
@@ -28,7 +46,7 @@ def header(t):
 <rect width="{W}" height="{H}" rx="18" fill="{t["paper"]}"/>
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="17" fill="url(#grid)" stroke="{t["line"]}"/>
 <rect x="56" y="54" width="3" height="58" fill="{t["accent"]}"/>
-<text x="72" y="80" font-family="{SANS}" font-size="30" font-weight="600" fill="{t["accent"]}">kumusta <tspan font-family="{MONO}" font-size="15" font-weight="400" fill="{t["muted"]}">/ku-MUS-ta/  Tagalog: hello, how are you</tspan></text>
+{greetings(t)}
 <text x="72" y="106" font-family="{MONO}" font-size="15" fill="{t["ink2"]}">this is &#8594;</text>
 <g clip-path="url(#reveal)"><text x="52" y="222" font-family="{CONDENSED}" font-size="128" font-weight="900" letter-spacing="-2" textLength="1096" lengthAdjust="spacingAndGlyphs" fill="url(#ink)">WELCH ALLYN VOCAL</text></g>
 <text x="56" y="268" font-family="{SANS}" font-size="20" fill="{t["ink2"]}">Data science and business administration student · AIM and University of Houston · Data Science Intern, Converge ICT</text>
@@ -44,12 +62,20 @@ CARDS = [  # slug, project, big figure, what it means, data trail
     ("reddit-bridges", "Reddit network and bridge users", "12.3%", "of active users connect the communities", "46.7M interactions · 500 subreddits"),
 ]
 
+try:
+    import build_cases as _bc  # origin tags, shared with the site's project cards
+except ImportError:  # the nightly job has only this script: it redraws the heatmap alone
+    _bc = None
+
 def card(t, slug, name, fig, what, trail):
+    tag = _bc.ORIGIN[slug][1]
     W, H = 580, 210
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{E(name)}: {E(fig)} {E(what)}">
 <defs>{dots("acc", t["accent"], 5, 3.4)}</defs>
 <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t["surface"]}" stroke="{t["line"]}"/>
 <text x="28" y="40" font-family="{MONO}" font-size="13" fill="{t["muted"]}">{E(name)}</text>
+<rect x="{W - 28 - (len(tag) * 6.6 + 20):.0f}" y="24" width="{len(tag) * 6.6 + 20:.0f}" height="22" rx="11" fill="none" stroke="{t["line2"]}"/>
+<text x="{W - 28 - (len(tag) * 6.6 + 20) / 2:.0f}" y="39" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{t["muted"]}">{E(tag)}</text>
 <text x="24" y="122" font-family="{CONDENSED}" font-size="84" font-weight="900" letter-spacing="-1" fill="url(#acc)">{E(fig)}</text>
 <text x="28" y="152" font-family="{SANS}" font-size="16" fill="{t["ink2"]}">{E(what)}</text>
 <line x1="28" x2="{W - 28}" y1="172" y2="172" stroke="{t["line"]}"/>
@@ -94,11 +120,44 @@ def button(t, name, label, path, primary):
 <text x="40" y="25.5" font-family="{SANS}" font-size="15" font-weight="600" fill="{text}">{E(label)}</text>
 </svg>'''
 
+try:
+    import gen_skills as _gs
+except ImportError:
+    _gs = None
+
+def skills(t):
+    groups = ["Internships", "Projects", "Leadership and volunteering"]
+    col = {"Internships": t["hi"], "Projects": t["accent"], "Leadership and volunteering": t["muted"]}
+    gof = {k: g for k, label, g, href in _gs.COLS}
+    rows = [(name, [sum(1 for k in ev if gof[k] == g) for g in groups]) for name, desc, ev in _gs.SKILLS]
+    W, LX, BX, U, RH, TOP = 880, 28, 330, 38, 40, 70
+    H = TOP + len(rows) * RH + 20
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Pieces of work behind each skill">',
+         f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t["surface"]}" stroke="{t["line"]}"/>',
+         f'<text x="{LX}" y="38" font-family="{SANS}" font-size="16" font-weight="600" fill="{t["ink"]}">Pieces of work behind each skill</text>']
+    x = BX
+    for g in groups:
+        o.append(f'<rect x="{x}" y="27" width="10" height="10" rx="2" fill="{col[g]}"/><text x="{x + 16}" y="36" font-family="{MONO}" font-size="11" fill="{t["muted"]}">{E(g)}</text>')
+        x += 16 + len(g) * 6.8 + 22
+    for i, (name, counts) in enumerate(rows):
+        y = TOP + i * RH
+        o.append(f'<text x="{LX}" y="{y + 20}" font-family="{SANS}" font-size="14" fill="{t["ink2"]}">{E(name)}</text>')
+        x = BX
+        for g, n in zip(groups, counts):
+            for _ in range(n):
+                o.append(f'<rect x="{x}" y="{y + 7}" width="{U - 4}" height="18" rx="4" fill="{col[g]}"/>'); x += U
+        o.append(f'<text x="{x + 8}" y="{y + 21}" font-family="{MONO}" font-size="13" font-weight="600" fill="{t["ink"]}">{sum(counts)}</text>')
+    o.append("</svg>")
+    return "".join(o)
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    full = _bc is not None and _gs is not None
     for k, t in THEMES.items():
-        open(f"{OUT}/header-{k}.svg", "w", encoding="utf-8").write(header(t))
         open(f"{OUT}/build-log-{k}.svg", "w", encoding="utf-8").write(heatmap(t))
+        if not full: continue
+        open(f"{OUT}/header-{k}.svg", "w", encoding="utf-8").write(header(t))
         for c in CARDS: open(f"{OUT}/card-{c[0]}-{k}.svg", "w", encoding="utf-8").write(card(t, *c))
+        open(f"{OUT}/skills-{k}.svg", "w", encoding="utf-8").write(skills(t))
         for b in BUTTONS: open(f"{OUT}/btn-{b[0]}-{k}.svg", "w", encoding="utf-8").write(button(t, *b))
-    print("readme images written:", len(os.listdir(OUT)))
+    print("readme images written" + ("" if full else " (heatmap only)"))
