@@ -27,12 +27,20 @@
     const w = Math.max(...lines.map(t => o.measureText(t).width));
     if (w > W * 0.98) { size *= (W * 0.98) / w; o.font = `800 ${size}px ${fam}`; }
     o.fillStyle = '#f00'; o.textBaseline = 'middle'; lines.forEach((t, i) => o.fillText(t, 0, H * (i + 0.5) / n));
-    // In the space the words leave, an arrow points across to the contact details.
-    const tw = Math.max(...lines.map(t => o.measureText(t).width)), gap = size * 0.35, x1 = tw + gap, x2 = W - G * 2;
-    if (x2 - x1 > size * 0.9) {
-      const th = Math.max(G * 2, Math.round(size * 0.14)), y = H / 2, head = Math.min(size * 0.55, (x2 - x1) * 0.45);
-      o.fillRect(x1, y - th / 2, x2 - x1 - head * 0.6, th);
-      o.beginPath(); o.moveTo(x2, y); o.lineTo(x2 - head, y - head * 0.8); o.lineTo(x2 - head, y + head * 0.8); o.closePath(); o.fill();
+    // In the space the words leave, a speech bubble with three dots: an open conversation.
+    const tw = Math.max(...lines.map(t => o.measureText(t).width)), gap = size * 0.45, x1 = tw + gap, x2 = W - G * 2;
+    if (x2 - x1 > size * 1.2) {
+      const bw = Math.min(x2 - x1, size * 2.6), bh = Math.min(H * 0.62, bw * 0.62), bx = x1, by = (H - bh) / 2 - bh * 0.08;
+      const th = Math.max(G * 2, Math.round(size * 0.12)), r = Math.min(bh * 0.32, size * 0.5);
+      o.lineWidth = th; o.strokeStyle = '#f00'; o.lineJoin = 'round';
+      o.beginPath();
+      o.moveTo(bx + r, by); o.lineTo(bx + bw - r, by); o.quadraticCurveTo(bx + bw, by, bx + bw, by + r);
+      o.lineTo(bx + bw, by + bh - r); o.quadraticCurveTo(bx + bw, by + bh, bx + bw - r, by + bh);
+      o.lineTo(bx + bw * 0.34, by + bh); o.lineTo(bx + bw * 0.16, by + bh + bh * 0.32); o.lineTo(bx + bw * 0.2, by + bh);
+      o.lineTo(bx + r, by + bh); o.quadraticCurveTo(bx, by + bh, bx, by + bh - r); o.lineTo(bx, by + r); o.quadraticCurveTo(bx, by, bx + r, by);
+      o.closePath(); o.stroke();
+      const dr = Math.max(G * 1.6, bh * 0.09);
+      [0.3, 0.5, 0.7].forEach(f => { o.beginPath(); o.arc(bx + bw * f, by + bh / 2, dr, 0, 7); o.fill(); });
     }
     const d = o.getImageData(0, 0, W, H).data;
     pts = [];
