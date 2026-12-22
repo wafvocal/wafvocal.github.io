@@ -673,7 +673,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     if (!seen.includes(s)) return;
     a.classList.add('seen');
     const t = document.createElement('span'); t.className = 'seen-tag'; t.textContent = 'Viewed';
-    a.querySelector('.proj-name').append(t);
+    (a.querySelector('.proj-chips') || a.querySelector('.proj-name')).append(t);
   });
 })();
 
@@ -749,7 +749,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   dd.append(top[2] ? a : top[0]); row.hidden = false;
 })();
 
-/* Projects: filter by where the work came from (course, lab, internship). Visible cards renumber so the
+/* Projects: filter by method (from the skills matrix); a project can match several. Visible cards renumber so the
    stacking layout keeps its even offsets; cards that return fade in. */
 (() => {
   const bar = document.querySelector('.pf-bar'), ul = document.querySelector('.projects'); if (!bar || !ul) return;
@@ -758,7 +758,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.g === g)));
     let k = 0;
     lis.forEach(li => {
-      const on = !g || li.dataset.g === g;
+      const on = !g || li.dataset.g.split(' ').includes(g);
       if (on && li.hidden) { li.classList.remove('pf-in'); void li.offsetWidth; li.classList.add('pf-in'); }
       li.hidden = !on; if (on) li.style.setProperty('--i', k++);
     });
