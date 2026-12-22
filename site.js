@@ -69,15 +69,17 @@ document.documentElement.classList.add("js");
   ];
   const COURSES = [["First Year Writing I and II", "Year 1"], ["Finite Math with Applications", "Year 1"], ["Calculus", "Year 1"], ["Business Statistics", "Year 1"], ["General Introduction to Programming", "Year 1"], ["Business Computer Applications", "Year 1"], ["Business Principles", "Year 1"], ["Principles of Microeconomics", "Year 1"], ["Principles of Financial Accounting", "Year 1"], ["University Physics I: Classical Mechanics", "Year 1"], ["University Physics II: Thermodynamics, Electromagnetism and Optics", "Year 1"], ["Data Structures and Algorithms", "Year 2"], ["Machine Learning I", "Year 2"], ["Data Wrangling", "Year 2"], ["Data Visualization and Storytelling", "Year 2"], ["Principles of Macroeconomics", "Year 2"], ["Principles of Managerial Accounting", "Year 2"], ["Connecting Bauer to Business", "Year 2"], ["Introduction to Organizational Behavior and Management", "Year 2"], ["Global Environment of Business", "Year 2"], ["The United States to 1877", "Year 2"], ["World Cultures Through Literature and the Arts", "Year 2"], ["Art History II", "Year 2"], ["Big Data and Cloud Computing", "Year 3"], ["Machine Learning II", "Year 3"], ["Systems Analysis and Design", "Year 3"], ["Elements of Marketing Administration", "Year 3"], ["Professional Selling", "Year 3"], ["Machine Learning III", "Year 3"], ["ML Ops and Deployment", "Year 3"], ["Information Systems Development Tools", "Year 3"], ["Pitching and Scientific Writing", "Year 3"], ["Business Law and Ethics", "Year 3"], ["The United States Since 1877", "Year 3, summer at UH"], ["US Government", "Year 3, summer at UH"], ["US and Texas Constitution and Politics", "Year 3, summer at UH"], ["Supply Chain Management Fundamentals", "Year 4"], ["Transaction Processing Systems I", "Year 4"], ["Business Applications of Database Management I", "Year 4"], ["Principles of Financial Management", "Year 4"], ["Information Technology Project Management", "Year 4"], ["Administration of Computer-Based MIS", "Year 4"], ["Two advanced MIS electives", "Year 4"]];
   COURSES.forEach(([n, y]) => CMD.push(['Course', n, sec('courses'), y.toLowerCase() + ' course class subject']));
+  // Every key result on the case pages is searchable by its number or its words ("2.2", "hit rate", "AUC").
+  (window.SITE_FIGS || []).forEach(p => p.figs.forEach(([v, l]) => CMD.push(['Figure', `${v} · ${l}`, home + 'work/' + p.slug + '.html', `${p.short} ${p.name} ${v} result number figure`])));
   const q = document.getElementById('pal-q'), list = document.getElementById('pal-list'), cnt = document.getElementById('pal-count');
   let hits = [], sel = 0;
   const draw = () => {
     const t = q.value.trim().toLowerCase();
-    hits = CMD.filter(c => { const hay = (c[1] + ' ' + c[3] + ' ' + c[0]).toLowerCase(); return !t || t.split(/\s+/).every(w => hay.includes(w)); });
+    hits = CMD.filter(c => { const hay = (c[1] + ' ' + c[3] + ' ' + c[0]).toLowerCase(); return !t ? c[0] !== 'Figure' : t.split(/\s+/).every(w => hay.includes(w)); });
     sel = Math.min(sel, Math.max(0, hits.length - 1));
     list.innerHTML = hits.length
       ? hits.map((c, i) => `<li role="option" id="pal-${i}" aria-selected="${i === sel}" data-i="${i}"><span class="pal-k">${c[0]}</span><span class="pal-n">${c[1]}${c[0] === 'Course' ? `<small>${c[3].split(' course')[0].replace(/^y/, 'Y')}</small>` : ''}</span></li>`).join('')
-      : '<li class="pal-empty">No match. Try “spark”, “recommender” or a course name.</li>';
+      : '<li class="pal-empty">No match. Try “spark”, “hit rate”, “2.2” or a course name.</li>';
     q.setAttribute('aria-activedescendant', hits.length ? 'pal-' + sel : '');
     cnt.textContent = hits.length + (hits.length === 1 ? ' result' : ' results');
   };
@@ -670,3 +672,48 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
 
 /* Save as PDF: opens the print dialog, which uses the print layout (one clean column). */
 document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => print()));
+
+
+/* Project previews: pointing at (or focusing) a link to a case study shows its headline, date and key results. */
+(() => {
+  const F = window.SITE_FIGS; if (!F || !matchMedia('(hover: hover)').matches) return;
+  const by = Object.fromEntries(F.map(p => [p.slug, p]));
+  const card = document.createElement('div'); card.className = 'lp'; card.setAttribute('role', 'tooltip'); card.hidden = true; document.body.append(card);
+  let timer = 0, cur = null;
+  const fill = p => {
+    card.replaceChildren();
+    const k = document.createElement('p'); k.className = 'lp-k'; k.textContent = `${p.name} · ${p.date}`;
+    const t = document.createElement('p'); t.className = 'lp-t'; t.textContent = p.title;
+    const ul = document.createElement('ul'); ul.className = 'lp-f';
+    p.figs.forEach(([v, l]) => { const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = v; s.textContent = l; li.append(b, s); ul.append(li); });
+    card.append(k, t, ul);
+  };
+  const place = a => {
+    const r = a.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
+    let x = Math.min(Math.max(12, r.left), innerWidth - w - 12), y = r.bottom + 10;
+    if (y + h > innerHeight - 12) y = Math.max(12, r.top - h - 10);
+    card.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+  };
+  const show = a => { const slug = (a.getAttribute('href').match(/work\/([\w-]+)\.html/) || [])[1] || (a.getAttribute('href').match(/^([\w-]+)\.html/) || [])[1]; const p = by[slug]; if (!p || p.slug === document.body.dataset.slug) return;
+    clearTimeout(timer); timer = setTimeout(() => { cur = a; fill(p); card.hidden = false; place(a); card.classList.add('on'); }, 220); };
+  const hide = () => { clearTimeout(timer); cur = null; card.classList.remove('on'); card.hidden = true; };
+  document.querySelectorAll('a[href*=".html"]').forEach(a => {
+    if (a.closest('.proj, .next, .next-top, .pal, nav.wrap, .lp')) return;
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(a); });
+    a.addEventListener('pointerleave', hide); a.addEventListener('focus', () => show(a)); a.addEventListener('blur', hide);
+  });
+  addEventListener('scroll', () => cur && hide(), { passive: true });
+})();
+
+/* Cover: the most recent day with commits, from the Build log's data (refreshed nightly). */
+(() => {
+  const row = document.querySelector('.last-commit'), data = document.getElementById('act-data'); if (!row || !data) return;
+  const days = JSON.parse(data.textContent), last = Object.keys(days).sort().pop(); if (!last) return;
+  const top = days[last].slice().sort((a, b) => b[1] - a[1])[0];
+  const d0 = new Date(last + 'T00:00:00+08:00'), now = new Date();
+  const ago = Math.floor((new Date(now.toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' }) + 'T00:00:00+08:00') - d0) / 864e5);
+  const when = ago <= 0 ? 'Today' : ago === 1 ? 'Yesterday' : `${ago} days ago`;
+  const dd = row.querySelector('dd'); dd.textContent = `${when}, `;
+  const a = document.createElement('a'); a.textContent = top[0]; if (top[2]) a.href = top[2]; else a.removeAttribute('href');
+  dd.append(top[2] ? a : top[0]); row.hidden = false;
+})();

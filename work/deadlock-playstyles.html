@@ -18,11 +18,11 @@
 <script>(()=>{const ok=v=>v==="light"||v==="dark";let t=null;try{t=new URLSearchParams(location.search).get("theme")}catch(e){}if(!ok(t))try{t=localStorage.getItem("theme")}catch(e){}if(!ok(t))try{t=sessionStorage.getItem("theme")}catch(e){}if(!ok(t))t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=105">
-<link rel="stylesheet" href="../source.css?v=105">
-<link rel="stylesheet" href="../tryit.css?v=105">
+<link rel="stylesheet" href="../style.css?v=106">
+<link rel="stylesheet" href="../source.css?v=106">
+<link rel="stylesheet" href="../tryit.css?v=106">
 </head>
-<body class="case-page" data-short="Ranked match playstyles">
+<body class="case-page" data-short="Ranked match playstyles" data-slug="deadlock-playstyles">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="ext" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="left" viewBox="0 0 16 16"><path d="M14 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -94,10 +94,11 @@
 <ul class="pal-list" id="pal-list" role="listbox" aria-label="Results"></ul>
 <p class="pal-count" id="pal-count" aria-live="polite"></p>
 </dialog>
-<script src="../site.js?v=105"></script>
-<script src="../source.js?v=105" defer></script>
-<script src="../tryit.js?v=105" defer></script>
-<script src="../sign.js?v=105" defer></script>
+<script src="../figures.js?v=106"></script>
+<script src="../site.js?v=106"></script>
+<script src="../source.js?v=106" defer></script>
+<script src="../tryit.js?v=106" defer></script>
+<script src="../sign.js?v=106" defer></script>
 <script>
 {
 const m=document.getElementById('menu-btn'),n=document.getElementById('nav-links');const S=o=>{m.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o)};

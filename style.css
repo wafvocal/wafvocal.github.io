@@ -1289,3 +1289,14 @@ tr.sel .sk-chev { transform: rotate(45deg); border-color: var(--accent); }
 .nav-crumb, .nav-crumb #crumb { white-space: nowrap; }
 .nav-crumb { max-width: 34ch; }
 .nav-crumb #crumb { overflow: hidden; text-overflow: ellipsis; }
+
+/* v32: project preview card on links to case studies */
+.lp { position: fixed; left: 0; top: 0; z-index: 70; width: min(360px, calc(100vw - 24px)); padding: var(--s4); border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-pop); pointer-events: none; opacity: 0; transition: opacity 160ms var(--ease); }
+.lp.on { opacity: 1; }
+.lp-k { margin: 0; font: 500 11px/1.4 var(--font-mono); color: var(--muted); }
+.lp-t { margin: var(--s2) 0 var(--s3); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); text-wrap: balance; }
+.lp-f { list-style: none; margin: 0; padding: var(--s3) 0 0; border-top: 1px solid var(--line); display: grid; gap: var(--s2); }
+.lp-f li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: var(--s3); align-items: baseline; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+.lp-f b { font: 600 14px/1.2 var(--font-mono); color: var(--accent); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .lp { transition: none; } }
+.last-commit dd a { color: var(--ink); text-underline-offset: 3px; }
