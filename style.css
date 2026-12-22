@@ -1460,3 +1460,13 @@ svg.fv-pic { width: min(1100px, 100%); height: auto; max-height: 100%; padding: 
 .fv-keys { font: 500 11px/1 var(--font-mono); color: var(--muted); }
 .fv-keys kbd { display: inline-block; min-width: 20px; padding: 3px 5px; margin-right: 2px; border: 1px solid var(--line-2); border-radius: 4px; text-align: center; font: inherit; }
 @media (max-width: 700px) { .fv-keys { display: none; } }
+
+/* v36: section preview beside the On this page list */
+.tocp { position: fixed; z-index: 60; width: 300px; padding: var(--s3); display: grid; gap: 6px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.25); pointer-events: none; opacity: 0; transform: translateX(-6px); transition: opacity 160ms var(--ease), transform 160ms var(--ease); }
+.tocp.on { opacity: 1; transform: none; }
+.tocp img, .tocp svg { display: block; width: 100%; height: auto; max-height: 160px; object-fit: contain; border-radius: 6px; background: var(--fig); }
+.tocp b { font-size: 13px; line-height: 1.35; color: var(--ink); }
+.tocp small { font: 500 11px/1 var(--font-mono); color: var(--muted); }
+.tocp p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .tocp { transition: none; transform: none; } }
+@media print { .tocp { display: none; } }
