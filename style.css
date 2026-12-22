@@ -1118,3 +1118,10 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .case-page .tldr li:hover .cp-tag, .case-page .tldr li:focus-visible .cp-tag, .cp-done .cp-tag { opacity: 1; }
 .cp-done .cp-tag { color: var(--accent); }
 @media (hover: none) { .cp-tag { opacity: 0.7; } }
+
+/* v32: shortcut hint in the search palette (case pages) */
+.pal-keys { margin: 0; padding: var(--s2) var(--s4); border-top: 1px solid var(--line); font: 400 12px/1 var(--font-mono); color: var(--muted); display: flex; align-items: center; gap: var(--s2); }
+.pal-keys kbd { padding: 2px 6px; border: 1px solid var(--line-2); border-radius: 4px; font: inherit; color: var(--ink-2); }
+.pal-keys kbd + kbd, .pal-keys kbd:not(:first-child) { margin-left: var(--s3); }
+.next-main::after { content: "J"; margin-left: var(--s2); padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 4px; font: 400 11px/1.4 var(--font-mono); color: var(--muted); }
+@media (hover: none) { .next-main::after { display: none; } }
