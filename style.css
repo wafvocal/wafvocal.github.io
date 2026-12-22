@@ -1125,3 +1125,7 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .pal-keys kbd + kbd, .pal-keys kbd:not(:first-child) { margin-left: var(--s3); }
 .next-main::after { content: "J"; margin-left: var(--s2); padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 4px; font: 400 11px/1.4 var(--font-mono); color: var(--muted); }
 @media (hover: none) { .next-main::after { display: none; } }
+
+/* v32: viewed project cards */
+.seen-tag { display: inline-flex; align-items: center; gap: 4px; margin-left: var(--s3); padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font: 500 11px/1.4 var(--font-mono); vertical-align: 1px; }
+.seen-tag::before { content: ""; width: 6px; height: 3px; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: translateY(-1px) rotate(-45deg); }
