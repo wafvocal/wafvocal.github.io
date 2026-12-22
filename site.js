@@ -116,34 +116,27 @@ document.documentElement.classList.add("js");
   els.forEach(e => io.observe(e));
 })();
 
-/* Skills: each skill gets its own stretch of scroll; when the middle of the screen reaches a new skill,
-   the panel fades out, swaps and its work rises in one row at a time */
+/* Skills matrix: choosing a skill (its row name, or any of its marks) shows its evidence under the matrix and lights
+   its row; hovering a column lights that piece of work. Arrow keys move between skills. */
 (() => {
-  const list = document.querySelector('.skill-list'), panel = document.getElementById('skill-panel');
-  if (!list || !panel) return;
-  const skills = [...list.querySelectorAll('.skill')];
-  let cur = -1, tm = 0;
-  const fill = i => {
-    const s = skills[i];
-    panel.innerHTML = `<p class="sp-step"><span>${String(i + 1).padStart(2, '0')}</span> of ${String(skills.length).padStart(2, '0')}</p><h3>${s.querySelector('.skill-n').textContent}</h3><p class="skill-c">${s.querySelector('.skill-c').textContent}</p>`;
-    const ev = s.querySelector('.skill-ev').cloneNode(true);
-    [...ev.children].forEach((li, k) => li.style.setProperty('--k', k));
-    panel.appendChild(ev);
-    requestAnimationFrame(() => panel.classList.remove('out'));
+  const m = document.querySelector('.sk-m'); if (!m) return;
+  const rows = [...m.querySelectorAll('tbody tr')], btns = rows.map(r => r.querySelector('.sk-name')), panels = [...document.querySelectorAll('.sk-p')];
+  const pick = i => {
+    rows.forEach((r, k) => r.classList.toggle('sel', k === i));
+    btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    panels.forEach((p, k) => { p.hidden = k !== i; if (k === i) { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); } });
   };
-  const set = i => {
-    if (i === cur) return;
-    const first = cur < 0;
-    cur = i;
-    skills.forEach((s, k) => s.classList.toggle('on', k === i));
-    clearTimeout(tm);
-    if (first) return fill(i);
-    panel.classList.add('out');
-    tm = setTimeout(() => fill(i), 220);
-  };
-  set(0);
-  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) set(skills.indexOf(x.target)); }), { rootMargin: '-50% 0px -50% 0px' });
-  skills.forEach((s, k) => { io.observe(s); s.addEventListener('click', () => set(k)); });
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => pick(i));
+    b.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + btns.length) % btns.length; btns[j].focus(); pick(j); });
+  });
+  rows.forEach((r, i) => r.querySelectorAll('td.on').forEach(td => td.addEventListener('click', () => pick(i))));
+  const cols = col => m.querySelectorAll(`[data-col="${col}"]`);
+  m.querySelectorAll('td[data-col]').forEach(td => {
+    td.addEventListener('mouseenter', () => cols(td.dataset.col).forEach(c => c.classList.add('col')));
+    td.addEventListener('mouseleave', () => cols(td.dataset.col).forEach(c => c.classList.remove('col')));
+  });
+  pick(0);
 })();
 
 /* Method pipeline: a lit cable fills down the steps as the reader moves through them */

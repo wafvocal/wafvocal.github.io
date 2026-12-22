@@ -1199,3 +1199,40 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 @media (max-width: 860px) { .lv2-vol .lv2-body { padding-left: 0; } }
 @media (max-width: 560px) { .lv2-vol .lv2-body { padding-left: 0; } }
 .lv2-vol .did { list-style-type: circle; }
+
+/* v32: Skills as a matrix: skills down the side, the work across the top, a mark where that work used the skill. */
+.sk { display: grid; gap: var(--s5); }
+.sk-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.sk-m { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+.sk-m col, .sk-m th, .sk-m td { box-sizing: border-box; }
+.sk-m thead th, .sk-m thead td { font: 500 12px/1.3 var(--font-mono); color: var(--muted); text-align: center; vertical-align: bottom; padding: var(--s3) var(--s1); }
+.sk-m thead th a { color: inherit; text-decoration: none; display: block; text-wrap: balance; }
+.sk-m thead th a:hover { color: var(--ink); }
+.sk-m .sk-g { padding-top: var(--s4); padding-bottom: 0; color: var(--ink-2); border-bottom: 1px solid var(--line-2); text-align: left; padding-left: var(--s3); }
+.sk-m .sk-g + .sk-g, .sk-m tbody td[data-col="dl"], .sk-m tbody td[data-col="vi"], .sk-m thead tr:last-child th:nth-child(4), .sk-m thead tr:last-child th:nth-child(10) { border-left: 1px solid var(--line); }
+.sk-m tr > :first-child { width: 31%; }
+.sk-m tbody th { text-align: left; padding: 0; border-top: 1px solid var(--line); }
+.sk-m tbody td { border-top: 1px solid var(--line); text-align: center; height: 52px; transition: background-color 160ms var(--ease); }
+.sk-name { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); width: 100%; min-height: 52px; padding: 0 var(--s4) 0 var(--s5); border: 0; background: none; color: var(--ink-2); font: 500 15px/1.3 var(--font-sans); text-align: left; cursor: pointer; }
+.sk-name small { font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.sk-name:hover { color: var(--ink); }
+.sk-name:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sk-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); transition: transform 200ms var(--ease), background-color 200ms var(--ease); }
+td.on { cursor: pointer; }
+tr.sel .sk-name { color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); }
+tr.sel td, tr.sel th { background: color-mix(in oklab, var(--accent) 7%, transparent); }
+tr.sel .sk-dot { background: var(--accent); transform: scale(1.15); }
+.sk-m td.col { background: color-mix(in oklab, var(--ink) 5%, transparent); }
+/* Evidence for the chosen skill, in a row of cards that reads like the matrix row above it */
+.sk-p-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); margin: 0 0 var(--s4); }
+.sk-p-h b { font-size: 20px; font-weight: 600; color: var(--ink); }
+.sk-p-h span { color: var(--muted); font-size: 15px; }
+.sk-p ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--s3); }
+.sk-p a { display: grid; gap: var(--s1); height: 100%; padding: var(--s4); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-2); text-decoration: none; font-size: 14px; line-height: 1.45; transition: border-color 160ms var(--ease); }
+.sk-p a b { font: 500 12px/1.3 var(--font-mono); color: var(--accent); }
+.sk-p a:hover { border-color: var(--muted); }
+.sk-p.in li { animation: skIn 320ms var(--ease) both; }
+.sk-p.in li:nth-child(2) { animation-delay: 40ms; } .sk-p.in li:nth-child(3) { animation-delay: 80ms; } .sk-p.in li:nth-child(4) { animation-delay: 120ms; } .sk-p.in li:nth-child(5) { animation-delay: 160ms; } .sk-p.in li:nth-child(6) { animation-delay: 200ms; }
+@keyframes skIn { from { opacity: 0; transform: translateY(6px); } }
+@media (max-width: 900px) { .sk-m { min-width: 860px; } .sk-m tr > :first-child { width: 240px; position: sticky; left: 0; background: var(--surface); z-index: 1; } }
+@media (prefers-reduced-motion: reduce) { .sk-p.in li { animation: none; } .sk-dot, .sk-m tbody td { transition: none; } }
