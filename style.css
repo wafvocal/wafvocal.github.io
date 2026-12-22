@@ -1361,3 +1361,17 @@ tr.sel .sk-chev { transform: rotate(45deg); border-color: var(--accent); }
 @keyframes pfIn { from { opacity: 0; transform: translateY(10px); } }
 .proj-tag { display: inline-block; margin-left: var(--s3); padding: 2px 8px; border: 1px solid var(--line-2); border-radius: 999px; font: 500 11px/1.4 var(--font-mono); color: var(--muted); vertical-align: 1px; }
 @media (prefers-reduced-motion: reduce) { .projects > li.pf-in { animation: none; } .pf-chip { transition: none; } }
+
+/* v35: "View the numbers": each chart's own data as a table, closed by default */
+.dt { margin-top: var(--s3); }
+.dt summary { display: inline-flex; align-items: center; gap: var(--s2); cursor: pointer; font: 500 12px/1.4 var(--font-mono); color: var(--accent); list-style: none; }
+.dt summary::-webkit-details-marker { display: none; }
+.dt summary::before { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform 180ms var(--ease); }
+.dt[open] summary::before { transform: rotate(45deg); }
+.dt table { margin-top: var(--s3); border-collapse: collapse; font-size: 14px; min-width: min(100%, 420px); }
+.dt caption { caption-side: top; text-align: left; padding-bottom: var(--s2); font-size: 13px; color: var(--muted); }
+.dt th, .dt td { padding: var(--s2) var(--s4) var(--s2) 0; border-bottom: 1px solid var(--line); text-align: left; }
+.dt td { font: 500 13px/1.4 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
+.dt thead th { font: 500 12px/1.4 var(--font-mono); color: var(--muted); }
+@media print { .dt { display: block; } .dt summary { display: none; } .dt table { display: table; } }
+.dt table { width: min(100%, 560px); }

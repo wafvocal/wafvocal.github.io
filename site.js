@@ -689,6 +689,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));
     document.querySelectorAll('svg.tr').forEach(e => e.classList.add('tr-in'));
     document.querySelectorAll('.act-row, .cg-row').forEach(e => e.classList.add('in'));
+    document.querySelectorAll('details.dt').forEach(d => { d.open = true; });  // print each chart's numbers
   };
   const loaded = () => Promise.all([...document.images].map(im => im.complete && im.naturalWidth ? null
     : new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); setTimeout(r, 8000); })));
