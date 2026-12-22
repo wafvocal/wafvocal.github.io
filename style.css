@@ -1300,3 +1300,4 @@ tr.sel .sk-chev { transform: rotate(45deg); border-color: var(--accent); }
 .lp-f b { font: 600 14px/1.2 var(--font-mono); color: var(--accent); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .lp { transition: none; } }
 .last-commit dd a { color: var(--ink); text-underline-offset: 3px; }
+@media (max-width: 560px) { .pdf-btn { width: 36px; padding: 0; justify-content: center; } .pdf-btn span { display: none; } .crumb-end { gap: var(--s3); } }
