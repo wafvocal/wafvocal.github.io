@@ -1132,7 +1132,7 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 
 /* v32: print and Save as PDF: case studies as one clean column on white, figures kept whole, links written out. */
 @media print {
-  @page { margin: 16mm 14mm; }
+
   :root, [data-theme] { --paper: var(--white); --surface: var(--white); --surface-2: #f3f3f1; --ink: #111; --ink-2: #222; --muted: #555; --line: #ddd; --line-2: #bbb; --accent: #1b64be; }
   body { background: var(--paper) !important; color: var(--ink); font-size: 11pt; }
   header.top, .toc, .crumb-row, .next-top, .cv-fab, .dots-sign, .colophon, .try, .fsrc, nav.next, .zoom, .pal, dialog, #progress, .cp-tag, .repo-card .ext { display: none !important; }
@@ -1301,3 +1301,38 @@ tr.sel .sk-chev { transform: rotate(45deg); border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .lp { transition: none; } }
 .last-commit dd a { color: var(--ink); text-underline-offset: 3px; }
 @media (max-width: 560px) { .pdf-btn { width: 36px; padding: 0; justify-content: center; } .pdf-btn span { display: none; } .crumb-end { gap: var(--s3); } }
+
+/* v32: printed pages: A4 with real margins, set at the top level so print previews always apply them. */
+@page { size: A4; margin: 18mm 16mm 20mm; }
+@page :first { margin-top: 16mm; }
+@media print { html, body { background: var(--white) !important; } html { color-scheme: light; } }
+@media print { :root, :root[data-theme], :root[data-theme="dark"] { color-scheme: light !important; } }
+@media print {
+  /* Only small, self-contained blocks stay whole; long sections flow across pages so pages are not left half empty. */
+  section { break-inside: auto !important; }
+  figure, .cfig, .tldr li, .checks tr, .code-card, .try, .role-row, .case-meta { break-inside: avoid; }
+  .try-waffle-wrap { grid-template-columns: 190px minmax(0, 1fr) !important; gap: 16pt !important; }
+  .try-waffle { width: 190px; }
+  .try-dots { grid-template-columns: repeat(25, minmax(0, 1fr)) !important; gap: 3px !important; }
+}
+@media print {
+  section.try { break-inside: avoid !important; }
+  .try-waffle-wrap { grid-template-columns: minmax(0, 1fr) !important; }
+  .try-waffle { width: 220px !important; max-width: 220px !important; }
+  .try-key { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16pt; }
+}
+@media print {
+  /* Charts and reveals draw in on scroll; a printed page is never scrolled, so print their finished state. */
+  .reveal, .reveal *, svg, svg * { opacity: 1 !important; transform: none; animation: none !important; transition: none !important; }
+  svg path, svg line, svg polyline, svg rect, svg circle { stroke-dashoffset: 0 !important; }
+  .chart *, .cfig * { visibility: visible !important; }
+}
+@media print {
+  svg.tr .tr-bar, svg.tr .tr-col, svg.tr .tr-cell, svg.tr .tr-dot { transform: none !important; }
+  svg.tr .tr-line, svg.tr .tr-ring { stroke-dashoffset: 0 !important; }
+  svg.tr text { opacity: 1 !important; }
+}
+@media print {
+  /* The interactive Explore block stays on screen; the printed study keeps the real charts under Findings. */
+  .case-page .case-body > .try, section.try { display: none !important; }
+}
