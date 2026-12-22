@@ -21,13 +21,17 @@ jobs:
         run: |
           pip install --quiet pillow nbconvert
           python tools/sync_sources.py
-      - name: Refresh the résumé
-        run: python tools/fetch_resume.py
+      - name: Refresh the résumé and its page miniatures
+        run: |
+          pip install --quiet pymupdf
+          python tools/fetch_resume.py
+      - name: Move the timeline's Now marker to today
+        run: python tools/gen_sections.py
       - name: Commit if it changed
         run: |
-          if [ -z "$(git status --porcelain index.html resume.pdf figs work source)" ]; then echo "No change"; exit 0; fi
+          if [ -z "$(git status --porcelain index.html resume.pdf resume-thumb-168.webp resume-thumb-336.webp figs work source)" ]; then echo "No change"; exit 0; fi
           git config user.name "build-log bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html resume.pdf figs work source
-          git commit -m "Daily refresh: build log, résumé, project figures and notebooks"
+          git add index.html resume.pdf resume-thumb-168.webp resume-thumb-336.webp figs work source
+          git commit -m "Daily refresh: build log, timeline, résumé and its miniatures, project figures and notebooks"
           git push
