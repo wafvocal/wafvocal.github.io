@@ -365,3 +365,24 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   requestAnimationFrame(step);
   const h = document.querySelector('.home'); if (h) h.focus({ preventScroll: true });
 }));
+
+/* Greeting and name share one line on desktop: the name is as big as the height cap allows, the greeting fills the rest */
+(() => {
+  const row = document.querySelector('.name-row');
+  if (!row) return;
+  const h1 = row.querySelector('.wordmark'), hi = row.querySelector('.hello');
+  const fit = () => {
+    if (innerWidth <= 860) { h1.style.fontSize = hi.style.fontSize = ''; return; }
+    const avail = row.clientWidth, gap = parseFloat(getComputedStyle(row).columnGap) || 16;
+    h1.style.fontSize = '100px'; hi.style.fontSize = '100px';
+    const nw = h1.scrollWidth, gw = hi.scrollWidth;
+    // Shared scale so both fill the row with the greeting at about 30% of the name's size
+    let ns = (avail - gap) / (nw / 100 + 0.3 * gw / 100);
+    ns = Math.min(ns, innerHeight * 0.17);
+    const gs = Math.max(14, (avail - gap - nw / 100 * ns) / (gw / 100));
+    h1.style.fontSize = ns.toFixed(1) + 'px';
+    hi.style.fontSize = Math.min(gs, ns * 0.7).toFixed(1) + 'px';
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  addEventListener('resize', fit); fit();
+})();
