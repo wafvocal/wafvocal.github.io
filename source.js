@@ -31,27 +31,67 @@
     return btns;
   };
 
-  /* Shared full screen reader for images */
+  /* Zoom control shared by every block: steps through levels and reports the current one */
+  const zoomCtl = (root, levels, start, apply) => {
+    const box = root.querySelector('.zoom'); if (!box) return null;
+    const out = box.querySelector('output'), minus = box.querySelector('[data-z="-1"]'), plus = box.querySelector('[data-z="1"]');
+    let k = levels.indexOf(start);
+    const set = (nk, quiet) => {
+      k = Math.max(0, Math.min(levels.length - 1, nk));
+      out.textContent = Math.round(levels[k] * 100) + '%';
+      minus.disabled = k === 0; plus.disabled = k === levels.length - 1;
+      if (!quiet) apply(levels[k]);
+    };
+    minus.addEventListener('click', () => set(k - 1)); plus.addEventListener('click', () => set(k + 1));
+    set(k, true);
+    return { reset: () => set(levels.indexOf(start), true), get: () => levels[k], step: d => set(k + d) };
+  };
+
+  /* Shared full screen reader: fits the image to the screen, tall images fit to width and scroll; zoom with the buttons or + and - */
   let reader = null;
   const openReader = (title, srcs, i, onMove) => {
     if (!reader) {
       reader = el('div', 'reader');
       reader.setAttribute('role', 'dialog'); reader.setAttribute('aria-modal', 'true');
-      reader.innerHTML = '<div class="reader-top"><span class="r-t"></span><span class="r-n"></span><button class="iconbtn r-x" type="button" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="reader-stage"><img alt=""></div><div class="reader-bot"><button class="iconbtn r-p" type="button" aria-label="Previous"><svg><use href="#left"/></svg></button><button class="iconbtn r-f" type="button" aria-label="Next"><svg><use href="#right"/></svg></button></div>';
+      reader.innerHTML = '<div class="reader-top"><span class="r-t"></span><div class="reader-tools"><div class="zoom r-zoom" role="group" aria-label="Zoom"><button type="button" data-rz="-1" aria-label="Zoom out"><svg viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><output>100%</output><button type="button" data-rz="1" aria-label="Zoom in"><svg viewBox="0 0 16 16"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><span class="r-n"></span><button class="iconbtn r-x" type="button" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div><div class="reader-stage" tabindex="-1"><img alt=""></div><div class="reader-bot"><button class="iconbtn r-p" type="button" aria-label="Previous"><svg><use href="#left"/></svg></button><button class="iconbtn r-f" type="button" aria-label="Next"><svg><use href="#right"/></svg></button></div>';
       document.body.append(reader);
     }
-    let k = i; const prev = document.activeElement;
-    const show = () => { const s = srcs[k]; reader.querySelector('img').src = s.src; reader.querySelector('img').alt = s.alt; reader.querySelector('.r-n').textContent = srcs.length > 1 ? `${pad(k + 1)} / ${pad(srcs.length)}` : ''; onMove && onMove(k); };
+    const stage = reader.querySelector('.reader-stage'), img = reader.querySelector('img'), out = reader.querySelector('.r-zoom output');
+    const LV = [1, 1.5, 2, 3]; let k = i, z = 0; const prev = document.activeElement;
+    const layout = () => {
+      if (!img.naturalWidth) return;
+      const sw = stage.clientWidth, sh = stage.clientHeight, r = img.naturalHeight / img.naturalWidth;
+      const tall = r > 1.2;                                   // posters: fit to width (capped) and scroll
+      const fitW = tall ? Math.min(sw, 900) : Math.min(sw, sh / r);
+      img.style.width = (fitW * LV[z]).toFixed(0) + 'px';
+      stage.classList.toggle('scrolls', tall || z > 0);
+      out.textContent = Math.round(LV[z] * 100) + '%';
+      reader.querySelector('[data-rz="-1"]').disabled = z === 0; reader.querySelector('[data-rz="1"]').disabled = z === LV.length - 1;
+    };
+    const zoom = d => {
+      const cx = (stage.scrollLeft + stage.clientWidth / 2) / stage.scrollWidth, cy = (stage.scrollTop + stage.clientHeight / 2) / stage.scrollHeight;
+      z = Math.max(0, Math.min(LV.length - 1, z + d)); layout();
+      stage.scrollLeft = cx * stage.scrollWidth - stage.clientWidth / 2; stage.scrollTop = cy * stage.scrollHeight - stage.clientHeight / 2;
+    };
+    const show = () => {
+      const s = srcs[k]; z = 0; img.onload = layout; img.src = s.src; img.alt = s.alt; stage.scrollTo(0, 0);
+      reader.querySelector('.r-n').textContent = srcs.length > 1 ? `${pad(k + 1)} / ${pad(srcs.length)}` : ''; layout(); onMove && onMove(k);
+    };
     const move = d => { k = Math.max(0, Math.min(srcs.length - 1, k + d)); show(); };
-    const close = () => { reader.hidden = true; document.removeEventListener('keydown', key); document.body.style.overflow = ''; prev && prev.focus(); };
-    const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); };
+    const close = () => { reader.hidden = true; document.removeEventListener('keydown', key); removeEventListener('resize', layout); document.documentElement.style.overflow = ''; document.body.style.overflow = ''; prev && prev.focus(); };
+    const key = e => {
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' && !stage.classList.contains('scrolls')) move(1); else if (e.key === 'ArrowLeft' && !stage.classList.contains('scrolls')) move(-1);
+      else if (e.key === '+' || e.key === '=') zoom(1); else if (e.key === '-') zoom(-1);
+    };
     reader.querySelector('.r-t').textContent = title;
     reader.querySelector('.r-x').onclick = close;
     reader.querySelector('.r-p').onclick = () => move(-1);
     reader.querySelector('.r-f').onclick = () => move(1);
+    reader.querySelector('[data-rz="-1"]').onclick = () => zoom(-1);
+    reader.querySelector('[data-rz="1"]').onclick = () => zoom(1);
     reader.querySelector('.reader-bot').hidden = srcs.length < 2;
-    reader.hidden = false; document.body.style.overflow = 'hidden';
-    document.addEventListener('keydown', key); show(); reader.querySelector('.r-x').focus();
+    reader.hidden = false; document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', key); addEventListener('resize', layout); show(); reader.querySelector('.r-x').focus();
   };
 
   /* ---------- Slides ---------- */
@@ -77,6 +117,7 @@
     const load = i => { const c = cards[i]; if (!c) return; const im = c.firstChild; if (!im.src) im.src = im.dataset.src; };
     const go = i => {
       started = true;
+      if (typeof unzoom === 'function' && cur !== i) unzoom();
       const was = cur; cur = Math.max(0, Math.min(n - 1, i));
       // On a long jump only the card that was on top animates; the ones in between switch instantly.
       cards.forEach((c, j) => { const skip = Math.abs(cur - was) > 1 && j !== was && Math.abs(j - cur) > 2; c.style.transition = skip ? 'none' : ''; });
@@ -92,10 +133,19 @@
     root.querySelector('.d-prev').addEventListener('click', () => go(cur - 1));
     root.querySelector('.d-next').addEventListener('click', () => go(cur + 1));
     deck.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); } });
-    let x0 = null, swiped = false;
-    deck.addEventListener('pointerdown', e => { x0 = e.clientX; swiped = false; });
-    deck.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { swiped = true; go(cur + (dx < 0 ? 1 : -1)); } });
-    deck.addEventListener('click', e => { if (e.target.closest('.deck-nav') || swiped) return; openReader(cfg.title, cfg.slides.map((s, i) => ({ src: src(i), alt: `Slide ${i + 1}: ${s.t}` })), cur, k => go(k)); });
+    // Zoom: the top slide scales in place; while zoomed, dragging pans it instead of changing slides.
+    let zs = 1, tx = 0, ty = 0;
+    const top = () => cards[cur].firstChild;
+    const clamp = () => { const w = deck.clientWidth, h = deck.clientHeight, mx = (zs - 1) * w / 2, my = (zs - 1) * h / 2; tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); };
+    const paint = () => { clamp(); const im = top(); im.style.transform = zs > 1 ? `translate(${tx}px, ${ty}px) scale(${zs})` : ''; deck.classList.toggle('zoomed', zs > 1); };
+    const zc = zoomCtl(root, [1, 1.5, 2, 3], 1, v => { zs = v; paint(); });
+    const unzoom = () => { cards.forEach(c => (c.firstChild.style.transform = '')); zs = 1; tx = ty = 0; deck.classList.remove('zoomed'); zc && zc.reset(); };
+    let x0 = null, y0 = null, swiped = false, px = 0, py = 0;
+    deck.addEventListener('pointerdown', e => { if (e.target.closest('.deck-nav')) return; x0 = e.clientX; y0 = e.clientY; px = tx; py = ty; swiped = false; if (zs > 1) deck.setPointerCapture(e.pointerId); });
+    deck.addEventListener('pointermove', e => { if (x0 == null || zs === 1) return; tx = px + e.clientX - x0; ty = py + e.clientY - y0; if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 4) swiped = true; paint(); });
+    deck.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (zs === 1 && Math.abs(dx) > 40) { swiped = true; go(cur + (dx < 0 ? 1 : -1)); } });
+    deck.addEventListener('keydown', e => { if (e.key === '+' || e.key === '=') zc && zc.step(1); else if (e.key === '-') zc && zc.step(-1); });
+    deck.addEventListener('click', e => { if (e.target.closest('.deck-nav') || swiped || zs > 1) return; openReader(cfg.title, cfg.slides.map((s, i) => ({ src: src(i), alt: `Slide ${i + 1}: ${s.t}` })), cur, k => go(k)); });
     root.querySelector('[data-full]').addEventListener('click', () => openReader(cfg.title, cfg.slides.map((s, i) => ({ src: src(i), alt: `Slide ${i + 1}: ${s.t}` })), cur, k => go(k)));
     const poster = root.querySelector('[data-poster]');
     if (poster && cfg.poster) poster.addEventListener('click', () => openReader(cfg.posterTitle || cfg.title, [{ src: cfg.poster, alt: cfg.posterTitle || cfg.title }], 0));
@@ -197,6 +247,22 @@
         cap.textContent = secs[cur].t; link.href = secs[cur].href; link.textContent = `Read: ${secs[cur].label}`; roll(now, pad(cur + 1));
       }
     };
+    const tip = root.querySelector('.mini-tip');
+    // Hovering the map names what is under the pointer: the section, and whether it is text, code or a figure.
+    const what = y => {
+      const c = cells.find(c => y >= c.y && y <= c.y + c.h); let i = 0; heads.forEach((hy, j) => { if (hy <= y) i = j; });
+      const kind = !c ? '' : c.figs.some(([fy, fh]) => y >= fy && y <= fy + fh) ? 'Figure' : c.code ? 'Code' : 'Text';
+      return `${secs[i].n === 'Ab' || secs[i].n === 'Su' || secs[i].n === 'Rf' ? '' : secs[i].n + ' '}${secs[i].t}${kind ? ': ' + kind : ''}`;
+    };
+    mini.addEventListener('pointermove', e => {
+      if (!wnd) return; const r = mini.getBoundingClientRect(), y = (e.clientY - r.top) / r.height * docH;
+      tip.textContent = what(y); tip.style.transform = `translateY(${e.clientY - r.top}px)`; tip.classList.add('on');
+    });
+    mini.addEventListener('pointerleave', () => tip.classList.remove('on'));
+    zoomCtl(root, [0.8, 0.9, 1, 1.15, 1.3, 1.5], 1, v => {
+      if (!wnd) return; const f = wnd.scrollY / Math.max(1, docH);
+      doc.documentElement.style.zoom = v; measure(); wnd.scrollTo({ top: f * docH }); draw(1); sync();
+    });
     const toY = e => { const r = mini.getBoundingClientRect(); return (e.clientY - r.top) / r.height * docH - wnd.innerHeight / 2; };
     let dragging = false;
     mini.addEventListener('pointerdown', e => { if (!wnd) return; dragging = true; mini.setPointerCapture(e.pointerId); wnd.scrollTo({ top: toY(e) }); });
@@ -223,7 +289,7 @@
     once(root, start, '300px');
   };
 
-  document.querySelectorAll('.src[data-kind]').forEach(root => {
+  document.querySelectorAll('.fsrc[data-kind]').forEach(root => {
     const cfg = JSON.parse(root.querySelector('script[type="application/json"]').textContent);
     ({ slides: initDeck, board: initBoard, notebook: initNotebook })[root.dataset.kind](root, cfg);
   });

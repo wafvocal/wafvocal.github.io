@@ -1,5 +1,7 @@
 name: Build log
-# Rebuilds the GitHub heatmap on the homepage once a day from the public contribution calendar.
+# Once a day: rebuilds the GitHub heatmap from the public contribution calendar,
+# copies whatever PDF is in the Drive folder "Default Resume" to resume.pdf, and pulls the case pages'
+# figures and report notebooks from the project repos when they change (tools/sync_sources.py).
 on:
   schedule:
     - cron: "10 16 * * *"   # 00:10 Manila time
@@ -15,11 +17,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/gen_activity.py
+      - name: Sync figures and notebooks from the project repos
+        run: |
+          pip install --quiet pillow nbconvert
+          python tools/sync_sources.py
+      - name: Refresh the résumé
+        run: python tools/fetch_resume.py
       - name: Commit if it changed
         run: |
-          if git diff --quiet index.html; then echo "No change"; exit 0; fi
+          if [ -z "$(git status --porcelain index.html resume.pdf figs work source)" ]; then echo "No change"; exit 0; fi
           git config user.name "build-log bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git commit -m "Build log: daily refresh"
+          git add index.html resume.pdf figs work source
+          git commit -m "Daily refresh: build log, résumé, project figures and notebooks"
           git push

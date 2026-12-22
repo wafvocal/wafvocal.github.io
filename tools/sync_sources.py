@@ -1,0 +1,87 @@
+"""Keeps the case pages' figures and report notebooks in step with the project repos.
+
+Runs nightly in the public repo (workflow "Build log") and can run locally:  python sync_sources.py
+For each figure it downloads the repo's current PNG, and only when it changed writes figs/<name>.png and .webp
+and fixes the image's width and height in the case pages. Notebooks are re-exported the same way.
+Text on the pages (results, numbers, captions) is written by hand and does not change here.
+"""
+import base64, hashlib, io, json, os, re, subprocess, sys, tempfile, urllib.request
+
+OWNER = "wafvocal"
+FIGS = {  # site figure name: (repo, path in the repo)
+    "deadlock-pipeline": ("BDCC-Final-Project", "figures/fig02_pipeline.png"),
+    "deadlock-umap": ("BDCC-Final-Project", "figures/fig08_umap.png"),
+    "deadlock-fight-gap": ("BDCC-Final-Project", "figures/fig12_fight_gap.png"),
+    "deadlock-models": ("BDCC-Final-Project", "figures/fig17_models.png"),
+    "wikipedia-pipeline": ("BDCC-Lab-2", "figures/fig01_pipeline.png"),
+    "wikipedia-routes": ("BDCC-Lab-2", "figures/fig06_route_shares.png"),
+    "wikipedia-decomposition": ("BDCC-Lab-2", "figures/fig10_decomposition.png"),
+    "coursera-pipeline": ("coursera-next-course-recommender", "figures/fig01_pipeline.png"),
+    "coursera-models": ("coursera-next-course-recommender", "figures/fig08_model_comparison.png"),
+    "coursera-history": ("coursera-next-course-recommender", "figures/fig09_hit_rate_by_history.png"),
+}
+# ph-address-intelligence is still in progress: its page text and charts quote numbers that change between runs,
+# so its figures and notebook are synced only after the page is reviewed (add them back here then):
+#   "address-false-fill": ("ph-address-intelligence", "reports/figures/b0_false_fill_by_name_kind.png"),
+#   "address-tradeoff": ("ph-address-intelligence", "reports/figures/r1_tradeoff.png"),
+#   "address-notebook.html": ("ph-address-intelligence", "reports/02_resolver_r1.ipynb", "ipynb"),
+NOTEBOOKS = {  # file in source/: (repo, path, kind)
+    "coursera-notebook.html": ("coursera-next-course-recommender", "main.html", "html"),
+    "wikipedia-notebook.html": ("BDCC-Lab-2", "main.html", "html"),
+}
+
+def fetch(repo, path):
+    url = f"https://raw.githubusercontent.com/{OWNER}/{repo}/HEAD/{path}"
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return r.read()
+
+def same(a_path, data):
+    return os.path.exists(a_path) and hashlib.sha1(open(a_path, "rb").read()).digest() == hashlib.sha1(data).digest()
+
+def sync_figs(pages):
+    from PIL import Image
+    changed = []
+    for name, (repo, path) in FIGS.items():
+        try:
+            data = fetch(repo, path)
+        except Exception as e:
+            print(f"skip {name}: {e}"); continue
+        png = f"figs/{name}.png"
+        if same(png, data):
+            continue
+        open(png, "wb").write(data)
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+        im.save(f"figs/{name}.webp", quality=86)
+        w, h = im.size
+        for p in pages:
+            s = open(p, encoding="utf-8").read()
+            t = re.sub(rf'(figs/{re.escape(name)}\.webp" width=")\d+(" height=")\d+', rf"\g<1>{w}\g<2>{h}", s)
+            if t != s:
+                open(p, "w", encoding="utf-8").write(t)
+        changed.append(name)
+    return changed
+
+def sync_notebooks():
+    changed = []
+    for out, (repo, path, kind) in NOTEBOOKS.items():
+        try:
+            data = fetch(repo, path)
+        except Exception as e:
+            print(f"skip {out}: {e}"); continue
+        if kind == "ipynb":
+            with tempfile.TemporaryDirectory() as d:
+                nb = os.path.join(d, "nb.ipynb"); open(nb, "wb").write(data)
+                subprocess.run([sys.executable, "-m", "nbconvert", "--to", "html", "--output-dir", d, nb], check=True, capture_output=True)
+                data = open(os.path.join(d, "nb.html"), "rb").read()
+        dest = f"source/{out}"
+        if same(dest, data):
+            continue
+        open(dest, "wb").write(data)
+        changed.append(out)
+    return changed
+
+if __name__ == "__main__":
+    pages = [os.path.join("work", f) for f in os.listdir("work") if f.endswith(".html")]
+    figs, nbs = sync_figs(pages), sync_notebooks()
+    print("figures updated:", ", ".join(figs) or "none")
+    print("notebooks updated:", ", ".join(nbs) or "none")
