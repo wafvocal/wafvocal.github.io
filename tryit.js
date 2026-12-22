@@ -43,7 +43,7 @@
     svg.addEventListener('pointerdown', e => { start = at(e); svg.setPointerCapture(e.pointerId); a.value = b.value = start; set(); });
     svg.addEventListener('pointermove', e => { if (start == null) return; const v = at(e); a.value = Math.min(start, v); b.value = Math.max(start, v); set(); });
     svg.addEventListener('pointerup', () => { start = null; if (+a.value === +b.value) { a.value = Math.max(X0, +a.value - 5); b.value = Math.min(X1, +b.value + 5); set(); } });
-    let lastW = 0; new ResizeObserver(() => { const w = svg.parentElement.clientWidth; if (Math.abs(w - lastW) > 2) { lastW = w; draw(); } }).observe(svg.parentElement);
+    let lastW = 0; new ResizeObserver(() => { const w = svg.parentElement.clientWidth; if (Math.abs(w - lastW) > 2) { lastW = w; requestAnimationFrame(draw); } }).observe(svg.parentElement);  // redraw next frame, so resizing never loops
   };
 
   /* Largest-remainder split of 100 squares, so the counts always add up to 100. */
