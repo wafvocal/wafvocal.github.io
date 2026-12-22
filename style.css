@@ -1428,3 +1428,9 @@ svg.fv-pic { width: min(1100px, 100%); height: auto; max-height: 100%; padding: 
   .js .case-head h1 > span[aria-hidden] { display: inline-block; animation: h1wipe 450ms cubic-bezier(0.3, 0.7, 0.2, 1) both; }
 }
 @keyframes h1wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* v36: Related work: name and kind on one line, kind as a chip on the right; the note sits beside the heading. */
+.rel-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); }
+.rel-h span { font: 500 13px/1.4 var(--font-mono); color: var(--muted); }
+.rel-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); }
+.rel-top .rel-g { flex: none; padding: 2px 10px; border: 1px solid var(--line-2); border-radius: 999px; }
+.rel a { align-content: start; }

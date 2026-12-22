@@ -18,9 +18,9 @@
 <script>(()=>{const ok=v=>v==="light"||v==="dark";let t=null;try{t=new URLSearchParams(location.search).get("theme")}catch(e){}if(!ok(t))try{t=localStorage.getItem("theme")}catch(e){}if(!ok(t))try{t=sessionStorage.getItem("theme")}catch(e){}if(!ok(t))t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=134">
-<link rel="stylesheet" href="../source.css?v=134">
-<link rel="stylesheet" href="../tryit.css?v=134">
+<link rel="stylesheet" href="../style.css?v=135">
+<link rel="stylesheet" href="../source.css?v=135">
+<link rel="stylesheet" href="../tryit.css?v=135">
 </head>
 <body class="case-page" data-short="Coursera recommender" data-slug="coursera-recommender">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -67,7 +67,7 @@
 <section id="why" aria-labelledby="h-w"><h2 id="h-w">Implications</h2><p>A model can beat popularity by a wide margin and still mostly recommend popular courses. Testing on popularity-adversarial samples showed which model actually personalizes, and the institution split showed where prediction works at all: for 71.4% of learners, every model is within 3 points of popularity.</p></section>
 <section id="limits" aria-labelledby="h-l"><h2 id="h-l">Limits</h2><ul class="lim"><li>The rules’ lead over item-based CF is smaller than the possible bias from merged reviewer names</li><li>Item-based CF covers 99.8% of the catalog, against 44.8% for the rules, so the winner depends on the goal</li></ul></section>
 <section id="code" aria-labelledby="h-code"><h2 id="h-code">Code</h2><div class="code-card"><div><span class="code-repo" translate="no">wafvocal/coursera-next-course-recommender</span><span class="code-note">Full code, documentation and outputs for this project</span></div><a class="btn btn--primary" href="https://github.com/wafvocal/coursera-next-course-recommender">Open on GitHub<svg class="ext" aria-hidden="true"><use href="#ext"/></svg></a></div></section>
-<section id="related" aria-labelledby="h-rel"><h2 id="h-rel">Related work</h2><p class="rel-lede">Other work that used the same skills.</p><ul class="rel"><li><a href="deadlock-playstyles.html"><span class="rel-g">Projects</span><b>Ranked match</b><span class="rel-s">Data engineering at scale, Machine learning and evaluation, Technical, process and editorial writing</span></a></li><li><a href="wikipedia-routes.html"><span class="rel-g">Projects</span><b>Wikipedia</b><span class="rel-s">Data engineering at scale, Technical, process and editorial writing</span></a></li><li><a href="pokemon-team-performance.html"><span class="rel-g">Projects</span><b>Pokélytics</b><span class="rel-s">Machine learning and evaluation, Technical, process and editorial writing</span></a></li><li><a href="reddit-bridges.html"><span class="rel-g">Projects</span><b>Reddit</b><span class="rel-s">Machine learning and evaluation, Technical, process and editorial writing</span></a></li></ul></section>
+<section id="related" aria-labelledby="h-rel"><h2 id="h-rel" class="rel-h">Related work <span>shares skills with this project</span></h2><ul class="rel"><li><a href="deadlock-playstyles.html"><span class="rel-top"><b>Ranked match</b><span class="rel-g">Projects</span></span><span class="rel-s">Data engineering at scale, Machine learning and evaluation, Technical, process and editorial writing</span></a></li><li><a href="wikipedia-routes.html"><span class="rel-top"><b>Wikipedia</b><span class="rel-g">Projects</span></span><span class="rel-s">Data engineering at scale, Technical, process and editorial writing</span></a></li><li><a href="pokemon-team-performance.html"><span class="rel-top"><b>Pokélytics</b><span class="rel-g">Projects</span></span><span class="rel-s">Machine learning and evaluation, Technical, process and editorial writing</span></a></li><li><a href="reddit-bridges.html"><span class="rel-top"><b>Reddit</b><span class="rel-g">Projects</span></span><span class="rel-s">Machine learning and evaluation, Technical, process and editorial writing</span></a></li></ul></section>
 </div>
 </div>
 </main>
@@ -95,11 +95,11 @@
 <ul class="pal-list" id="pal-list" role="listbox" aria-label="Results"></ul>
 <p class="pal-count" id="pal-count" aria-live="polite"></p>
 </dialog>
-<script src="../figures.js?v=134"></script>
-<script src="../site.js?v=134"></script>
-<script src="../source.js?v=134" defer></script>
-<script src="../tryit.js?v=134" defer></script>
-<script src="../sign.js?v=134" defer></script>
+<script src="../figures.js?v=135"></script>
+<script src="../site.js?v=135"></script>
+<script src="../source.js?v=135" defer></script>
+<script src="../tryit.js?v=135" defer></script>
+<script src="../sign.js?v=135" defer></script>
 <script>
 {
 const m=document.getElementById('menu-btn'),n=document.getElementById('nav-links');const S=o=>{m.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o)};
