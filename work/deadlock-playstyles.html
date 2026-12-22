@@ -18,8 +18,9 @@
 <script>(()=>{const ok=v=>v==="light"||v==="dark";let t=null;try{t=new URLSearchParams(location.search).get("theme")}catch(e){}if(!ok(t))try{t=localStorage.getItem("theme")}catch(e){}if(!ok(t))try{t=sessionStorage.getItem("theme")}catch(e){}if(!ok(t))t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=75">
-<link rel="stylesheet" href="../source.css?v=75">
+<link rel="stylesheet" href="../style.css?v=77">
+<link rel="stylesheet" href="../source.css?v=77">
+<link rel="stylesheet" href="../tryit.css?v=77">
 </head>
 <body class="case-page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -55,6 +56,7 @@
 <div class="case-grid">
 <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#question">Question</a></li><li><a href="#data">Data</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#method">Method</a></li><li><a href="#checks">Validation</a></li><li><a href="#findings">Findings</a></li><li><a href="#source">Materials</a></li><li><a href="#why">Implications</a></li><li><a href="#limits">Limits</a></li><li><a href="#code">Code</a></li></ol></nav>
 <div class="case-body">
+
 <section id="question" aria-labelledby="h-q"><h2 id="h-q">Question</h2><p>Within the same hero, does early-game playstyle predict winning a ranked match beyond hero choice, rank and the team’s soul lead at six minutes?</p></section>
 <section id="data" aria-labelledby="h-d"><h2 id="h-d">Data</h2><p>The public Deadlock data lake’s player table: 264 Parquet files copied to S3, 100 GB and 65,408,929 player rows from 6 to 30 November 2026. After quality filters, 50.3M rows in 4.2M matches went into clustering, and 8.5M ranked rows in 711,591 matches went into the outcome models.</p></section>
 <section id="pipeline" aria-labelledby="h-p"><h2 id="h-p">Pipeline</h2><figure class="cfig"><figcaption><b>One Spark job from data lake to models</b><span>Pipeline run as EMR steps</span></figcaption><div class="frame"><a class="fig-open" href="../figs/deadlock-pipeline.webp" aria-label="Open the full-size chart: One Spark job from data lake to models"><img src="../figs/deadlock-pipeline.webp" width="1400" height="472" alt="One Spark job from data lake to models. Pipeline run as EMR steps" loading="lazy" decoding="async"></a></div><p class="src">Source: BDCC-Final-Project</p></figure></section>
@@ -89,8 +91,9 @@
 <ul class="pal-list" id="pal-list" role="listbox" aria-label="Results"></ul>
 <p class="pal-count" id="pal-count" aria-live="polite"></p>
 </dialog>
-<script src="../site.js?v=75"></script>
-<script src="../source.js?v=75" defer></script>
+<script src="../site.js?v=77"></script>
+<script src="../source.js?v=77" defer></script>
+<script src="../tryit.js?v=77" defer></script>
 <script>
 {
 const m=document.getElementById('menu-btn'),n=document.getElementById('nav-links');const S=o=>{m.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o)};
