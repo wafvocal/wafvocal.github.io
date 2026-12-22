@@ -1470,3 +1470,10 @@ svg.fv-pic { width: min(1100px, 100%); height: auto; max-height: 100%; padding: 
 .tocp p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .tocp { transition: none; transform: none; } }
 @media print { .tocp { display: none; } }
+
+/* v36: chart readout */
+svg.chart .c-row { transition: opacity 160ms var(--ease); }
+svg.chart.c-focus .c-row:not(.on) { opacity: 0.28; }
+.ctip { position: fixed; z-index: 70; max-width: 320px; padding: 6px 10px; border-radius: 6px; background: var(--ink); color: var(--paper); font: 500 12px/1.4 var(--font-mono); pointer-events: none; opacity: 0; transition: opacity 120ms var(--ease); }
+.ctip.on { opacity: 1; }
+@media print { .ctip { display: none; } svg.chart .c-row { opacity: 1 !important; } }
