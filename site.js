@@ -679,7 +679,8 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
 /* Print-ready: a printed page is never scrolled, so nothing that waits for scrolling may stay empty.
    - After the page loads, images marked to load on scroll are fetched in the background.
    - Just before printing, everything that appears on scroll is switched to its finished state.
-   - Save as PDF waits until every image has loaded, then opens the print dialog. */
+   - Save as PDF opens the print dialog as soon as images are in, and never waits more than 0.8 seconds.
+   Case-page figures load with the page (not on scroll), so they are normally in place within a second. */
 (() => {
   const eager = () => document.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = 'eager'; });
   const finish = () => {
@@ -695,7 +696,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', async () => {
     const label = b.querySelector('span'), was = label && label.textContent;
     b.disabled = true; if (label) label.textContent = 'Preparing…';
-    finish(); await loaded();
+    finish(); await Promise.race([loaded(), new Promise(r => setTimeout(r, 800))]);  // never more than 0.8 s
     b.disabled = false; if (label) label.textContent = was;
     print();
   }));
