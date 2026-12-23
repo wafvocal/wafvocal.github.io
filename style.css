@@ -1486,3 +1486,7 @@ svg.chart.c-focus .c-row:not(.on) { opacity: 0.28; }
 
 .pf-course { border-color: var(--accent); color: var(--accent); }
 .pf-course b { margin-left: 6px; font-weight: 500; }
+.dm-y li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.dm-y .dm-c { flex: 1 1 auto; min-width: 0; }
+.dm-uh { font: 500 10px/1.4 var(--font-mono); padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--muted); text-decoration: none; }
+.dm-y li .tie { margin-left: 0; }
