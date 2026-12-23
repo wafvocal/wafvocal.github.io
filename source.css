@@ -201,4 +201,5 @@
 /* The reader's page count: its own small label, not the homepage ruler's number. */
 .reader-tools .r-n { position: static; width: auto; height: auto; transform: none; font: 500 13px/1 var(--font-mono); color: var(--muted); }
 /* With two papers beside the deck, the controls take their own row under the title. */
-.src-head:has(.src-poster + .src-poster) .src-actions { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin-top: var(--s3); }
+.src-head:has(.src-poster + .src-poster) .src-actions { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; margin-top: var(--s3); }
+.src-head:has(.src-poster + .src-poster) .src-actions .zoom { margin-left: auto; }

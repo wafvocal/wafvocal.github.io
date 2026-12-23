@@ -1,4 +1,4 @@
-/* Dot-matrix chart viewer on the cover: square dots fly between six shapes, each drawn from one project's real numbers.
+/* Dot-matrix chart viewer on the cover: square dots fly between seven shapes, each drawn from one project's real numbers.
    Shapes are rasterized offscreen (red = highlight, green = context, blue = dim) and sampled on a fixed grid. */
 (() => {
   const stage = document.getElementById('v-stage');
@@ -70,6 +70,12 @@
       let x = w * 0.06; const base = h * 0.94;
       sh.forEach(([v, c]) => { const r = rmax * Math.sqrt(v / 37.5); o.fillStyle = c; o.beginPath(); o.arc(x + r, base - r, r, 0, 7); o.fill(); x += 2 * r + w * 0.03; });
       big(o, '12.3%', w * 0.95, h * 0.3, h * 0.22, HI, 'right');
+    },
+    // Location intelligence: five needs across; the proposed platform first, then the five tools by how many needs they meet
+    (o, w, h) => {
+      const rows = [5, 2, 1, 1, 0, 0], c = Math.min(w * 0.11, h * 0.15), x0 = w * 0.05, y0 = h * 0.05;
+      rows.forEach((n, i) => { for (let k = 0; k < 5; k++) { const on = k < n; o.fillStyle = i === 0 ? HI : on ? CX : DM; o.beginPath(); o.arc(x0 + c * (k + 0.5), y0 + c * (i + 0.5), c * (on ? 0.36 : 0.16), 0, 7); o.fill(); } });
+      big(o, '0 of 5', w * 0.96, h * 0.62, h * 0.26, HI, 'right');
     },
   ];
 
