@@ -1495,11 +1495,10 @@ svg.chart.c-focus .c-row:not(.on) { opacity: 0.28; }
 svg.chart .c-off { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
 .dt { max-width: 100%; overflow-x: auto; }
 
-/* Skills matrix: column names sit on a diagonal, so eleven columns fit without overlapping. */
-.sk-m thead tr:last-child th { height: 104px; padding: 0; position: relative; vertical-align: bottom; }
-.sk-m thead tr:last-child th a { position: absolute; left: 50%; bottom: 12px; width: max-content; text-align: left; transform-origin: 0 100%; transform: rotate(-38deg); }
-.sk-m thead tr:last-child th a span { display: block; white-space: nowrap; }
-@media (min-width: 901px) { .sk-scroll { padding-right: 92px; } .sk-m thead tr:last-child th a { font-size: 12px; } }
+/* Skills matrix: column names read straight across, wrapped onto two short lines, so all eleven fit in one view. */
+.sk-m thead tr:last-child th { vertical-align: bottom; padding: var(--s2) 2px var(--s3); }
+.sk-m thead tr:last-child th a { font: 500 12px/1.25 var(--font-sans); letter-spacing: 0; text-wrap: balance; hyphens: none; overflow-wrap: normal; }
+@media (min-width: 901px) { .sk-m tr > :first-child { width: 210px; } }
 /* Tools under the skills matrix */
 .sk-tools { display: grid; gap: var(--s2); margin: var(--s5) 0 0; padding-top: var(--s4); border-top: 1px solid var(--line); }
 .sk-tools div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--s3); }
@@ -1521,3 +1520,4 @@ svg.chart .c-off { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
 .fv-wrap .fv-pic { max-height: calc(100dvh - 150px); width: auto; max-width: min(1280px, 100%); object-fit: contain; }
 svg.fv-pic { width: min(1100px, 100%); }
 .fv-wrap .fv-pic { -webkit-user-drag: none; user-select: none; }
+.sk-m thead tr:last-child th a { max-width: 5.6em; margin: 0 auto; }
