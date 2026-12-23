@@ -1506,3 +1506,18 @@ svg.chart .c-off { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
 .sk-tools dt { font: 500 12px/1.6 var(--font-mono); color: var(--muted); }
 .sk-tools dd { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
 @media (max-width: 560px) { .sk-tools div { grid-template-columns: 1fr; gap: 0; } }
+
+/* Figure viewer, v2: spring open, blur ramp, zoom badge, pull-down to close */
+.fv { transition: background-color 420ms var(--ease), backdrop-filter 420ms var(--ease), -webkit-backdrop-filter 420ms var(--ease); }
+.fv.on { backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px) saturate(1.1); }
+.fv.pull { background: color-mix(in oklab, var(--paper) calc((1 - var(--pull, 0)) * 94%), transparent); }
+.fv.pull .fv-bar { opacity: calc(1 - var(--pull, 0) * 1.6); }
+.fv-stage { touch-action: none; cursor: grab; overflow: hidden; }
+.fv.zoomed .fv-stage { cursor: move; }
+.fv-wrap { display: grid; place-items: center; max-width: 100%; max-height: 100%; transform-origin: 50% 50%; will-change: transform; }
+.fv-z { position: fixed; left: 50%; bottom: var(--s5); transform: translate(-50%, 8px); padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 12px/1.4 var(--font-mono); pointer-events: none; transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
+.js .fv-z:not(.on) { opacity: 0; }
+.fv-z.on { transform: translate(-50%, 0); }
+.fv-wrap .fv-pic { max-height: calc(100dvh - 150px); width: auto; max-width: min(1280px, 100%); object-fit: contain; }
+svg.fv-pic { width: min(1100px, 100%); }
+.fv-wrap .fv-pic { -webkit-user-drag: none; user-select: none; }

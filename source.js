@@ -75,7 +75,12 @@
       stage.scrollLeft = cx * stage.scrollWidth - stage.clientWidth / 2; stage.scrollTop = cy * stage.scrollHeight - stage.clientHeight / 2;
     };
     const show = () => {
-      const s = srcs[k]; z = 0; img.onload = layout; img.src = s.src; img.alt = s.alt; stage.scrollTo(0, 0);
+      const s = srcs[k]; z = 0; stage.scrollTo(0, 0);
+      // Hide the old page until the new one has loaded, then fade it in, so a page never flashes at the wrong size.
+      img.style.opacity = '0';
+      img.onload = () => { layout(); img.style.transition = still ? '' : 'opacity 140ms ease-out'; img.style.opacity = '1'; };
+      img.src = s.src; img.alt = s.alt; if (img.complete && img.naturalWidth) img.onload();
+      [k + 1, k + 2].forEach(j => { if (srcs[j]) new Image().src = srcs[j].src; });
       reader.querySelector('.r-n').textContent = srcs.length > 1 ? `${pad(k + 1)} / ${pad(srcs.length)}` : ''; layout(); onMove && onMove(k);
     };
     const move = d => { k = Math.max(0, Math.min(srcs.length - 1, k + d)); show(); };
@@ -154,7 +159,7 @@
     const clamp = () => { const w = deck.clientWidth, h = deck.clientHeight, mx = (zs - 1) * w / 2, my = (zs - 1) * h / 2; tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); };
     const paint = () => { clamp(); const im = top(); im.style.transform = zs > 1 ? `translate(${tx}px, ${ty}px) scale(${zs})` : ''; deck.classList.toggle('zoomed', zs > 1); };
     const zc = zoomCtl(root, [1, 1.5, 2, 3], 1, v => { zs = v; paint(); });
-    const unzoom = () => { cards.forEach(c => (c.firstChild.style.transform = '')); zs = 1; tx = ty = 0; deck.classList.remove('zoomed'); zc && zc.reset(); };
+    const unzoom = () => { cards.forEach(c => { const im = c.firstChild; im.style.transition = 'none'; im.style.transform = ''; void im.offsetWidth; im.style.transition = ''; }); zs = 1; tx = ty = 0; deck.classList.remove('zoomed'); zc && zc.reset(); };
     let x0 = null, y0 = null, swiped = false, px = 0, py = 0;
     deck.addEventListener('pointerdown', e => { if (e.target.closest('.deck-nav')) return; x0 = e.clientX; y0 = e.clientY; px = tx; py = ty; swiped = false; if (zs > 1) deck.setPointerCapture(e.pointerId); });
     deck.addEventListener('pointermove', e => { if (x0 == null || zs === 1) return; tx = px + e.clientX - x0; ty = py + e.clientY - y0; if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 4) swiped = true; paint(); });
