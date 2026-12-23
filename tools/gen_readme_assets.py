@@ -104,7 +104,7 @@ def heatmap(t):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub contributions per day, last 12 months: {total} contributions, {act} active days, {repos} repositories, last commit {last}">
 <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t["surface"]}" stroke="{t["line"]}"/>
 <text x="{PAD}" y="34" font-family="{SANS}" font-size="16" font-weight="600" fill="{t["ink"]}">Build log <tspan font-weight="400" font-size="13" fill="{t["muted"]}">· last 12 months, updated {E(upd)}</tspan></text>
-<text x="{PAD}" y="64" font-family="{SANS}" font-size="14" fill="{t["muted"]}">{"".join(f'<tspan font-weight="700" font-size="17" fill="{t["ink"]}">{E(v)}</tspan><tspan> {E(l)}</tspan><tspan dx="18"></tspan>' for v, l in facts)}</text>
+{"".join(f'<text x="{PAD + i * (W - 2 * PAD) / 4:.0f}" y="64" font-family="{SANS}" font-size="14" fill="{t["muted"]}"><tspan font-weight="700" font-size="17" fill="{t["ink"]}">{E(v)}</tspan> {E(l)}</text>' for i, (v, l) in enumerate(facts))}
 <g transform="translate({PAD} {TOP})">{body}</g>
 </svg>'''
 
