@@ -203,3 +203,7 @@
 /* With two papers beside the deck, the controls take their own row under the title. */
 .src-head:has(.src-poster + .src-poster) .src-actions { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; margin-top: var(--s3); }
 .src-head:has(.src-poster + .src-poster) .src-actions .zoom { margin-left: auto; }
+
+/* Slide changes: a short slide-and-fade; the outgoing slide no longer tilts away. */
+.deck .card { transition: transform 300ms var(--ease), opacity 240ms var(--ease), filter 300ms var(--ease); }
+.js .deck .card[data-pos="gone"] { transform: translateY(-10px); opacity: 0; }

@@ -81,18 +81,13 @@
     const move = d => { k = Math.max(0, Math.min(srcs.length - 1, k + d)); show(); };
     // The picture grows out of the slide or board it was opened from, and shrinks back into it on close.
     const origin = (prev && prev.closest && prev.closest('.fsrc')) ? (prev.closest('.fsrc').querySelector('.deck img, .board img, .src-poster img') || prev) : prev;
+    // Opening and closing: a short fade with a slight scale. The picture no longer grows out of its small button.
     const fly = back => {
       const im = reader.querySelector('.reader-stage img');
-      if (still || !origin || !im || !im.animate) return Promise.resolve();
-      const a = origin.getBoundingClientRect(), b = im.getBoundingClientRect();
-      if (!a.width || !b.width) return Promise.resolve();
-      const from = { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, transformOrigin: '0 0', borderRadius: '8px' };
-      const to = { transform: 'none', transformOrigin: '0 0', borderRadius: '0px' };
-      const o = { duration: back ? 300 : 440, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'both' };
-      reader.animate([{ backgroundColor: 'transparent' }, { backgroundColor: getComputedStyle(reader).backgroundColor }], { duration: o.duration, direction: back ? 'reverse' : 'normal', fill: 'both' });
-      [...reader.children].filter(c => !c.classList.contains('reader-stage')).forEach(c => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: o.duration, direction: back ? 'reverse' : 'normal', fill: 'both' }));
-      // Never wait on an animation longer than it should take (a hidden tab can pause animations).
-      return Promise.race([im.animate(back ? [to, from] : [from, to], o).finished.catch(() => {}), new Promise(r => setTimeout(r, o.duration + 120))]);
+      if (still || !im || !im.animate) return Promise.resolve();
+      const o = { duration: back ? 160 : 220, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'both', direction: back ? 'reverse' : 'normal' };
+      reader.animate([{ opacity: 0 }, { opacity: 1 }], o);
+      return Promise.race([im.animate([{ transform: 'scale(0.97)' }, { transform: 'none' }], o).finished.catch(() => {}), new Promise(r => setTimeout(r, o.duration + 80))]);
     };
     let closing = false;
     const close = () => { if (closing) return; closing = true; fly(true).then(() => { reader.getAnimations({ subtree: true }).forEach(a => a.cancel()); closing = false; shut(); }); };
