@@ -1,6 +1,6 @@
 name: Build log
 # Once a day: rebuilds the GitHub heatmap from the public contribution calendar,
-# copies whatever PDF is in the Drive folder "Default Resume" to resume.pdf, and pulls the case pages'
+# replaces resume.pdf with the PDF in the Drive folder "Default Resume" only when its text changed, and pulls the case pages'
 # figures and report notebooks from the project repos when they change (tools/sync_sources.py).
 on:
   schedule:
@@ -31,9 +31,9 @@ jobs:
         run: python tools/gen_readme_assets.py
       - name: Commit if it changed
         run: |
-          if [ -z "$(git status --porcelain index.html resume.pdf resume-thumb-168.webp resume-thumb-336.webp readme figs work source)" ]; then echo "No change"; exit 0; fi
+          if [ -z "$(git status --porcelain index.html activity.json resume.pdf assets/img readme figs work source)" ]; then echo "No change"; exit 0; fi
           git config user.name "build-log bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html activity.json resume.pdf resume-thumb-168.webp resume-thumb-336.webp readme figs work source
+          git add index.html activity.json resume.pdf assets/img readme figs work source
           git commit -m "Daily refresh: build log, timeline, résumé and its miniatures, project figures and notebooks"
           git push
