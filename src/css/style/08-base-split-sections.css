@@ -1,5 +1,0 @@
-/* Split sections */
-.split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s8); align-items: start; }
-.col-h { display: flex; align-items: baseline; gap: var(--s2); margin: 0 0 var(--s5); padding-bottom: var(--s3); border-bottom: 1px solid var(--line-2); font-size: 15px; font-weight: 600; }
-.col-h span { color: var(--muted); font-weight: 400; }
-

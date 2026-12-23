@@ -1,9 +1,0 @@
-/* Icon buttons: search, theme, chart arrows */
-.iconbtn { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line-2); border-radius: 8px; background: none; color: var(--ink-2); cursor: pointer; transition: border-color 160ms var(--ease), color 160ms var(--ease); }
-.iconbtn svg { width: 18px; height: 18px; }
-.iconbtn:hover { color: var(--ink); border-color: var(--muted); }
-.viewer .iconbtn { width: 36px; height: 36px; }
-.viewer .iconbtn svg { width: 16px; height: 16px; }
-:root[data-theme="dark"] .i-moon, :root[data-theme="light"] .i-sun { display: none; }
-.nav-end .iconbtn + .iconbtn { margin-left: calc(-1 * var(--s4)); }
-

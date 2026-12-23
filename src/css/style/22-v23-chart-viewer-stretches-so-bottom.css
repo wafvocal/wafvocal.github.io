@@ -1,6 +1,0 @@
-/* v23: chart viewer stretches so its bottom edge lines up with the end of the Scale block */
-@media (min-width: 861px) {
-  .viewer { align-self: stretch; display: flex; flex-direction: column; }
-  .viewer-stage { flex: 1 1 auto; aspect-ratio: auto; min-height: 300px; }
-}
-

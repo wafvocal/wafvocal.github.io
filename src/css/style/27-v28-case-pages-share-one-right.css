@@ -1,6 +1,0 @@
-/* v28: case pages share one right edge. Prose keeps a reading measure; figures, tables, cards and the source block span the column. */
-.case-body { max-width: none; }
-.case-body p, .case-body .steps, .case-body .lim { max-width: 68ch; }
-.case-body .cfig .frame > svg.chart, .case-body .cfig .frame > .bars { max-width: 760px; margin-inline: auto; }
-.case-body section > :last-child { margin-bottom: 0; }
-
