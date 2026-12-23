@@ -1,0 +1,5 @@
+/* Entrance: one staged reveal on the cover */
+@media (prefers-reduced-motion: no-preference) {
+  .cover.intro .viewer { animation: rise 700ms 80ms var(--ease) both; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }

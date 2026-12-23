@@ -1,0 +1,16 @@
+/* v22: phone fixes from the live-site check */
+@media (max-width: 860px) {
+  .sec-title { flex-wrap: wrap; row-gap: var(--s1); }
+  .sec-title span { flex-basis: 100%; }
+  .mailchip { min-height: 44px; }
+  .mailchip a { display: inline-flex; align-items: center; min-height: 44px; }
+  .chipbtn { width: 40px; height: 40px; }
+  .seg-sm button { min-height: 36px; }
+  .viewer figcaption a, .proj-go, .tie, .totop, .linkbtn { display: inline-flex; align-items: center; min-height: 44px; }
+  .contact-list a { display: inline-flex; align-items: center; min-height: 44px; }
+  .home { min-height: 44px; align-items: center; }
+  .contact-list > div { grid-template-columns: 84px minmax(0, 1fr); }
+}
+.fig-open { display: block; cursor: zoom-in; }
+.fig-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+

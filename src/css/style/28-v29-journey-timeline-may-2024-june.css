@@ -1,0 +1,71 @@
+/* v29: journey timeline (May 2024 to June 2028), a sideways track with a center playhead */
+.tl-plate { position: relative; padding: var(--s5) 0 var(--s4); overflow: hidden; }
+.tl-grid { position: relative; display: grid; grid-template-columns: 120px minmax(0, 1fr); }
+.tl-lanes { position: relative; margin: 0; padding: 0; list-style: none; border-right: 1px solid var(--line); }
+.tl-lanes li { position: absolute; left: var(--s5); transform: translateY(-50%); font-size: 13px; color: var(--muted); }
+.tl-track { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; outline: none; overscroll-behavior-x: contain; }
+.tl-track::-webkit-scrollbar { display: none; }
+.tl-track.drag { cursor: grabbing; user-select: none; }
+.tl-track:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 6px; }
+.tl-inner { width: max-content; padding-inline: 50%; }
+.tl-inner { padding-inline: calc(50cqw); }
+.tl-track { container-type: inline-size; }
+.tl-svg { display: block; width: auto; max-width: none; height: auto; overflow: visible; }
+.tl-head { position: absolute; top: 0; bottom: 30px; left: calc(120px + (100% - 120px) / 2); width: 0; border-left: 1.5px solid var(--accent); pointer-events: none; }
+.tl-head::before { content: ""; position: absolute; top: -4px; left: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.tl-lane { stroke: var(--line); stroke-width: 1; }
+.tl-tick { stroke: var(--line-2); }
+.tl-year { font: 500 13px var(--font-mono); fill: var(--ink-2); }
+.tl-future { fill: var(--line); opacity: 0.35; }
+.tl-plan { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0.7; }
+.tl-soft { fill: var(--context); opacity: 0.55; }
+.tl-ev { cursor: pointer; outline: none; }
+.tl-ev .tl-lab { transition: fill 160ms var(--ease); }
+.tl-ev.on .tl-lab { fill: var(--ink); }
+.tl-ev.on circle, .tl-ev.on rect:not(.tl-plan) { filter: drop-shadow(0 0 6px var(--accent)); }
+.tl-ctl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--s3); margin: var(--s4) var(--s5) 0; }
+.tl-range { width: 100%; accent-color: var(--accent); cursor: pointer; }
+.tl-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.tl-when { min-width: 76px; font: 500 13px/1 var(--font-mono); color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.tl-plate .tl-read { margin: var(--s4) var(--s5) 0; }
+@media (max-width: 700px) {
+  .tl-grid { grid-template-columns: 84px minmax(0, 1fr); }
+  .tl-lanes li { left: var(--s3); font-size: 12px; }
+  .tl-head { left: calc(84px + (100% - 84px) / 2); }
+}
+
+.tl-in { font-size: 12.5px; font-weight: 600; fill: var(--ink); pointer-events: none; }
+.tl-in-hi { fill: var(--accent-ink); }
+.tl-ev.on .tl-in { fill: var(--ink); }
+.tl-ev.on .tl-in-hi { fill: var(--accent-ink); }
+
+/* v29: smaller lens pill with room around the number */
+.r-lens { top: 13px; width: 56px; height: 38px; border-radius: 19px; }
+.r-n { top: 13px; height: 38px; line-height: 38px; }
+
+/* v29: job cards get one subgrid row per part (top, outcome, figures, list, tools); leadership has no figures */
+.jobs > li.job { grid-row: span 5; }
+.jobs--lead > li.job { grid-row: span 4; }
+/* Tools and Focus read as a labeled footer, set apart by a hairline */
+.tools { padding-top: var(--s4); border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.tools b { display: block; margin-bottom: var(--s1); font: 500 12px/1.4 var(--font-mono); color: var(--muted); }
+
+/* v29: no dead band between the intro and the viewer: the intro fills its column, the viewer takes the larger share */
+@media (min-width: 861px) {
+  .cover { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .cover-intro { max-width: none; }
+  .cover-intro .lead, .cover-intro > p:first-child { max-width: 52ch; }
+}
+
+.job .outcome { margin-top: 0; }
+
+/* v29: the greeting's small lines never go under 11px; on shorter names the definition line steps out */
+.dict-p { font-size: max(11px, calc(var(--cap) * 0.12)); }
+.dict-d { font-size: max(11px, calc(var(--cap) * 0.11)); }
+.dict-compact .dict-d { display: none; }
+.dict-compact .dict-w { font-size: calc(var(--cap) * 0.36); }
+.dict-compact .dict-t { font-size: max(13px, calc(var(--cap) * 0.2)); }
+@media (max-width: 860px) { .dict-compact .dict-d { display: block; } .dict-compact .dict-w { font-size: 26px; } }
+.code-repo { overflow-wrap: anywhere; }
+
+

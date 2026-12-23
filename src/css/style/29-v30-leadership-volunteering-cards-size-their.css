@@ -1,0 +1,19 @@
+/* v30: leadership and volunteering cards size to their own content (no shared rows); the footer sits at the bottom */
+.jobs--lead { align-items: stretch; }
+.jobs--lead > li.job { display: flex; flex-direction: column; gap: var(--s5); grid-row: auto; }
+.jobs--lead .tools { margin-top: auto; }
+
+/* v30: Education keeps one 24px rhythm: heading, schools, the courses line and the high school line */
+#education .sec-title { margin-bottom: var(--s5); }
+details.courses { margin-top: var(--s5); padding-block: var(--s1); }
+.prior { margin-top: 0; padding-top: var(--s5); gap: var(--s1) var(--s4); }
+.prior .prior-l { font: 500 12px/1.4 var(--font-mono); color: var(--muted); }
+.prior .prior-d { font: 400 15px/1.45 var(--font-sans); color: var(--ink-2); }
+.prior .prior-y { font: 500 12px/1.4 var(--font-mono); color: var(--muted); }
+details.courses[open] + .prior { border-top: 1px solid var(--line); }
+
+/* v30: case pages run at 1120px so prose, figures, cards and the source block all share one right edge */
+.case-page .wrap { max-width: calc(1120px + 2 * var(--gutter)); }
+.case-body p, .case-body .steps, .case-body .lim, .case-head .lede, .case-head { max-width: none; }
+.jobs--lead .tools, .jobs--lead .did { align-self: stretch; }
+

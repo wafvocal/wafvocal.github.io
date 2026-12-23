@@ -1,0 +1,19 @@
+/* Experience */
+.jobs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.jobs > li.job { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: var(--s5); }
+.job { padding: var(--s6); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.job-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4); align-items: start; }
+.job .role { margin: 0; font-size: clamp(22px, 2vw, 28px); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.job h3 { margin: var(--s1) 0 0; font-size: 16px; font-weight: 500; color: var(--accent); }
+.job .when { margin: 0; text-align: right; font: 500 13px/1.5 var(--font-mono); color: var(--muted); white-space: nowrap; }
+.job .when span { display: block; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin: 0; align-self: start; }
+.figs b { display: block; font: 700 clamp(30px, 3vw, 40px)/1 var(--font-display); font-stretch: 75%; }
+.figs span { display: block; margin-top: var(--s2); font-size: 14px; line-height: 1.4; color: var(--muted); }
+.did { align-self: start; align-content: start; margin: 0; padding-left: 1.1em; display: grid; gap: var(--s2); color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+.did li::marker { color: var(--muted); }
+.did .pub { list-style: none; margin-left: -1.1em; margin-top: var(--s2); font-size: 15px; color: var(--muted); }
+.did .pub a { color: var(--accent); }
+.tools { align-self: end; margin: 0; font-size: 14px; color: var(--muted); }
+.tools b { font-weight: 500; color: var(--ink-2); }
+

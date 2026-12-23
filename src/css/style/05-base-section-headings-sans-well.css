@@ -1,0 +1,5 @@
+/* Section headings: sans, well below the wordmark in size */
+.sec { padding-top: var(--s9); }
+.sec-title { display: flex; align-items: baseline; gap: var(--s3); margin: 0 0 var(--s6); font-size: clamp(30px, 3.2vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.sec-title span { font: 500 14px/1 var(--font-mono); letter-spacing: 0; color: var(--muted); }
+

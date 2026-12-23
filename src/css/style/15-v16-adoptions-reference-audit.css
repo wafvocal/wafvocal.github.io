@@ -1,0 +1,95 @@
+/* v16 adoptions from the reference audit */
+/* 1. Nav condenses into a floating pill after the cover and hides while scrolling down */
+.top { transition: transform 320ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease); }
+.top.pill { background: transparent; border-bottom-color: transparent; }
+.top.pill .wrap { max-width: 980px; margin-top: var(--s3); min-height: 52px; padding-inline: var(--s5) var(--s2); border: 1px solid var(--line-2); border-radius: 14px; background: color-mix(in srgb, var(--paper) 84%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.top.pill .links a { min-height: 40px; }
+.top.pill .iconbtn { width: 36px; height: 36px; }
+.top.hide { transform: translateY(calc(-100% - var(--s4))); }
+.top.pill .progress { position: absolute; left: 50%; bottom: -1px; width: min(980px, calc(100% - 2 * var(--gutter))); transform: translateX(-50%); }
+
+/* 2. Cover intro and case titles enter word by word from a soft blur, once */
+@media (prefers-reduced-motion: no-preference) {
+  .js .cover.intro .lead .w, .js .case-head h1 .w { display: inline-block; animation: word 560ms var(--ease) both; animation-delay: calc(var(--i) * 45ms); }
+  .js .cover.intro .facts, .js .cover.intro .cover-links { animation: rise 600ms 500ms var(--ease) both; }
+}
+@keyframes word { from { opacity: 0; filter: blur(6px); transform: translateY(0.3em); } }
+
+/* 5. Blueprint frame behind the cover: faint dot grid fading at the edges */
+.cover { position: relative; isolation: isolate; }
+.cover::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)); z-index: -1; background-image: radial-gradient(var(--line-2) 1px, transparent 1.2px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, var(--mask) 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, var(--mask) 30%, transparent 75%); pointer-events: none; }
+
+/* 6. Sections fade up once as they enter (only when scripting runs) */
+.js .reveal { opacity: 0; transform: translateY(8px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* 3. Skills: list on the left, the work behind the active skill in a sticky panel */
+.skills { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s8); align-items: start; }
+.skill-list { list-style: none; margin: 0; padding: 0; counter-reset: sk; }
+.skill { padding-block: var(--s6); border-top: 1px solid var(--line); cursor: default; }
+.skill:last-child { border-bottom: 1px solid var(--line); }
+.skill-n { font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--muted); transition: color 240ms var(--ease); }
+.skill-d { margin: var(--s2) 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.skill-c { margin: var(--s2) 0 0; font: 500 13px/1.4 var(--font-mono); color: var(--accent); }
+.skill.on .skill-n { color: var(--ink); }
+.skill.on .skill-d { color: var(--ink-2); }
+.skill-ev { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s2); }
+.skill-ev a { display: grid; gap: 2px; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-decoration: none; color: inherit; transition: border-color 160ms var(--ease); }
+.skill-ev a:hover { border-color: var(--muted); }
+.skill-ev b { font-size: 15px; font-weight: 600; }
+.skill-ev span { font-size: 14px; line-height: 1.45; color: var(--muted); }
+.skill-panel { display: none; }
+@media (min-width: 861px) {
+  .js .skill .skill-ev { display: none; }
+  .js .skill-panel { display: block; position: sticky; top: 104px; padding: var(--s5); border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); }
+  .js .skill { cursor: pointer; }
+  .skill-panel h3 { font-size: 22px; font-weight: 600; color: var(--ink); }
+  .skill-panel .skill-c { margin-top: var(--s1); }
+  .skill-panel .skill-ev { margin-top: var(--s4); }
+  .skill-panel .skill-ev a { padding: var(--s4) var(--s5); }
+  .skill-panel .skill-ev b { font-size: 17px; }
+  .skill-panel .skill-ev span { font-size: 15px; }
+}
+.totop { color: var(--muted); text-decoration: none; }
+.totop:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media (hover: none), (pointer: coarse) { }
+
+@media (max-width: 960px) { .case-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } .toc { display: none; } }
+@media (max-width: 860px) {
+  .menu-btn { display: inline-flex; align-items: center; }
+  .links { display: none; position: absolute; top: 60px; left: var(--gutter); right: var(--gutter); flex-direction: column; gap: 0; padding: var(--s2); background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px; }
+  .links.open { display: flex; }
+  .links a { width: 100%; padding: 0 var(--s3); min-height: 48px; font-size: 17px; }
+  .top .wrap { position: relative; }
+  .cover { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: auto; gap: var(--s6); }
+  .cover-intro, .viewer, .wordmark { grid-column: 1; grid-row: auto; }
+  .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects, .split, .jobs, .skills, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+  .tldr { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) { .job { padding: var(--s5); } .case-meta { grid-template-columns: minmax(0, 1fr); } .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .viewer figcaption { flex-direction: column; gap: var(--s2); } .job-top { grid-template-columns: minmax(0, 1fr); } .job .when { text-align: left; } .year ul { columns: 1; } .case-role { grid-template-columns: minmax(0, 1fr); gap: var(--s1); } .chart-d { display: none; } .chart-m { display: block; } .proj-chart { height: auto; min-height: 0; padding: var(--s3); } }
+
+.btn:active, .proj:active, .iconbtn:active, .thumb:active, .linkbtn:active, .menu-btn:active { transform: translateY(1px); }
+.btn:disabled, .iconbtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Chart forms beyond bars: number line with arcs, unit grids, target zone, rings, proportional circles */
+.c-axisline { stroke: var(--muted); stroke-width: 1.5; }
+.c-arc, .c-arc-hi { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.c-arc { stroke: var(--context); }
+.c-arc-hi { stroke: var(--accent); }
+.c-cell { fill: var(--line-2); }
+.c-big { font: 700 34px var(--font-display); font-stretch: 75%; fill: var(--ink); }
+.c-big--sm { font-size: 24px; }
+.c-zone { fill: var(--accent); opacity: 0.14; }
+.c-zone-lab { font: 500 13px var(--font-sans); fill: var(--accent); }
+.c-track { fill: none; stroke: var(--line-2); }
+.c-ring, .c-ring-hi { fill: none; stroke-linecap: round; }
+.c-ring { stroke: var(--context); }
+.c-ring-hi { stroke: var(--accent); }
+.proj-chart .chart { width: 100%; height: 100%; }
+.chart-m { display: none; }
+@media (max-width: 560px) { .chart-d { display: none; } .chart-m { display: block; } .proj-meta { grid-template-columns: minmax(0, 1fr); gap: var(--s2); } }
+@media (max-width: 860px) { .skill-n { color: var(--ink); } .skill-d { color: var(--ink-2); } .top.pill .wrap { margin-top: var(--s2); padding-inline: var(--s4) var(--s2); } }
+

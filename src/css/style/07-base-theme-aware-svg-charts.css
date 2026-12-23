@@ -1,0 +1,16 @@
+/* Theme-aware SVG charts */
+.chart { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
+.c-lab { font-size: 15px; fill: var(--ink-2); }
+.c-val { font: 500 14px var(--font-mono); fill: var(--muted); }
+.c-val-hi { fill: var(--accent); font-weight: 600; }
+.c-bar { fill: var(--context); }
+.c-hi { fill: var(--accent); }
+.c-grid { stroke: var(--line); stroke-width: 1; }
+.c-stem { stroke: var(--line-2); stroke-width: 1.5; }
+.c-zero { stroke: var(--ink-2); stroke-width: 1.5; }
+.c-target { stroke: var(--highlight); stroke-width: 2; stroke-dasharray: 4 4; }
+.c-note { font: 400 13px var(--font-sans); fill: var(--muted); }
+.c-axis { font: 600 14px var(--font-sans); fill: var(--ink); }
+.c-line { stroke: var(--context); stroke-width: 2.5; }
+.c-line-hi { stroke: var(--accent); stroke-width: 3; }
+
