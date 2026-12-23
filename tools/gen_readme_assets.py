@@ -83,26 +83,6 @@ def card(t, slug, name, fig, what, trail):
 <text x="{W - 28}" y="194" text-anchor="end" font-family="{SANS}" font-size="13" font-weight="600" fill="{t["accent"]}">Case study &#8594;</text>
 </svg>'''
 
-def stats(t):
-    """The README's closing numbers, from the Build log's data in index.html (the nightly job redraws this):
-    contributions in the last year, active days, repositories and the date of the last commit."""
-    import json, datetime
-    idx = open("index.html", encoding="utf-8").read()
-    days = json.loads(re.search(r'<script[^>]*id="act-data"[^>]*>(.*?)</script>', idx, re.S).group(1))
-    keys = sorted(days)
-    n = sum(int(r[1]) for k in keys for r in days[k]); repos = {r[0] for k in keys for r in days[k]}
-    last = datetime.date.fromisoformat(keys[-1]).strftime("%d %b %Y").lstrip("0") if keys else "-"
-    items = [(f"{n:,}", "Contributions, last 12 months"), (f"{len(keys):,}", "Active days"), (str(len(repos)), "Repositories"), (last, "Last commit")]
-    W, H, cw = 760, 78, 190
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{E("; ".join(f"{l}: {v}" for v, l in items))}">']
-    for i, (v, l) in enumerate(items):
-        cx = cw * i + cw / 2
-        if i: o.append(f'<rect x="{cw * i}" y="18" width="1" height="42" fill="{t["line2"]}"/>')
-        o.append(f'<text x="{cx}" y="36" text-anchor="middle" font-family="{SANS}" font-size="22" font-weight="700" fill="{t["ink"]}">{E(v)}</text>')
-        o.append(f'<text x="{cx}" y="58" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{t["muted"]}">{E(l)}</text>')
-    o.append("</svg>")
-    return "".join(o)
-
 def heatmap(t):
     s = open("index.html", encoding="utf-8").read()
     m = re.search(r'<svg class="act-svg" viewBox="0 0 (\d+) (\d+)"[^>]*>(.*?)</svg>', s, re.S)
@@ -114,11 +94,17 @@ def heatmap(t):
     body = re.sub(r' style="--w:\d+"', '', body)
     for i in range(5): body = body.replace(f'class="c g{i}"', f'fill="{t["heat"][i]}"')
     body = re.sub(r'<text class="act-m"', f'<text font-family="{MONO}" font-size="11" fill="{t["muted"]}"', body)
-    PAD, TOP = 24, 56
+    import json, datetime
+    a = json.load(open("activity.json", encoding="utf-8"))  # written by gen_activity.py, same numbers as the site
+    total, act, repos = f'{a["contributions"]:,}', a["active_days"], a["repositories"]
+    last = datetime.date.fromisoformat(a["last_commit"]).strftime("%d %b %Y").lstrip("0") if a.get("last_commit") else "-"
+    facts = [(total, "contributions"), (f"{act:,}", "active days"), (str(repos), "repositories"), (last, "last commit")]
+    PAD, TOP = 24, 84
     W, H = w + 2 * PAD, h + TOP + 20
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub contributions per day, {total} in the last year, updated {E(upd)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub contributions per day, last 12 months: {total} contributions, {act} active days, {repos} repositories, last commit {last}">
 <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t["surface"]}" stroke="{t["line"]}"/>
-<text x="{PAD}" y="34" font-family="{SANS}" font-size="16" font-weight="600" fill="{t["ink"]}">Build log <tspan font-weight="400" fill="{t["muted"]}">· {total} contributions · updated {E(upd)}</tspan></text>
+<text x="{PAD}" y="34" font-family="{SANS}" font-size="16" font-weight="600" fill="{t["ink"]}">Build log <tspan font-weight="400" font-size="13" fill="{t["muted"]}">· last 12 months, updated {E(upd)}</tspan></text>
+<text x="{PAD}" y="64" font-family="{SANS}" font-size="14" fill="{t["muted"]}">{"".join(f'<tspan font-weight="700" font-size="17" fill="{t["ink"]}">{E(v)}</tspan><tspan> {E(l)}</tspan><tspan dx="18"></tspan>' for v, l in facts)}</text>
 <g transform="translate({PAD} {TOP})">{body}</g>
 </svg>'''
 
@@ -190,7 +176,6 @@ if __name__ == "__main__":
     full = _bc is not None and _gs is not None
     for k, t in THEMES.items():
         open(f"{OUT}/build-log-{k}.svg", "w", encoding="utf-8").write(heatmap(t))
-        open(f"{OUT}/stats-{k}.svg", "w", encoding="utf-8").write(stats(t))
         if not full: continue
         open(f"{OUT}/header-{k}.svg", "w", encoding="utf-8").write(header(t))
         for c in CARDS: open(f"{OUT}/card-{c[0]}-{k}.svg", "w", encoding="utf-8").write(card(t, *c))

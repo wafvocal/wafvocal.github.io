@@ -979,17 +979,16 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   }));
 })();
 
-/* Contact: a small stats row read from the Build log's data (refreshed nightly): contributions, active days,
-   repositories and the last commit. Hidden when the data is missing. */
+/* Contact: a small stats row from activity.json, which the nightly Build log job writes: contributions, active
+   days, repositories and the last commit, the same numbers as the Build log. Hidden if the file can't be read. */
 (() => {
-  const box = document.querySelector('.ct-stats'), data = document.getElementById('act-data'); if (!box || !data) return;
-  let days; try { days = JSON.parse(data.textContent); } catch { return; }
-  const keys = Object.keys(days).sort(); if (!keys.length) return;
-  const n = keys.reduce((t, k) => t + days[k].reduce((a, r) => a + (+r[1] || 0), 0), 0);
-  const repos = new Set(keys.flatMap(k => days[k].map(r => r[0])));
-  const d0 = new Date(keys[keys.length - 1] + 'T00:00:00+08:00');
-  const ago = Math.floor((new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' }) + 'T00:00:00+08:00') - d0) / 864e5);
-  const v = { n: n.toLocaleString('en-US'), d: keys.length.toLocaleString('en-US'), r: repos.size, l: ago <= 0 ? 'Today' : ago === 1 ? 'Yesterday' : `${ago} days ago` };
-  box.querySelectorAll('dd').forEach(dd => { dd.textContent = v[dd.dataset.k]; });
-  box.hidden = false;
+  const box = document.querySelector('.ct-stats'); if (!box) return;
+  const base = document.body.dataset.slug ? '../' : '';
+  fetch(base + 'activity.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()).then(a => {
+    const d0 = new Date(a.last_commit + 'T00:00:00+08:00');
+    const ago = Math.floor((new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' }) + 'T00:00:00+08:00') - d0) / 864e5);
+    const v = { n: a.contributions.toLocaleString('en-US'), d: a.active_days.toLocaleString('en-US'), r: a.repositories, l: ago <= 0 ? 'Today' : ago === 1 ? 'Yesterday' : `${ago} days ago` };
+    box.querySelectorAll('dd').forEach(dd => { dd.textContent = v[dd.dataset.k]; });
+    box.hidden = false;
+  }).catch(() => {});
 })();

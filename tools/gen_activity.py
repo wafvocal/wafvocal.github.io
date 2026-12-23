@@ -76,6 +76,10 @@ def build():
     start = max(joined, END - dt.timedelta(weeks=52))
     win = {d: n for d, n in gh.items() if start.isoformat() <= d <= END.isoformat()}
     total, active = sum(win.values()), sum(1 for n in win.values() if n)
+    # The four headline numbers, for the contact stats row and the README (read by site.js and gen_readme_assets.py).
+    bd = by_day(); last = max((d for d, n in win.items() if n), default="")
+    json.dump({"contributions": total, "active_days": active, "repositories": len({r[0] for d, v in bd.items() if d >= start.isoformat() for r in v}),
+               "last_commit": last, "since": start.isoformat(), "updated": END.isoformat()}, open("activity.json", "w", encoding="utf-8"))
     body = (f'<div class="act-row"><p class="act-name">In code</p><div class="act-map">{heatmap(gh, start, END, [1, 3, 6, 15], "g", "contributions")}'
             f'{legend("g", "GitHub")}</div><p class="act-tot"><b>{total:,}</b> contributions<span>{active} active days since {start:%B %Y}</span></p></div>')
     return ('<!--ACTIVITY:start--><section class="wrap sec" id="activity" aria-labelledby="act-h">\n'
