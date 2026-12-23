@@ -1521,3 +1521,39 @@ svg.chart .c-off { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
 svg.fv-pic { width: min(1100px, 100%); }
 .fv-wrap .fv-pic { -webkit-user-drag: none; user-select: none; }
 .sk-m thead tr:last-child th a { max-width: 5.6em; margin: 0 auto; }
+
+/* Contact, after xiaoyanghu.com's closing band: one centered row of pills between hairlines, then a quiet
+   sign-off with the WV mark in the middle. */
+.ct { display: grid; gap: var(--s6); margin-top: var(--s6); }
+.ct-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--s2); }
+.ct-rule { flex: 1 1 40px; height: 1px; background: var(--line-2); min-width: 24px; }
+.ct-mail { display: inline-flex; align-items: stretch; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; }
+.ct-pill { display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 0 var(--s4); border: 1px solid var(--line-2); border-radius: 12px; color: var(--ink); font-size: 15px; text-decoration: none; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+.ct-pill svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
+.ct-pill:hover { border-color: var(--ink-2); background: var(--surface); }
+.ct-pill--mail { border: 0; border-radius: 0; }
+.ct-copy { min-height: 48px; padding: 0 var(--s3); border: 0; border-left: 1px solid var(--line-2); background: none; color: var(--muted); font: 500 12px/1 var(--font-mono); cursor: pointer; }
+.ct-copy:hover { color: var(--ink); background: var(--surface); }
+.ct-sign { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s5); color: var(--ink-2); font-size: 16px; }
+.ct-thanks { justify-self: end; }
+.ct-where { justify-self: start; display: inline-flex; gap: var(--s2); align-items: baseline; }
+.ct-where .mnl { color: var(--muted); font: 500 13px/1 var(--font-mono); }
+.ct-mark { width: 88px; height: 88px; color: var(--accent); }
+.ct-mark text { fill: currentColor; font: 700 26px/1 var(--font-display); letter-spacing: -0.02em; }
+@media (max-width: 700px) {
+  .ct-rule { display: none; }
+  .ct-sign { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: var(--s3); }
+  .ct-thanks, .ct-where { justify-self: center; }
+  .ct-mark { order: -1; width: 72px; height: 72px; }
+}
+@media print { .ct-copy { display: none; } }
+.chipbtn.copied, .ct-copy.copied { color: var(--accent); }
+/* The contact band now stacks: heading, the dot sign across the full width, the pill row, then the colophon. */
+@media (min-width: 861px) {
+  .contact .wrap { grid-template-rows: auto auto auto auto; }
+  .dots-sign { grid-column: 1 / -1; grid-row: 2; height: clamp(110px, 12vw, 170px); }
+  .ct { grid-column: 1 / -1; grid-row: 3; }
+  .colophon { grid-row: 4; }
+}
+@media (max-width: 860px) { .ct { grid-row: 3; } .colophon { grid-row: 4; } }
+@media (max-width: 860px) { .dots-sign { grid-row: 2; grid-column: 1 / -1; } .ct { grid-row: 3; grid-column: 1 / -1; } .colophon { grid-row: 4; grid-column: 1 / -1; } }

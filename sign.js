@@ -1,5 +1,5 @@
 /* Dot-matrix sign-off in the contact band (the site's dot style, after xiaoyanghu's closing thank-you):
-   when the band comes into view, scattered dots fly in to spell the line; the pointer pushes them aside. */
+   when the band comes into view, scattered dots fly in to spell the line, centered in the band; the pointer pushes them aside. */
 (() => {
   const cv = document.querySelector('.dots-sign');
   if (!cv) return;
@@ -46,6 +46,8 @@
     pts = [];
     for (let y = G / 2; y < H; y += G) for (let x = G / 2; x < W; x += G) if (d[(Math.floor(y) * W + Math.floor(x)) * 4 + 3] > 120)
       pts.push({ tx: x, ty: y, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * 500 });
+    // Center the drawn sign across the band (snapped to the dot grid), now that it spans the full width.
+    if (pts.length) { const minX = Math.min(...pts.map(p => p.tx)), maxX = Math.max(...pts.map(p => p.tx)), off = Math.floor((W - (maxX - minX)) / 2 / G) * G - (minX - G / 2); if (off > 0) pts.forEach(p => { p.tx += off; }); }
   };
   const ease = t => 1 - Math.pow(1 - t, 3);
   const draw = now => {
