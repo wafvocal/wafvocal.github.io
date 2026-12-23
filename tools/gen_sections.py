@@ -51,6 +51,7 @@ def timeline():
         ("Mar 2026", 4, "start", 1, "proj", "proj", "Reddit community network", "A 12.3% minority of high-entropy users connects them", "work/reddit-bridges.html"),
         ("Apr 2026", 3, "end", 1, "ymca", "vol", "NSTP 2 ends", None, None),
         ("May 2026", 4, "commit", None, "proj", "proj", "Pokélytics: predicting Pokémon team performance", "Team speed was the strongest signal, at 62% test accuracy", "work/pokemon-team-performance.html"),
+        ("Jul 2026", 4, "commit", None, "proj", "proj", "Good-Spot business location concept", "None of five location tools reviewed scores a site at the barangay level", "work/goodspot-location.html"),
         ("Sep 2026", 2, "start", 1, "conv", "int", "Data Science Intern, Converge ICT Solutions", "95 to 99% fill accuracy across 4M+ address records, 100+ workdays of manual work removed", "#j1"),
         ("Oct 2026", 4, "commit", None, "proj", "proj", "Coursera course recommender", "The best model beats popularity 2.2 times", "work/coursera-recommender.html"),
         ("Nov 2026", 4, "commit", None, "proj", "proj", "Wikipedia referral routes", "Article links grew from 24% to 36% of arrivals", "work/wikipedia-routes.html"),

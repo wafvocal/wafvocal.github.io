@@ -169,6 +169,7 @@
     root.querySelector('[data-full]').addEventListener('click', () => openReader(cfg.title, cfg.slides.map((s, i) => ({ src: src(i), alt: `Slide ${i + 1}: ${s.t}` })), cur, k => go(k)));
     const poster = root.querySelector('[data-poster]');
     if (poster && cfg.poster) poster.addEventListener('click', () => openReader(cfg.posterTitle || cfg.title, [{ src: cfg.poster, alt: cfg.posterTitle || cfg.title }], 0));
+    root.querySelectorAll('[data-paper]').forEach(b => { const pp = (cfg.papers || [])[+b.dataset.paper]; if (pp) b.addEventListener('click', () => openReader(pp.title, pp.pages.map((src, i) => ({ src, alt: `${pp.title}, page ${i + 1}` })), 0)); });
     root.querySelector('.src-count .of').textContent = pad(n);
     // Deal the top three cards as the block comes near; until then nothing loads.
     once(root, () => { if (!started) go(0); }, '400px');

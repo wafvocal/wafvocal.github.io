@@ -1462,8 +1462,8 @@ svg.fv-pic { width: min(1100px, 100%); height: auto; max-height: 100%; padding: 
 @media (max-width: 700px) { .fv-keys { display: none; } }
 
 /* v36: section preview beside the On this page list */
-.tocp { position: fixed; z-index: 60; width: 300px; padding: var(--s3); display: grid; gap: 6px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.25); pointer-events: none; opacity: 0; transform: translateX(-6px); transition: opacity 160ms var(--ease), transform 160ms var(--ease); }
-.tocp.on { opacity: 1; transform: none; }
+.tocp { position: fixed; z-index: 60; width: 300px; padding: var(--s3); display: grid; gap: 6px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: var(--shadow-sheet); pointer-events: none; transition: opacity 160ms var(--ease), transform 160ms var(--ease); }
+.js .tocp:not(.on) { opacity: 0; transform: translateX(-6px); }
 .tocp img, .tocp svg { display: block; width: 100%; height: auto; max-height: 160px; object-fit: contain; border-radius: 6px; background: var(--fig); }
 .tocp b { font-size: 13px; line-height: 1.35; color: var(--ink); }
 .tocp small { font: 500 11px/1 var(--font-mono); color: var(--muted); }
@@ -1474,12 +1474,12 @@ svg.fv-pic { width: min(1100px, 100%); height: auto; max-height: 100%; padding: 
 /* v36: chart readout */
 svg.chart .c-row { transition: opacity 160ms var(--ease); }
 svg.chart.c-focus .c-row:not(.on) { opacity: 0.28; }
-.ctip { position: fixed; z-index: 70; max-width: 320px; padding: 6px 10px; border-radius: 6px; background: var(--ink); color: var(--paper); font: 500 12px/1.4 var(--font-mono); pointer-events: none; opacity: 0; transition: opacity 120ms var(--ease); }
-.ctip.on { opacity: 1; }
+.ctip { position: fixed; z-index: 70; max-width: 320px; padding: 6px 10px; border-radius: 6px; background: var(--ink); color: var(--paper); font: 500 12px/1.4 var(--font-mono); pointer-events: none; transition: opacity 120ms var(--ease); }
+.js .ctip:not(.on) { opacity: 0; }
 @media print { .ctip { display: none; } svg.chart .c-row { opacity: 1 !important; } }
 
 /* v36: course and project cross-links */
-.x-dim .x-lit { outline: 2px solid var(--accent); outline-offset: 3px; transition: outline-color 300ms var(--ease); }
+.x-dim .x-lit { outline: 2px solid var(--accent); outline-offset: 3px; }
 .dm.x-dim li:not(.x-lit) { opacity: 0.35; transition: opacity 300ms var(--ease); }
 .proj-tag[data-course] { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 .proj-tag[data-course]:hover { color: var(--accent); }
@@ -1490,3 +1490,7 @@ svg.chart.c-focus .c-row:not(.on) { opacity: 0.28; }
 .dm-y .dm-c { flex: 1 1 auto; min-width: 0; }
 .dm-uh { font: 500 10px/1.4 var(--font-mono); padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--muted); text-decoration: none; }
 .dm-y li .tie { margin-left: 0; }
+
+/* v36: grid chart: an empty mark where a tool does not meet the need */
+svg.chart .c-off { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
+.dt { max-width: 100%; overflow-x: auto; }
