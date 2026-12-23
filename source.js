@@ -233,6 +233,7 @@
     let doc = null, wnd = null, cells = [], heads = [], docH = 1, cur = -1, drawn = 0;
     const railBtns = railItems(rail, secs.map(s => ({ t: s.t, num: s.n, group: s.g })), i => jump(i));
     root.querySelector('.src-count .of').textContent = pad(secs.length);
+    cap.textContent = secs[0].t; link.href = secs[0].href; link.textContent = `Read: ${secs[0].label}`;
     const css = v => getComputedStyle(mini).getPropertyValue(v).trim();
     const jump = i => { if (!wnd) return; const h = doc.getElementById(secs[i].id); if (h) wnd.scrollTo({ top: h.getBoundingClientRect().top + wnd.scrollY - 12, behavior: still ? 'auto' : 'smooth' }); };
     const measure = () => {

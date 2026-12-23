@@ -336,7 +336,7 @@ details.courses[open] summary::after { content: "×"; }
 .cover::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)); z-index: -1; background-image: radial-gradient(var(--line-2) 1px, transparent 1.2px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, var(--mask) 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, var(--mask) 30%, transparent 75%); pointer-events: none; }
 
 /* 6. Sections fade up once as they enter (only when scripting runs) */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
+.js .reveal { opacity: 0; transform: translateY(8px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* 3. Skills: list on the left, the work behind the active skill in a sticky panel */
@@ -1255,7 +1255,7 @@ tr.sel .sk-dot { background: var(--accent); transform: scale(1.15); }
   .progress-pin { view-transition-name: progress; }
 }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes vt-in { from { opacity: 0; } }
 /* Phones: the matrix becomes the list of skills; choosing one shows its evidence below. */
 @media (max-width: 640px) {
   .sk-m { min-width: 0; }

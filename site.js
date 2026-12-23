@@ -42,6 +42,7 @@ document.documentElement.classList.add("js");
     ['Project', 'Coursera next-course recommender', home + 'work/coursera-recommender.html', 'big data cloud computing association rules fp-growth prefixspan als collaborative filtering recommender bootstrap'],
     ['Project', 'Competitive team performance prediction', home + 'work/pokemon-team-performance.html', 'pokemon machine learning gradient boosting gbm classification scraping'],
     ['Project', 'Reddit network and bridge users', home + 'work/reddit-bridges.html', 'polars k-means louvain network analysis collaborative filtering pushshift'],
+    ['Project', 'Business location intelligence for MSMEs', home + 'work/location-intelligence.html', 'marketing introduction to marketing university of houston market research competitor brand assessment positioning 4ps pitch location intelligence gis msme barangay business intelligence'],
     ['Project', 'Philippine address intelligence', home + 'work/ph-address-intelligence.html', 'psgc python matching benchmark wilson intervals open source converge'],
     ['Experience', 'Converge ICT Solutions', sec('j1'), 'pyspark data quality salesforce crm migration testing'],
     ['Experience', 'Novo Nordisk', sec('j2'), 'microsoft power bi dax power query excel fuzzy matching dashboard reconciliation content migration'],
