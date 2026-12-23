@@ -55,8 +55,8 @@ def header(t):
 
 CARDS = [  # slug, project, big figure, what it means, data trail
     ("deadlock-playstyles", "Ranked match playstyles", "+3.4", "points: Fighters win more often than their hero's average", "100 GB · 65.4M rows · AWS EMR"),
-    ("wikipedia-routes", "Wikipedia traffic routes", "24→36%", "of arrivals came from article links, 2018 to 2025", "2.48B referral records · Spark SQL"),
-    ("coursera-recommender", "Coursera next-course recommender", "2.2×", "the hit rate of a popular-courses list", "1.45M reviews · six recommenders"),
+    ("wikipedia-routes", "How readers arrive at English Wikipedia", "35.9%", "of arrivals came from article links in 2025, up from 24.0% in 2018", "2.48B referral records · Spark SQL"),
+    ("coursera-recommender", "Coursera next-course recommender", "36.4%", "of next courses found by RP3beta, against 16.2% for popular courses", "1.45M reviews · 13 recommenders"),
     ("ph-address-intelligence", "Philippine address intelligence", "90%", "of the baseline's wrong towns: province names read as towns", "50,000 addresses per suite · in development"),
     ("pokemon-team-performance", "Pokélytics", "62%", "test accuracy predicting a 57% win rate from the team alone", "1,365 teams · 86 features"),
     ("reddit-bridges", "Reddit network and bridge users", "12.3%", "of active users connect the communities", "46.7M interactions · 500 subreddits"),

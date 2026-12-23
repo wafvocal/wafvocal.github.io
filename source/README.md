@@ -5,7 +5,7 @@ Every file the case pages embed as an original material lives in this folder. Th
 | Path | Used on | What it is | Original |
 | --- | --- | --- | --- |
 | `deadlock/s01.jpg` to `s31.jpg` | `work/deadlock-playstyles.html` | Fighting for Souls final presentation, 31 slides | Canva deck |
-| `wikipedia-notebook.html` | `work/wikipedia-routes.html` | Report notebook | `main.html` in the BDCC-Lab-2 repo; refreshed nightly by `sync_sources.py` |
+| `wikipedia-notebook.html` | `work/wikipedia-routes.html` | Report notebook | `main.html` in the wikipedia-clickstream-referral-routes repo; refreshed nightly by `sync_sources.py` |
 | `coursera-notebook.html` | `work/coursera-recommender.html` | Report notebook | `main.html` in the coursera-next-course-recommender repo; refreshed nightly by `sync_sources.py` |
 | `address-notebook.html` | `work/ph-address-intelligence.html` | Technical report 02, resolver R1 | `reports/02_resolver_r1.ipynb` in the ph-address-intelligence repo |
 | `pokelytics/s01.jpg` to `s27.jpg` | `work/pokemon-team-performance.html` | Pokélytics final presentation, 27 slides | Canva deck |

@@ -13,12 +13,12 @@ FIGS = {  # site figure name: (repo, path in the repo)
     "deadlock-umap": ("BDCC-Final-Project", "figures/fig08_umap.png"),
     "deadlock-fight-gap": ("BDCC-Final-Project", "figures/fig12_fight_gap.png"),
     "deadlock-models": ("BDCC-Final-Project", "figures/fig17_models.png"),
-    "wikipedia-pipeline": ("BDCC-Lab-2", "figures/fig01_pipeline.png"),
-    "wikipedia-routes": ("BDCC-Lab-2", "figures/fig06_route_shares.png"),
-    "wikipedia-decomposition": ("BDCC-Lab-2", "figures/fig10_decomposition.png"),
+    "wikipedia-pipeline": ("wikipedia-clickstream-referral-routes", "figures/fig01_pipeline.png"),
+    "wikipedia-routes": ("wikipedia-clickstream-referral-routes", "figures/fig06_route_shares.png"),
+    "wikipedia-decomposition": ("wikipedia-clickstream-referral-routes", "figures/fig10_decomposition.png"),
     "coursera-pipeline": ("coursera-next-course-recommender", "figures/fig01_pipeline.png"),
     "coursera-models": ("coursera-next-course-recommender", "figures/fig08_model_comparison.png"),
-    "coursera-history": ("coursera-next-course-recommender", "figures/fig09_hit_rate_by_history.png"),
+    "coursera-protocols": ("coursera-next-course-recommender", "figures/fig12_protocols.png"),
 }
 # ph-address-intelligence is still in progress: its page text and charts quote numbers that change between runs,
 # so its figures and notebook are synced only after the page is reviewed (add them back here then):
@@ -27,7 +27,7 @@ FIGS = {  # site figure name: (repo, path in the repo)
 #   "address-notebook.html": ("ph-address-intelligence", "reports/02_resolver_r1.ipynb", "ipynb"),
 NOTEBOOKS = {  # file in source/: (repo, path, kind)
     "coursera-notebook.html": ("coursera-next-course-recommender", "main.html", "html"),
-    "wikipedia-notebook.html": ("BDCC-Lab-2", "main.html", "html"),
+    "wikipedia-notebook.html": ("wikipedia-clickstream-referral-routes", "main.html", "html"),
 }
 
 def fetch(repo, path):

@@ -85,7 +85,7 @@
       ds.forEach((c, i) => c.classList.toggle('on', i < k));
       out.innerHTML = ''; const b = document.createElement('b'); b.textContent = pct(p);
       out.append(`${name}: `, b, ` of learners, about ${fmt(Math.round(p / 100 * total / 100) * 100)} of ${cfg.total}.`);
-      if (s) out.append(` ${(p / cfg.states[0][1]).toFixed(1)} times the popular list.`);
+      if (s) out.append(` A list of popular courses reaches ${pct(cfg.states[0][1])}.`);
     };
     seg(root, show); show(0);
   };

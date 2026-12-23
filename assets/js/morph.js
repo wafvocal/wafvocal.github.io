@@ -33,15 +33,15 @@
       const x1 = w * 0.24, x2 = w * 0.58, Y = v => h * 0.88 - (v - 20) / 30 * h * 0.72;
       o.fillStyle = DM; o.fillRect(x1 - 2, h * 0.1, 4, h * 0.8); o.fillRect(x2 - 2, h * 0.1, 4, h * 0.8);
       const line = (a, b, c) => { o.strokeStyle = c; o.lineWidth = 11; o.beginPath(); o.moveTo(x1, Y(a)); o.lineTo(x2, Y(b)); o.stroke(); o.fillStyle = c; for (const [x, v] of [[x1, a], [x2, b]]) { o.beginPath(); o.arc(x, Y(v), 12, 0, 7); o.fill(); } };
-      line(46.8, 44.5, CX); line(24, 36, HI);
-      big(o, '36%', x2 + w * 0.04, Y(36) + h * 0.09, h * 0.22, HI); big(o, '24%', x1 - 18, Y(24) + h * 0.05, h * 0.13, HI, 'right');
+      line(46.8, 44.5, CX); line(24.0, 35.9, HI);
+      big(o, '35.9%', x2 + w * 0.04, Y(35.9) + h * 0.09, h * 0.22, HI); big(o, '24%', x1 - 18, Y(24) + h * 0.05, h * 0.13, HI, 'right');
     },
     // Coursera: two 10 x 10 unit grids, each square 1% of test learners
     (o, w, h) => {
       const c = 4 * G, s = 3 * G - 1;
       const grid = (gx, n, on) => { for (let i = 0; i < 100; i++) { const r = Math.floor(i / 10), k = i % 10; o.fillStyle = i < n ? on : DM; o.fillRect(gx + k * c, h * 0.06 + r * c, s, s); } };
       grid(w * 0.06, 36, HI); grid(w * 0.06 + 11 * c, 16, CX);
-      big(o, '2.2×', w * 0.95, h * 0.97, h * 0.26, HI, 'right');
+      big(o, '36.4%', w * 0.95, h * 0.97, h * 0.24, HI, 'right');
     },
     // Address: three dots on one axis, target zone under 2% shaded
     (o, w, h) => {
