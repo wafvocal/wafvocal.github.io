@@ -110,14 +110,28 @@ BUTTONS = [  # name, label, small icon path (16x16 box), primary
 ]
 
 def button(t, name, label, path, primary):
-    """A pill button in the site's look: the portfolio is filled with the accent, the rest are outlined so they show
-    on both a dark and a light GitHub page."""
-    w = 40 + int(len(label) * 8.6) + 26
-    fill, stroke, text = (t["accent"], t["accent"], t["paper"]) if primary else (t["surface"], t["line2"], t["ink"])
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="40" viewBox="0 0 {w} 40" role="img" aria-label="{E(label)}">
-<rect x="0.75" y="0.75" width="{w - 1.5}" height="38.5" rx="19.25" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>
-<g transform="translate(16 12)" fill="none" stroke="{text}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{path}"/></g>
-<text x="40" y="25.5" font-family="{SANS}" font-size="15" font-weight="600" fill="{text}">{E(label)}</text>
+    """A pill in the site's contact-row look: soft corners, a hairline border, a muted icon and the label.
+    The portfolio pill's icon takes the accent color."""
+    w = 44 + int(len(label) * 8.2) + 18
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="44" viewBox="0 0 {w} 44" role="img" aria-label="{E(label)}">
+<rect x="0.75" y="0.75" width="{w - 1.5}" height="42.5" rx="12" fill="{t["surface"]}" stroke="{t["line2"]}" stroke-width="1.2"/>
+<g transform="translate(17 14)" fill="none" stroke="{t["accent"] if primary else t["muted"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{path}"/></g>
+<text x="42" y="27.5" font-family="{SANS}" font-size="15" font-weight="600" fill="{t["ink"]}">{E(label)}</text>
+</svg>'''
+
+def rule(t):
+    """The hairline that flanks the centered contact row."""
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="90" height="44" viewBox="0 0 90 44" aria-hidden="true"><rect x="0" y="21.5" width="90" height="1" fill="{t["line2"]}"/></svg>'
+
+def signoff(t):
+    """Closing line, after the site\'s contact band: thank-you, the dotted WV mark, and where."""
+    W, H, cx, cy = 640, 120, 320, 60
+    ring = "".join(f'<circle cx="{cx + 46 * __import__("math").cos(i * 6.2832 / 38):.1f}" cy="{cy + 46 * __import__("math").sin(i * 6.2832 / 38):.1f}" r="1.9" fill="{t["accent"]}"/>' for i in range(38))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Thank you for visiting. Welch Allyn Vocal, Makati City, Philippines">
+{ring}<circle cx="{cx}" cy="{cy}" r="36" fill="none" stroke="{t["accent"]}" stroke-width="1.2" opacity="0.5"/>
+<text x="{cx}" y="{cy + 9}" text-anchor="middle" font-family="{SANS}" font-size="26" font-weight="700" fill="{t["accent"]}">WV</text>
+<text x="{cx - 70}" y="{cy + 6}" text-anchor="end" font-family="{SANS}" font-size="16" fill="{t["ink2"]}">Thank you for visiting</text>
+<text x="{cx + 70}" y="{cy + 6}" font-family="{SANS}" font-size="16" fill="{t["ink2"]}">Makati City, Philippines</text>
 </svg>'''
 
 try:
@@ -129,7 +143,8 @@ def skills(t):
     groups = ["Internships", "Projects", "Leadership and volunteering"]
     col = {"Internships": t["hi"], "Projects": t["accent"], "Leadership and volunteering": t["muted"]}
     gof = {k: g for k, label, g, href in _gs.COLS}
-    rows = [(name, [sum(1 for k in ev if gof[k] == g) for g in groups]) for name, desc, ev in _gs.SKILLS]
+    # The README covers the data work only, so the marketing project (gs) and its skill are left out here.
+    rows = [(name, [sum(1 for k in ev if gof[k] == g and k != "gs") for g in groups]) for name, desc, ev in _gs.SKILLS if set(ev) - {"gs"}]
     W, LX, BX, U, RH, TOP = 880, 28, 330, 38, 40, 70
     H = TOP + len(rows) * RH + 20
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Pieces of work behind each skill">',
@@ -160,4 +175,6 @@ if __name__ == "__main__":
         for c in CARDS: open(f"{OUT}/card-{c[0]}-{k}.svg", "w", encoding="utf-8").write(card(t, *c))
         open(f"{OUT}/skills-{k}.svg", "w", encoding="utf-8").write(skills(t))
         for b in BUTTONS: open(f"{OUT}/btn-{b[0]}-{k}.svg", "w", encoding="utf-8").write(button(t, *b))
+        open(f"{OUT}/rule-{k}.svg", "w", encoding="utf-8").write(rule(t))
+        open(f"{OUT}/signoff-{k}.svg", "w", encoding="utf-8").write(signoff(t))
     print("readme images written" + ("" if full else " (heatmap only)"))

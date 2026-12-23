@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="134" height="40" viewBox="0 0 134 40" role="img" aria-label="LinkedIn">
-<rect x="0.75" y="0.75" width="132.5" height="38.5" rx="19.25" fill="#1a1b1d" stroke="#4a4b50" stroke-width="1.5"/>
-<g transform="translate(16 12)" fill="none" stroke="#ecebe8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5v6.5M3 3.4v.2M6.5 13V9.2c0-1.6 1-2.7 2.4-2.7S11 7.6 11 9.2V13M6.5 6.5V13"/></g>
-<text x="40" y="25.5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ecebe8">LinkedIn</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="127" height="44" viewBox="0 0 127 44" role="img" aria-label="LinkedIn">
+<rect x="0.75" y="0.75" width="125.5" height="42.5" rx="12" fill="#1a1b1d" stroke="#4a4b50" stroke-width="1.2"/>
+<g transform="translate(17 14)" fill="none" stroke="#9a9995" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5v6.5M3 3.4v.2M6.5 13V9.2c0-1.6 1-2.7 2.4-2.7S11 7.6 11 9.2V13M6.5 6.5V13"/></g>
+<text x="42" y="27.5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ecebe8">LinkedIn</text>
 </svg>

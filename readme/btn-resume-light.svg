@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="152" height="40" viewBox="0 0 152 40" role="img" aria-label="Résumé PDF">
-<rect x="0.75" y="0.75" width="150.5" height="38.5" rx="19.25" fill="#fefefc" stroke="#b9b8b2" stroke-width="1.5"/>
-<g transform="translate(16 12)" fill="none" stroke="#161616" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l3 3v8h-8zM9.5 2.5v3h3"/></g>
-<text x="40" y="25.5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#161616">Résumé PDF</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="44" viewBox="0 0 144 44" role="img" aria-label="Résumé PDF">
+<rect x="0.75" y="0.75" width="142.5" height="42.5" rx="12" fill="#fefefc" stroke="#b9b8b2" stroke-width="1.2"/>
+<g transform="translate(17 14)" fill="none" stroke="#5f5e59" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l3 3v8h-8zM9.5 2.5v3h3"/></g>
+<text x="42" y="27.5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#161616">Résumé PDF</text>
 </svg>

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="143" height="40" viewBox="0 0 143 40" role="img" aria-label="Portfolio">
-<rect x="0.75" y="0.75" width="141.5" height="38.5" rx="19.25" fill="#6aa5f2" stroke="#6aa5f2" stroke-width="1.5"/>
-<g transform="translate(16 12)" fill="none" stroke="#121314" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></g>
-<text x="40" y="25.5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#121314">Portfolio</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="135" height="44" viewBox="0 0 135 44" role="img" aria-label="Portfolio">
+<rect x="0.75" y="0.75" width="133.5" height="42.5" rx="12" fill="#1a1b1d" stroke="#4a4b50" stroke-width="1.2"/>
+<g transform="translate(17 14)" fill="none" stroke="#6aa5f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></g>
+<text x="42" y="27.5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ecebe8">Portfolio</text>
 </svg>
