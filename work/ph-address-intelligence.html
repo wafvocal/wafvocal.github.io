@@ -18,9 +18,9 @@
 <script>(()=>{const ok=v=>v==="light"||v==="dark";let t=null;try{t=new URLSearchParams(location.search).get("theme")}catch(e){}if(!ok(t))try{t=localStorage.getItem("theme")}catch(e){}if(!ok(t))try{t=sessionStorage.getItem("theme")}catch(e){}if(!ok(t))t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=153">
-<link rel="stylesheet" href="../source.css?v=153">
-<link rel="stylesheet" href="../tryit.css?v=153">
+<link rel="stylesheet" href="../style.css?v=157">
+<link rel="stylesheet" href="../source.css?v=157">
+<link rel="stylesheet" href="../tryit.css?v=157">
 </head>
 <body class="case-page" data-short="Philippine address intelligence" data-slug="ph-address-intelligence">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -47,7 +47,7 @@
 <main id="main" class="wrap case">
 <div class="crumb-row"><p class="crumb"><a class="back" href="../#work"><svg aria-hidden="true"><use href="#left"/></svg>All projects</a><span aria-hidden="true">/</span><span>Philippine address intelligence</span></p><div class="crumb-end"><button class="pdf-btn" type="button" data-print aria-label="Save as PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1h-1.5M4.5 9.5h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Save as PDF</span></button><a class="next-top" href="pokemon-team-performance.html"><span>Next</span>Pokélytics<svg aria-hidden="true"><use href="#right"/></svg></a></div></div>
 <header class="case-head">
-<h1 style="view-transition-name: t-ph-address-intelligence"><span class="vh">Province names misread as towns account for 90% of the baseline’s wrong towns</span><span aria-hidden="true"><span class="w" style="--i:0">Province</span> <span class="w" style="--i:1">names</span> <span class="w" style="--i:2">misread</span> <span class="w" style="--i:3">as</span> <span class="w" style="--i:4">towns</span> <span class="w" style="--i:5">account</span> <span class="w" style="--i:6">for</span> <span class="w" style="--i:7">90%</span> <span class="w" style="--i:8">of</span> <span class="w" style="--i:9">the</span> <span class="w" style="--i:10">baseline’s</span> <span class="w" style="--i:11">wrong</span> <span class="w" style="--i:12">towns</span></span></h1>
+<h1><span class="vh">Province names misread as towns account for 90% of the baseline’s wrong towns</span><span aria-hidden="true"><span class="w" style="--i:0">Province</span> <span class="w" style="--i:1">names</span> <span class="w" style="--i:2">misread</span> <span class="w" style="--i:3">as</span> <span class="w" style="--i:4">towns</span> <span class="w" style="--i:5">account</span> <span class="w" style="--i:6">for</span> <span class="w" style="--i:7">90%</span> <span class="w" style="--i:8">of</span> <span class="w" style="--i:9">the</span> <span class="w" style="--i:10">baseline’s</span> <span class="w" style="--i:11">wrong</span> <span class="w" style="--i:12">towns</span></span></h1>
 <p class="lede">A resolver for free-text Philippine addresses that maps them to barangay, town and province codes of the Philippine Standard Geographic Code (PSGC), and leaves a field blank when the text doesn’t settle it. It is the public version of address work done at Converge ICT, rebuilt without company data.</p>
 <div class="role-row"><dl class="case-role"><dt>Role</dt><dd>Responsible for the design, development, testing and documentation of the resolver (individual project)</dd></dl><a class="repo-card" href="https://github.com/wafvocal/ph-address-intelligence"><span class="repo-card-k">Code</span><span class="repo-card-t">View on GitHub<svg class="ext" aria-hidden="true"><use href="#ext"/></svg></span></a></div>
 <dl class="case-meta"><div><dt>Context</dt><dd>Public version of internship work at Converge ICT; open source (MIT)</dd></div><div><dt>Methods and tools</dt><dd>Python, pytest, plotnine, great_tables, GitHub Actions</dd></div><div><dt>Data</dt><dd>Synthetic benchmark, 50,000 addresses per suite</dd></div><div><dt>Date</dt><dd>2026, in development</dd></div></dl>
@@ -95,11 +95,11 @@
 <ul class="pal-list" id="pal-list" role="listbox" aria-label="Results"></ul>
 <p class="pal-count" id="pal-count" aria-live="polite"></p>
 </dialog>
-<script src="../figures.js?v=153"></script>
-<script src="../site.js?v=153"></script>
-<script src="../source.js?v=153" defer></script>
-<script src="../tryit.js?v=153" defer></script>
-<script src="../sign.js?v=153" defer></script>
+<script src="../figures.js?v=157"></script>
+<script src="../site.js?v=157"></script>
+<script src="../source.js?v=157" defer></script>
+<script src="../tryit.js?v=157" defer></script>
+<script src="../sign.js?v=157" defer></script>
 <script>
 {
 const m=document.getElementById('menu-btn'),n=document.getElementById('nav-links');const S=o=>{m.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o)};

@@ -75,7 +75,7 @@
     (o, w, h) => {
       const rows = [5, 2, 1, 1, 0, 0], c = Math.min(w * 0.11, h * 0.15), x0 = w * 0.05, y0 = h * 0.05;
       rows.forEach((n, i) => { for (let k = 0; k < 5; k++) { const on = k < n; o.fillStyle = i === 0 ? HI : on ? CX : DM; o.beginPath(); o.arc(x0 + c * (k + 0.5), y0 + c * (i + 0.5), c * (on ? 0.36 : 0.16), 0, 7); o.fill(); } });
-      big(o, '0 of 5', w * 0.96, h * 0.62, h * 0.26, HI, 'right');
+      big(o, '5/5', w * 0.95, h * 0.62, h * 0.32, HI, 'right');
     },
   ];
 

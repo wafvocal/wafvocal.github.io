@@ -1209,7 +1209,7 @@ details.courses[open] + .prior { border-top: 1px solid var(--line); }
 .sk-m thead th a { color: inherit; text-decoration: none; display: block; text-wrap: balance; }
 .sk-m thead th a:hover { color: var(--ink); }
 .sk-m .sk-g { padding-top: var(--s4); padding-bottom: 0; color: var(--ink-2); border-bottom: 1px solid var(--line-2); text-align: left; padding-left: var(--s3); }
-.sk-m .sk-g + .sk-g, .sk-m tbody td[data-col="dl"], .sk-m tbody td[data-col="vi"], .sk-m thead tr:last-child th:nth-child(4), .sk-m thead tr:last-child th:nth-child(10) { border-left: 1px solid var(--line); }
+.sk-m .sk-g + .sk-g, .sk-m .sk-start:not(:nth-child(2)) { border-left: 1px solid var(--line); }
 .sk-m tr > :first-child { width: 31%; }
 .sk-m tbody th { text-align: left; padding: 0; border-top: 1px solid var(--line); }
 .sk-m tbody td { border-top: 1px solid var(--line); text-align: center; height: 52px; transition: background-color 160ms var(--ease); }
@@ -1422,12 +1422,12 @@ svg.fv-pic { width: min(1100px, 100%); height: auto; max-height: 100%; padding: 
 @media (prefers-reduced-motion: reduce) { .fv, .fv-bar { transition: none; } }
 @media print { .fv { display: none; } }
 
-/* v36: case headings: one short fade-up, the same on every case page. */
+/* v36: case headings fade in where they stand, the same on every case page. */
 .js .case-head h1 .w { animation: none !important; opacity: 1 !important; transform: none !important; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .case-head h1 > span[aria-hidden] { display: inline-block; animation: h1in 360ms var(--ease) both; }
+  .js .case-head h1 > span[aria-hidden] { display: inline-block; animation: h1in 420ms ease-out both; }
 }
-@keyframes h1in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes h1in { from { opacity: 0; } to { opacity: 1; } }
 /* v36: Related work: name and kind on one line, kind as a chip on the right; the note sits beside the heading. */
 .rel-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); }
 .rel-h span { font: 500 13px/1.4 var(--font-mono); color: var(--muted); }
@@ -1494,3 +1494,15 @@ svg.chart.c-focus .c-row:not(.on) { opacity: 0.28; }
 /* v36: grid chart: an empty mark where a tool does not meet the need */
 svg.chart .c-off { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
 .dt { max-width: 100%; overflow-x: auto; }
+
+/* Skills matrix: column names sit on a diagonal, so eleven columns fit without overlapping. */
+.sk-m thead tr:last-child th { height: 104px; padding: 0; position: relative; vertical-align: bottom; }
+.sk-m thead tr:last-child th a { position: absolute; left: 50%; bottom: 12px; width: max-content; text-align: left; transform-origin: 0 100%; transform: rotate(-38deg); }
+.sk-m thead tr:last-child th a span { display: block; white-space: nowrap; }
+@media (min-width: 901px) { .sk-scroll { padding-right: 92px; } .sk-m thead tr:last-child th a { font-size: 12px; } }
+/* Tools under the skills matrix */
+.sk-tools { display: grid; gap: var(--s2); margin: var(--s5) 0 0; padding-top: var(--s4); border-top: 1px solid var(--line); }
+.sk-tools div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--s3); }
+.sk-tools dt { font: 500 12px/1.6 var(--font-mono); color: var(--muted); }
+.sk-tools dd { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+@media (max-width: 560px) { .sk-tools div { grid-template-columns: 1fr; gap: 0; } }
