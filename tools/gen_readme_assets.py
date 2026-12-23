@@ -127,11 +127,11 @@ def signoff(t):
     """Closing line, after the site\'s contact band: thank-you, the dotted WV mark, and where."""
     W, H, cx, cy = 640, 120, 320, 60
     ring = "".join(f'<circle cx="{cx + 46 * __import__("math").cos(i * 6.2832 / 38):.1f}" cy="{cy + 46 * __import__("math").sin(i * 6.2832 / 38):.1f}" r="1.9" fill="{t["accent"]}"/>' for i in range(38))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Thank you for visiting. Welch Allyn Vocal, Makati City, Philippines">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Thank you for visiting. Built in Makati City, Philippines">
 {ring}<circle cx="{cx}" cy="{cy}" r="36" fill="none" stroke="{t["accent"]}" stroke-width="1.2" opacity="0.5"/>
 <text x="{cx}" y="{cy + 9}" text-anchor="middle" font-family="{SANS}" font-size="26" font-weight="700" fill="{t["accent"]}">WV</text>
 <text x="{cx - 70}" y="{cy + 6}" text-anchor="end" font-family="{SANS}" font-size="16" fill="{t["ink2"]}">Thank you for visiting</text>
-<text x="{cx + 70}" y="{cy + 6}" font-family="{SANS}" font-size="16" fill="{t["ink2"]}">Makati City, Philippines</text>
+<text x="{cx + 70}" y="{cy + 6}" font-family="{SANS}" font-size="16" fill="{t["ink2"]}">Built in Makati City, Philippines</text>
 </svg>'''
 
 try:

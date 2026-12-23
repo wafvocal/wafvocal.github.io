@@ -730,7 +730,8 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     clearTimeout(timer); timer = setTimeout(() => { cur = a; fill(p); card.hidden = false; place(a); card.classList.add('on'); }, 220); };
   const hide = () => { clearTimeout(timer); cur = null; card.classList.remove('on'); card.hidden = true; };
   document.querySelectorAll('a[href*=".html"]').forEach(a => {
-    if (a.closest('.proj, .next, .next-top, .pal, nav.wrap, .lp')) return;
+    // Not in the cover: the chart viewer and the data strip already show each project's numbers there.
+    if (a.closest('.proj, .next, .next-top, .pal, nav.wrap, .lp, .cover')) return;
     a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(a); });
     a.addEventListener('pointerleave', hide); a.addEventListener('focus', () => show(a)); a.addEventListener('blur', hide);
   });
