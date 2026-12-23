@@ -83,6 +83,26 @@ def card(t, slug, name, fig, what, trail):
 <text x="{W - 28}" y="194" text-anchor="end" font-family="{SANS}" font-size="13" font-weight="600" fill="{t["accent"]}">Case study &#8594;</text>
 </svg>'''
 
+def stats(t):
+    """The README's closing numbers, from the Build log's data in index.html (the nightly job redraws this):
+    contributions in the last year, active days, repositories and the date of the last commit."""
+    import json, datetime
+    idx = open("index.html", encoding="utf-8").read()
+    days = json.loads(re.search(r'<script[^>]*id="act-data"[^>]*>(.*?)</script>', idx, re.S).group(1))
+    keys = sorted(days)
+    n = sum(int(r[1]) for k in keys for r in days[k]); repos = {r[0] for k in keys for r in days[k]}
+    last = datetime.date.fromisoformat(keys[-1]).strftime("%d %b %Y").lstrip("0") if keys else "-"
+    items = [(f"{n:,}", "Contributions, last 12 months"), (f"{len(keys):,}", "Active days"), (str(len(repos)), "Repositories"), (last, "Last commit")]
+    W, H, cw = 760, 78, 190
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{E("; ".join(f"{l}: {v}" for v, l in items))}">']
+    for i, (v, l) in enumerate(items):
+        cx = cw * i + cw / 2
+        if i: o.append(f'<rect x="{cw * i}" y="18" width="1" height="42" fill="{t["line2"]}"/>')
+        o.append(f'<text x="{cx}" y="36" text-anchor="middle" font-family="{SANS}" font-size="22" font-weight="700" fill="{t["ink"]}">{E(v)}</text>')
+        o.append(f'<text x="{cx}" y="58" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{t["muted"]}">{E(l)}</text>')
+    o.append("</svg>")
+    return "".join(o)
+
 def heatmap(t):
     s = open("index.html", encoding="utf-8").read()
     m = re.search(r'<svg class="act-svg" viewBox="0 0 (\d+) (\d+)"[^>]*>(.*?)</svg>', s, re.S)
@@ -170,6 +190,7 @@ if __name__ == "__main__":
     full = _bc is not None and _gs is not None
     for k, t in THEMES.items():
         open(f"{OUT}/build-log-{k}.svg", "w", encoding="utf-8").write(heatmap(t))
+        open(f"{OUT}/stats-{k}.svg", "w", encoding="utf-8").write(stats(t))
         if not full: continue
         open(f"{OUT}/header-{k}.svg", "w", encoding="utf-8").write(header(t))
         for c in CARDS: open(f"{OUT}/card-{c[0]}-{k}.svg", "w", encoding="utf-8").write(card(t, *c))

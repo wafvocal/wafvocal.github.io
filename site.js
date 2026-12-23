@@ -978,3 +978,18 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     catch { const r = document.createRange(), a = b.parentElement.querySelector('a[href^="mailto:"]'); if (a) { r.selectNodeContents(a); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } say(b, 'Select and copy'); }
   }));
 })();
+
+/* Contact: a small stats row read from the Build log's data (refreshed nightly): contributions, active days,
+   repositories and the last commit. Hidden when the data is missing. */
+(() => {
+  const box = document.querySelector('.ct-stats'), data = document.getElementById('act-data'); if (!box || !data) return;
+  let days; try { days = JSON.parse(data.textContent); } catch { return; }
+  const keys = Object.keys(days).sort(); if (!keys.length) return;
+  const n = keys.reduce((t, k) => t + days[k].reduce((a, r) => a + (+r[1] || 0), 0), 0);
+  const repos = new Set(keys.flatMap(k => days[k].map(r => r[0])));
+  const d0 = new Date(keys[keys.length - 1] + 'T00:00:00+08:00');
+  const ago = Math.floor((new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' }) + 'T00:00:00+08:00') - d0) / 864e5);
+  const v = { n: n.toLocaleString('en-US'), d: keys.length.toLocaleString('en-US'), r: repos.size, l: ago <= 0 ? 'Today' : ago === 1 ? 'Yesterday' : `${ago} days ago` };
+  box.querySelectorAll('dd').forEach(dd => { dd.textContent = v[dd.dataset.k]; });
+  box.hidden = false;
+})();
