@@ -207,3 +207,8 @@
 /* Slide changes: a short slide-and-fade; the outgoing slide no longer tilts away. */
 .deck .card { transition: transform 300ms var(--ease), opacity 240ms var(--ease), filter 300ms var(--ease); }
 .js .deck .card[data-pos="gone"] { transform: translateY(-10px); opacity: 0; }
+
+/* Phones: the full-screen button keeps its size beside the paper buttons, and the open-in-tab link is a full tap target. */
+.src-actions .iconbtn, .src-actions .zoom { flex: none; }
+.src-actions { flex-wrap: wrap; row-gap: var(--s2); }
+.src-open { display: inline-flex; align-items: center; min-height: 40px; }
