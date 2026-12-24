@@ -1626,3 +1626,16 @@ svg.fv-pic { width: min(1100px, 100%); }
 @media (max-width: 560px) { .proj-meta { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--s3); } .proj-meta .seen-tag { justify-self: end; } }
 /* Phones: a visited card shows the check alone, so the footer fits on one line. */
 @media (max-width: 560px) { .proj-meta .seen-tag { font-size: 0; gap: 0; } }
+/* v39: header strip. The short name and the course sit in a thin strip across the top of the card, name on the left
+   and course on the right, above a divider. The chart and the details share the body; the footer is unchanged. */
+.projects .proj .proj-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px var(--s4); margin: -24px -24px 6px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+.projects .proj .proj-sep { display: none; }
+.projects .proj .proj-head .proj-tag { text-decoration: none; text-align: right; }
+.projects .proj .proj-chart { border-bottom: 0; }
+@media (min-width: 1024px) {
+  .projects .proj, .projects.stack .proj { grid-template-rows: auto auto auto auto 1fr auto; grid-template-areas: "name name" "chart title" "chart pipe" "chart role" "chart ." "chart meta"; }
+}
+@media (max-width: 560px) {
+  .projects .proj .proj-head { margin: calc(-1 * var(--s5)) calc(-1 * var(--s5)) 4px; padding: 12px var(--s5); }
+  .projects .proj .proj-head .proj-tag { text-align: left; }
+}
