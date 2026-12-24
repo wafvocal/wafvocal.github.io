@@ -1647,3 +1647,9 @@ svg.fv-pic { width: min(1100px, 100%); }
 @media (max-width: 560px) { .projects .proj .proj-meta .seen-tag { font-size: 0; gap: 0; } .projects .proj .proj-meta { gap: var(--s2); } }
 /* Visited cards: the link itself carries the mark ("✓ Read again"), so no separate label floats in the footer. */
 .projects .proj.seen .proj-go::before { content: ""; display: inline-block; width: 7px; height: 4px; margin: 0 8px 0 0; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: translateY(-3px) rotate(-45deg); }
+/* v40: case page buttons. Save as PDF and Share are icon-only circles (their labels stay for screen readers),
+   and the three controls sit closer together so they read as one group; Next keeps its label. */
+.crumb-end { gap: 10px; }
+.crumb-end .pdf-btn { width: 36px; height: 36px; min-height: 36px; padding: 0; justify-content: center; border-radius: 50%; }
+.crumb-end .pdf-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 720px) { .crumb-end .pdf-btn { width: 40px; height: 40px; min-height: 40px; } }
