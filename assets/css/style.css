@@ -1639,3 +1639,9 @@ svg.fv-pic { width: min(1100px, 100%); }
   .projects .proj .proj-head { margin: calc(-1 * var(--s5)) calc(-1 * var(--s5)) 4px; padding: 12px var(--s5); }
   .projects .proj .proj-head .proj-tag { text-align: left; }
 }
+/* The visited mark belongs with the date, as a status: "December 2026 · ✓ Viewed" on the left, the link alone on the right, all on one baseline. */
+.projects .proj .proj-meta { display: flex; align-items: baseline; gap: var(--s3); }
+.projects .proj .proj-meta .proj-go { margin-left: auto; }
+.projects .proj .proj-meta .seen-tag { display: inline-flex; align-items: baseline; gap: 4px; font: 400 13px/1.4 var(--font-sans); color: var(--muted); }
+.projects .proj .proj-meta .proj-when:has(+ .seen-tag)::after { content: "·"; margin-left: var(--s3); color: var(--muted); }
+@media (max-width: 560px) { .projects .proj .proj-meta .seen-tag { font-size: 0; gap: 0; } .projects .proj .proj-meta { gap: var(--s2); } }
