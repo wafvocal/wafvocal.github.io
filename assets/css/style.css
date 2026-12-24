@@ -1577,3 +1577,18 @@ svg.fv-pic { width: min(1100px, 100%); }
 .fv-stage { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Cpath d='M18 18l7 7' stroke='%23fff' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23161616' stroke-width='2'/%3E%3Cpath d='M18 18l7 7' stroke='%23161616' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M8.5 12h7M12 8.5v7' stroke='%23161616' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, zoom-in; }
 .fv.zoomed .fv-stage { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 3v22M3 14h22M14 3l-3.5 3.5M14 3l3.5 3.5M14 25l-3.5-3.5M14 25l3.5-3.5M3 14l3.5-3.5M3 14l3.5 3.5M25 14l-3.5-3.5M25 14l-3.5 3.5' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M14 3v22M3 14h22M14 3l-3.5 3.5M14 3l3.5 3.5M14 25l-3.5-3.5M14 25l3.5-3.5M3 14l3.5-3.5M3 14l3.5 3.5M25 14l-3.5-3.5M25 14l-3.5 3.5' stroke='%23161616' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, move; }
 .ct-pill svg path[fill], .ct-pill svg rect[fill="currentColor"] { color: var(--ink); }
+/* v37: phone layout. Nothing floats over the content, and no label is cut short. */
+@media (max-width: 720px) {
+  /* The floating résumé button covered links and cards; the résumé stays in the hero links, the menu and the contact band. */
+  .cv-fab { display: none !important; }
+  /* Card headers and numbers wrap instead of ending in an ellipsis. */
+  .proj-head .proj-name, .viewer-n { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  .proj-pipe b { white-space: normal; overflow: visible; text-overflow: clip; }
+  .act-day-l li > a, .act-day-l li > span:first-child { white-space: normal; overflow-wrap: anywhere; }
+  /* The heatmap scrolls sideways; keep its scrollbar clear of the legend. */
+  .act-map { padding-bottom: 12px; }
+  /* Three-way switches share the width evenly, on one line each. */
+  .try > .try-seg { display: flex; width: 100%; justify-self: stretch; }
+  .try > .try-seg > * { flex: 1 1 0; min-width: 0; padding-inline: 6px; font-size: 13px; line-height: 1.25; }
+}
+.c-lab--sm { font-size: 13px; }

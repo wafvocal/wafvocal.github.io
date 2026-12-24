@@ -476,7 +476,8 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
   rows.forEach(r => io.observe(r));
   // On narrow screens the maps scroll sideways; start them at the latest weeks.
-  document.querySelectorAll('.act-map').forEach(m => { m.scrollLeft = m.scrollWidth; });
+  const toEnd = () => document.querySelectorAll('.act-map').forEach(m => { m.scrollLeft = m.scrollWidth; });
+  toEnd(); addEventListener('load', toEnd, { once: true });
 })();
 
 /* Floating résumé button: hidden while the cover's own résumé link or the Contact list is on screen. */

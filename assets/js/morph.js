@@ -34,7 +34,7 @@
       o.fillStyle = DM; o.fillRect(x1 - 2, h * 0.1, 4, h * 0.8); o.fillRect(x2 - 2, h * 0.1, 4, h * 0.8);
       const line = (a, b, c) => { o.strokeStyle = c; o.lineWidth = 11; o.beginPath(); o.moveTo(x1, Y(a)); o.lineTo(x2, Y(b)); o.stroke(); o.fillStyle = c; for (const [x, v] of [[x1, a], [x2, b]]) { o.beginPath(); o.arc(x, Y(v), 12, 0, 7); o.fill(); } };
       line(46.8, 44.5, CX); line(24.0, 35.9, HI);
-      big(o, '35.9%', x2 + w * 0.04, Y(35.9) + h * 0.09, h * 0.22, HI); big(o, '24%', x1 - 18, Y(24) + h * 0.05, h * 0.13, HI, 'right');
+      big(o, '35.9%', x2 + w * 0.04, Y(35.9) + h * 0.09, h * 0.22, HI); big(o, '24.0%', x1 - 18, Y(24) + h * 0.05, h * 0.13, HI, 'right');
     },
     // Coursera: two 10 x 10 unit grids, each square 1% of test learners
     (o, w, h) => {
