@@ -1016,3 +1016,10 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     a[0].finished.then(() => { set(G[i]); [w, d].forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out', fill: 'forwards' })); }).catch(() => {});
   }, 3600);
 })();
+/* Share: where the browser offers a share sheet (phones), the case page shows a Share button that opens it. */
+(() => {
+  const b = document.querySelector('[data-share]');
+  if (!b || !navigator.share) return;
+  b.hidden = false; document.documentElement.classList.add('can-share');
+  b.addEventListener('click', () => navigator.share({ title: document.title.split(' | ')[0], url: location.href.split('#')[0] }).catch(() => {}));
+})();

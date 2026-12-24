@@ -212,3 +212,19 @@
 .src-actions .iconbtn, .src-actions .zoom { flex: none; }
 .src-actions { flex-wrap: wrap; row-gap: var(--s2); }
 .src-open { display: inline-flex; align-items: center; min-height: 40px; }
+
+/* Phones: paper buttons share one row, the view controls sit under them on their own row, the slide ticks fit the
+   width, and the section chips are full tap targets. */
+@media (max-width: 560px) {
+  .src-head .src-actions, .src-head:has(.src-poster + .src-poster) .src-actions { display: grid; grid-template-columns: 1fr 1fr; justify-self: stretch; width: 100%; gap: var(--s2); }
+  .src-actions .src-poster { width: 100%; min-width: 0; }
+  .src-actions .src-poster { font-size: 13px; padding-right: var(--s2); }
+  .src-actions .src-poster > span { min-width: 0; }
+  .src-actions .zoom { grid-column: 1; justify-self: start; margin-left: 0 !important; }
+  .src-actions .iconbtn { grid-column: 2; justify-self: end; }
+  .src-actions > :only-child, .src-actions .src-poster:only-of-type:not(:has(+ .src-poster)) { grid-column: 1 / -1; }
+  .ticks { gap: 1px; }
+  .ticks .gap { flex-basis: 4px; }
+  .src-tick { min-width: 0; }
+  .src-ix button { min-height: 40px; }
+}

@@ -1592,3 +1592,15 @@ svg.fv-pic { width: min(1100px, 100%); }
   .try > .try-seg > * { flex: 1 1 0; min-width: 0; padding-inline: 6px; font-size: 13px; line-height: 1.25; }
 }
 .c-lab--sm { font-size: 13px; }
+/* Case-page top row: one Share button on phones that can share, Save as PDF elsewhere; every button a 40 px tap target. */
+.share-btn[hidden] { display: none; }
+@media (max-width: 720px) {
+  .can-share .pdf-btn:not(.share-btn) { display: none; }
+  .pdf-btn, .share-btn { min-height: 40px; }
+  .share-btn { width: auto !important; padding: 0 var(--s4) !important; }
+  .share-btn span { display: inline !important; }
+  .next-top { min-height: 40px; }
+  .ct-pill, .chipbtn, .iconbtn, .zoom button { min-height: 40px; }
+}
+/* Phones and tablets: the viewer and the intro below it each get their own row of the cover. */
+@media (max-width: 860px) { .cover .viewer { grid-row: 2; } .cover .cover-intro { grid-row: 3; } }
