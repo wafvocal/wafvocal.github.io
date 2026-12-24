@@ -661,7 +661,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   if (c) { const h = document.createElement('p'); h.className = 'pal-keys'; h.innerHTML = '<kbd>J</kbd> next project <kbd>K</kbd> previous'; c.after(h); }
 })();
 
-/* Visited projects: a case page remembers itself in this browser only; the homepage marks those cards "Viewed". */
+/* Visited projects: a case page remembers itself in this browser only; the homepage card's link then reads "Read again" with a check, so the mark is part of the link itself. */
 (() => {
   const KEY = 'visited-projects'; let seen = [];
   try { seen = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
@@ -674,8 +674,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     const s = (a.getAttribute('href').match(/work\/([\w-]+)\.html/) || [])[1];
     if (!seen.includes(s)) return;
     a.classList.add('seen');
-    const t = document.createElement('span'); t.className = 'seen-tag'; t.textContent = 'Viewed';
-    const go = a.querySelector('.proj-go'); go ? go.before(t) : a.querySelector('.proj-name').append(t);
+    const go = a.querySelector('.proj-go'); if (go) { go.textContent = 'Read again'; go.setAttribute('title', 'You have opened this case study'); }
   });
 })();
 
