@@ -675,7 +675,7 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     if (!seen.includes(s)) return;
     a.classList.add('seen');
     const t = document.createElement('span'); t.className = 'seen-tag'; t.textContent = 'Viewed';
-    (a.querySelector('.proj-chips') || a.querySelector('.proj-name')).append(t);
+    const go = a.querySelector('.proj-go'); go ? go.before(t) : a.querySelector('.proj-name').append(t);
   });
 })();
 

@@ -295,7 +295,7 @@
       const f = el('iframe'); f.title = cfg.title; f.src = cfg.src; f.loading = 'lazy';
       f.addEventListener('load', () => {
         doc = f.contentDocument; wnd = f.contentWindow;
-        const s = doc.createElement('style'); s.textContent = 'html{scroll-behavior:auto}body{padding:24px 28px!important}';
+        const s = doc.createElement('style'); s.textContent = 'html{scroll-behavior:auto}body{padding:24px 28px!important}@media (max-width:480px){body{padding:14px 12px!important}h1{font-size:24px!important;line-height:1.2!important}h2{font-size:20px!important}h3{font-size:17px!important}h1,h2,h3{overflow-wrap:anywhere}img,pre,table{max-width:100%!important}pre{white-space:pre-wrap!important}.jp-OutputArea-output{overflow-x:auto}}';
         doc.head.append(s); frameBox.querySelector('.nb-wait')?.remove();
         const settle = () => { measure(); draw(drawn); sync(); };
         // Figures settle after their images decode; measure again then.
@@ -314,5 +314,24 @@
   document.querySelectorAll('.fsrc[data-kind]').forEach(root => {
     const cfg = JSON.parse(root.querySelector('script[type="application/json"]').textContent);
     ({ slides: initDeck, board: initBoard, notebook: initNotebook })[root.dataset.kind](root, cfg);
+  });
+})();
+
+/* Phones and tablets: the section rail scrolls sideways, so a previous and next button beside it step through the
+   slides or notebook sections in order; they follow whichever item is current. */
+(() => {
+  document.querySelectorAll('.src-ix').forEach(rail => {
+    const bar = document.createElement('div'); bar.className = 'ix-step';
+    bar.innerHTML = '<button class="iconbtn" type="button" data-d="-1" aria-label="Previous section"><svg aria-hidden="true"><use href="#left"/></svg></button>'
+      + '<button class="iconbtn" type="button" data-d="1" aria-label="Next section"><svg aria-hidden="true"><use href="#right"/></svg></button>';
+    rail.before(bar); bar.prepend(rail);
+    const btns = () => [...rail.querySelectorAll('button')];
+    const sync = () => { const b = btns(), i = b.findIndex(x => x.getAttribute('aria-current') === 'true');
+      bar.querySelector('[data-d="-1"]').disabled = i <= 0; bar.querySelector('[data-d="1"]').disabled = i >= b.length - 1;
+      const c = b[i]; if (c && rail.scrollWidth > rail.clientWidth) { const li = c.closest('li') || c; rail.scrollTo({ left: rail.scrollLeft + li.getBoundingClientRect().left - rail.getBoundingClientRect().left - 8, behavior: 'smooth' }); } };
+    bar.addEventListener('click', e => { const d = e.target.closest('[data-d]'); if (!d) return;
+      const b = btns(), i = Math.max(0, b.findIndex(x => x.getAttribute('aria-current') === 'true'));
+      const t = b[Math.min(b.length - 1, Math.max(0, i + +d.dataset.d))]; if (t) t.click(); });
+    new MutationObserver(sync).observe(rail, { subtree: true, attributes: true, attributeFilter: ['aria-current'] }); sync();
   });
 })();

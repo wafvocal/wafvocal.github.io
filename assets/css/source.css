@@ -228,3 +228,26 @@
   .src-tick { min-width: 0; }
   .src-ix button { min-height: 40px; }
 }
+
+/* Section rail with previous and next buttons: on wide screens the rail is a list and the buttons stay hidden. */
+.ix-step { display: contents; }
+.ix-step > .iconbtn { display: none; }
+@media (max-width: 860px) {
+  .ix-step { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: var(--s2); order: -1; }
+  .ix-step > .iconbtn { display: inline-grid; place-items: center; width: 40px; height: 40px; }
+  .ix-step > .iconbtn:first-of-type { grid-column: 1; grid-row: 1; }
+  .ix-step > .src-ix { grid-column: 2; grid-row: 1; order: 0; min-width: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
+  .ix-step > .iconbtn:last-of-type { grid-column: 3; grid-row: 1; }
+  .ix-step > .iconbtn:disabled { opacity: 0.35; cursor: default; }
+}
+/* The rail never shows a scrollbar, and a long section name ends in an ellipsis so each chip starts at its number. */
+@media (max-width: 860px) { .ix-step > .src-ix { scrollbar-width: none; padding-bottom: 0; } .ix-step > .src-ix::-webkit-scrollbar { display: none; } .ix-step .src-ix button { max-width: calc(100vw - 190px); overflow: hidden; text-overflow: ellipsis; } }
+/* Full-screen reader on phones: the title takes two lines at most, and the page count stays on one line. */
+@media (max-width: 560px) {
+  .reader { padding: var(--s3); }
+  .reader-top { gap: var(--s3); }
+  .reader-top .r-t { min-width: 0; font-size: 12px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .reader-tools { gap: var(--s2); flex: none; }
+  .reader-tools .r-n { white-space: nowrap; }
+}
