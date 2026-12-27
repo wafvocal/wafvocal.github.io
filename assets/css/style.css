@@ -1667,3 +1667,11 @@ svg.fv-pic { width: min(1100px, 100%); }
 .lp-f { grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--s4); }
 .lp-f li { grid-column: 1 / -1; grid-template-columns: subgrid; }
 .lp-f b { white-space: nowrap; }
+.live-pages { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--s4); }
+.live-pages button { min-height: 36px; padding: 0 var(--s4); border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--ink-2); font: 500 14px/1 var(--font-sans); cursor: pointer; }
+.live-pages button:hover { border-color: var(--muted); color: var(--ink); }
+.live-pages button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.live-pages button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab-embed::before { content: "Loading the dashboard from Tableau Public…"; position: absolute; inset: 0; display: grid; place-items: center; font: 400 14px/1.4 var(--font-sans); color: var(--muted); }
+.tab-embed::before { padding: 0 var(--s4); text-align: center; }
+@media (max-width: 720px) { .try > .live-pages button { flex: 1 1 auto; min-width: 0; padding: 0 10px; font-size: 13px; } }

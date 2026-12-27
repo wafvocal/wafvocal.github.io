@@ -1034,3 +1034,15 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     fit(); new ResizeObserver(fit).observe(box);
   });
 })();
+/* Page buttons above the live dashboard load that page in the same frame. */
+(() => {
+  document.querySelectorAll('.live-pages').forEach(bar => {
+    const f = bar.parentElement.querySelector('.tab-embed iframe'); if (!f) return;
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button[data-page]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+      bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      f.src = `${bar.dataset.base}/${b.dataset.page}${bar.dataset.q}`;
+      f.title = `Global terrorism dashboard on Tableau Public, ${b.dataset.page} page`;
+    });
+  });
+})();
