@@ -1024,3 +1024,12 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   b.hidden = false; document.documentElement.classList.add('can-share');
   b.addEventListener('click', () => navigator.share({ title: document.title.split(' | ')[0], url: location.href.split('#')[0] }).catch(() => {}));
 })();
+/* Live Tableau dashboard: Tableau Public serves it at a fixed 1400 x 960 (plus its toolbar), so the iframe keeps
+   that size and is scaled down to the column width; the frame's height follows the scale. */
+(() => {
+  document.querySelectorAll('.tab-embed').forEach(box => {
+    const f = box.querySelector('iframe'), w = +box.dataset.w, h = +box.dataset.h;
+    const fit = () => { const k = Math.min(1, box.clientWidth / w); f.style.transform = `scale(${k})`; box.style.height = `${Math.round(h * k)}px`; };
+    fit(); new ResizeObserver(fit).observe(box);
+  });
+})();

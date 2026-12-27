@@ -1656,3 +1656,10 @@ svg.fv-pic { width: min(1100px, 100%); }
 /* A project with a live dashboard shows two cards beside its role: the code and the live link. */
 .role-row:has(.repo-card--live) { grid-template-columns: minmax(0, 1fr) auto auto; }
 @media (max-width: 640px) { .role-row:has(.repo-card--live) { grid-template-columns: minmax(0, 1fr); } }
+/* Live dashboard embed: a fixed-size iframe scaled to the column by site.js, inside a rounded frame. */
+.tab-embed { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2, transparent); }
+.tab-embed iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.tab-open { margin-top: var(--s3); font-size: 15px; }
+.tab-open a { display: inline-flex; align-items: center; gap: var(--s2); }
+.tab-open .ext { width: 12px; height: 12px; }
+@media print { .live-embed { display: none; } }

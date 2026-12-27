@@ -90,7 +90,7 @@
     seg(root, show); show(0);
   };
 
-  document.querySelectorAll('.try').forEach(root => {
+  document.querySelectorAll('.try:not(.live-embed)').forEach(root => {
     const cfg = JSON.parse(root.querySelector('script[type="application/json"]').textContent);
     ({ scatter, waffle, dots })[cfg.kind](root, cfg);
   });
