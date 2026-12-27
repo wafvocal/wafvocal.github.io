@@ -1653,3 +1653,6 @@ svg.fv-pic { width: min(1100px, 100%); }
 .crumb-end .pdf-btn { width: 36px; height: 36px; min-height: 36px; padding: 0; justify-content: center; border-radius: 50%; }
 .crumb-end .pdf-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 720px) { .crumb-end .pdf-btn { width: 40px; height: 40px; min-height: 40px; } }
+/* A project with a live dashboard shows two cards beside its role: the code and the live link. */
+.role-row:has(.repo-card--live) { grid-template-columns: minmax(0, 1fr) auto auto; }
+@media (max-width: 640px) { .role-row:has(.repo-card--live) { grid-template-columns: minmax(0, 1fr); } }

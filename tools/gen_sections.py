@@ -55,6 +55,7 @@ def timeline():
         ("Sep 2026", 2, "start", 1, "conv", "int", "Data Science Intern, Converge ICT Solutions", "95 to 99% fill accuracy across 4M+ address records, 100+ workdays of manual work removed", "#j1"),
         ("Oct 2026", 4, "commit", None, "proj", "proj", "Coursera next-course recommender", "Three models find the next course for 36.2% to 36.4% of learners; popular courses, 16.2%", "work/coursera-recommender.html"),
         ("Nov 2026", 4, "commit", None, "proj", "proj", "How readers arrive at English Wikipedia", "Article links grew from 24.0% to 35.9% of arrivals", "work/wikipedia-routes.html"),
+        ("Dec 2026", 4, "commit", None, "proj", "proj", "Global terrorism dashboard", "Deaths rose more than fivefold to 44,648 in 2014; five Tableau pages, live on Tableau Public", "work/terrorism-dashboard.html"),
         ("Dec 2026", 4, "commit", None, "proj", "proj", "Ranked match playstyles", "Fighters win 3.4 points more often than their hero's average", "work/deadlock-playstyles.html"),
         (f"{TODAY.day} {TODAY:%b %Y}", 0, "now", None, "", "edu", "Now", "Year 3 of 4, interning at Converge ICT", None),
         ("Jun 2028", 0, "future", 1, "", "edu", "Expected graduation, both degrees", "Asian Institute of Management and University of Houston", None),

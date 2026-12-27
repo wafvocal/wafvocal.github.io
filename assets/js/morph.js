@@ -77,6 +77,14 @@
       rows.forEach((n, i) => { for (let k = 0; k < 5; k++) { const on = k < n; o.fillStyle = i === 0 ? HI : on ? CX : DM; o.beginPath(); o.arc(x0 + c * (k + 0.5), y0 + c * (i + 0.5), c * (on ? 0.36 : 0.16), 0, 7); o.fill(); } });
       big(o, '5/5', w * 0.95, h * 0.62, h * 0.32, HI, 'right');
     },
+    // Global terrorism: deaths per year, 2000 to 2020, the 2014 peak highlighted
+    (o, w, h) => {
+      const v = [4394, 7729, 4797, 3317, 5716, 6343, 9316, 12825, 9244, 9277, 7829, 8246, 15498, 22279, 44648, 38993, 35239, 26897, 23291, 20412, 22847];
+      const x0 = w * 0.05, bw = w * 0.9 / v.length, base = h * 0.94, Y = n => n / 44648 * h * 0.62;
+      o.fillStyle = DM; o.fillRect(x0, base, w * 0.9, 4);
+      v.forEach((n, i) => { o.fillStyle = i === 14 ? HI : CX; o.fillRect(x0 + i * bw + 2, base - Y(n), bw - 6, Y(n)); });
+      big(o, '44,648', w * 0.08, h * 0.26, h * 0.22, HI, 'left');
+    },
   ];
 
   const sample = fn => {
