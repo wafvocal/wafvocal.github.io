@@ -44,7 +44,7 @@ document.documentElement.classList.add("js");
     ['Project', 'Competitive team performance prediction', home + 'work/pokemon-team-performance.html', 'pokemon machine learning gradient boosting gbm classification scraping'],
     ['Project', 'Reddit network and bridge users', home + 'work/reddit-bridges.html', 'polars k-means louvain network analysis collaborative filtering pushshift'],
     ['Project', 'Business location intelligence for MSMEs', home + 'work/location-intelligence.html', 'marketing introduction to marketing university of houston market research competitor brand assessment positioning 4ps pitch location intelligence gis msme barangay business intelligence'],
-    ['Project', 'Philippine address intelligence', home + 'work/ph-address-intelligence.html', 'psgc python matching benchmark wilson intervals open source converge'],
+    ['Project', 'Philippine address intelligence', home + 'work/ph-address-intelligence.html', 'psgc python matching benchmark wilson intervals open source converge r1 resolver gold set addresses barangay'],
     ['Experience', 'Converge ICT Solutions', sec('j1'), 'pyspark data quality salesforce crm migration testing'],
     ['Experience', 'Novo Nordisk', sec('j2'), 'microsoft power bi dax power query excel fuzzy matching dashboard reconciliation content migration'],
     ['Section', 'Leadership and volunteering', sec('leadership'), 'leadership volunteering roles organizations'],
@@ -218,11 +218,12 @@ document.documentElement.classList.add("js");
   requestAnimationFrame(tick);
 })();
 
-/* Address case page: drag across the three test suites, switch the metric; values are the README's hold-out figures */
+/* Address case page: drag across the three test suites, switch the metric; values are the release hold-out figures */
 (() => {
   const box = document.getElementById('scrub');
   if (!box) return;
   const D = JSON.parse(box.dataset.series);
+  const f = x => x.toFixed(x < 1 ? 2 : 1);
   const suites = D.suites, metrics = D.metrics;
   const svg = box.querySelector('svg'), read = box.querySelector('.scrub-read b'), sub = box.querySelector('.scrub-read span');
   const btns = [...box.querySelectorAll('.scrub-metrics button')];
@@ -260,14 +261,14 @@ document.documentElement.classList.add("js");
     const y = Y(mt.values[i0].v) + (Y(mt.values[i1].v) - Y(mt.values[i0].v)) * f;
     handle.setAttribute('cx', x); handle.setAttribute('cy', y);
     guide.setAttribute('x1', x); guide.setAttribute('x2', x); guide.setAttribute('y1', T); guide.setAttribute('y2', H - B);
-    read.textContent = `${v.v.toFixed(1)}%`;
-    tagV.textContent = `${v.v.toFixed(1)}%`;
-    tagS.textContent = v.lo != null ? `${suites[i]}, 95% interval ${v.lo.toFixed(1)} to ${v.hi.toFixed(1)}` : suites[i];
+    read.textContent = `${f(v.v)}%`;
+    tagV.textContent = `${f(v.v)}%`;
+    tagS.textContent = v.lo != null ? `${suites[i]}, 95% interval ${f(v.lo)} to ${f(v.hi)}` : suites[i];
     const tw = Math.max(tagV.getComputedTextLength(), tagS.getComputedTextLength()) + 24;
     tagBg.setAttribute('width', tw);
     const tx = x + 16 + tw > W - 4 ? x - 16 - tw : x + 16, ty = Math.min(H - B - 54, Math.max(4, y - 60));
     tag.setAttribute('transform', `translate(${tx.toFixed(1)},${ty.toFixed(1)})`);
-    sub.textContent = `${mt.name}, ${suites[i]} suite` + (v.lo != null ? `, 95% interval ${v.lo.toFixed(1)} to ${v.hi.toFixed(1)}` : '');
+    sub.textContent = `${mt.name}, ${suites[i]} suite` + (v.lo != null ? `, 95% interval ${f(v.lo)} to ${f(v.hi)}` : '');
     svg.setAttribute('aria-valuenow', i + 1); svg.setAttribute('aria-valuetext', `${suites[i]}: ${mt.name} ${v.v}%`);
   };
   const toHand = e => { const r = svg.getBoundingClientRect(); const x = (e.clientX - r.left) * W / r.width; return Math.min(suites.length - 1, Math.max(0, (x - L) / ((W - L - R) / (suites.length - 1)))); };

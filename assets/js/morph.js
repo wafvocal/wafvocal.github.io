@@ -43,13 +43,13 @@
       grid(w * 0.06, 36, HI); grid(w * 0.06 + 11 * c, 16, CX);
       big(o, '36.4%', w * 0.95, h * 0.97, h * 0.24, HI, 'right');
     },
-    // Address: three dots on one axis, target zone under 2% shaded
+    // Address: wrong towns per 1,000 filled, exact matching against R1, with the 20 per 1,000 target shaded
     (o, w, h) => {
-      const x0 = w * 0.08, X = v => x0 + v / 20 * w * 0.84, rows = [[18.6, HI], [2.4, CX], [2.1, CX]];
-      o.fillStyle = DM; o.fillRect(x0, h * 0.1, X(2) - x0, h * 0.72);
-      rows.forEach(([v, c], i) => { const y = h * (0.2 + i * 0.24); o.fillStyle = c; o.fillRect(x0, y - 3, X(v) - x0, 6); o.beginPath(); o.arc(X(v), y, 14, 0, 7); o.fill(); });
+      const x0 = w * 0.08, X = v => x0 + v / 200 * w * 0.84, rows = [[189, CX], [46, CX], [0.7, HI]];
+      o.fillStyle = DM; o.fillRect(x0, h * 0.1, X(20) - x0, h * 0.72);
+      rows.forEach(([v, c], i) => { const y = h * (0.2 + i * 0.24); o.fillStyle = c; o.fillRect(x0, y - 3, Math.max(6, X(v) - x0), 6); o.beginPath(); o.arc(X(v), y, 14, 0, 7); o.fill(); });
       o.fillStyle = DM; o.fillRect(x0, h * 0.86, w * 0.84, 4);
-      big(o, '18.6%', X(18.6), h * 0.74, h * 0.24, HI, 'right');
+      big(o, '0.7', w * 0.95, h * 0.78, h * 0.3, HI, 'right');
     },
     // Pokémon: recall as a ring; F1, accuracy and precision as labeled bars on one 0 to 100% track, so they read
     // as scores to compare, not as groups

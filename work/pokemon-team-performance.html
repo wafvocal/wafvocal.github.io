@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Team speed was the strongest signal of a winning Pokémon team | Welch Allyn Vocal</title>
-<meta name="description" content="Pokélytics: a gradient boosting model on 86 team features that predicts whether a competitive Pokémon Champions team clears a 57% win rate, at 62% test accuracy.">
+<meta name="description" content="Pokélytics is a gradient boosting model that uses 86 team features to predict whether a competitive Pokémon Champions team wins more than 57% of its games. It reaches 62% test accuracy.">
 <meta name="claude:search" content="A case-study page from a data science student's portfolio, on white paper with one blue accent: key results, method steps, a list of robustness checks, charts with captions, implications, limits and a code section.">
 <meta property="og:title" content="Team speed was the strongest signal of a winning Pokémon team">
-<meta property="og:description" content="Pokélytics: a gradient boosting model on 86 team features that predicts whether a competitive Pokémon Champions team clears a 57% win rate, at 62% test accuracy.">
+<meta property="og:description" content="Pokélytics is a gradient boosting model that uses 86 team features to predict whether a competitive Pokémon Champions team wins more than 57% of its games. It reaches 62% test accuracy.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://wafvocal.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -18,9 +18,9 @@
 <script>(()=>{const ok=v=>v==="light"||v==="dark";let t=null;try{t=new URLSearchParams(location.search).get("theme")}catch(e){}if(!ok(t))try{t=localStorage.getItem("theme")}catch(e){}if(!ok(t))try{t=sessionStorage.getItem("theme")}catch(e){}if(!ok(t))t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=188">
-<link rel="stylesheet" href="../assets/css/source.css?v=188">
-<link rel="stylesheet" href="../assets/css/tryit.css?v=188">
+<link rel="stylesheet" href="../assets/css/style.css?v=189">
+<link rel="stylesheet" href="../assets/css/source.css?v=189">
+<link rel="stylesheet" href="../assets/css/tryit.css?v=189">
 </head>
 <body class="case-page" data-short="Pokélytics" data-slug="pokemon-team-performance">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -48,11 +48,11 @@
 <div class="crumb-row"><p class="crumb"><a class="back" href="../#work"><svg aria-hidden="true"><use href="#left"/></svg>All projects</a><span aria-hidden="true">/</span><span>Pokélytics</span></p><div class="crumb-end"><button class="pdf-btn" type="button" data-print aria-label="Save as PDF" title="Save as PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1h-1.5M4.5 9.5h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Save as PDF</span></button><button class="pdf-btn share-btn" type="button" data-share hidden aria-label="Share this page" title="Share"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 4.8 8 1.8l3 3M4.5 7H3.5a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share</span></button><a class="next-top" href="reddit-bridges.html"><span>Next</span>Reddit network<svg aria-hidden="true"><use href="#right"/></svg></a></div></div>
 <header class="case-head">
 <h1><span class="vh">Team speed was the strongest signal of a winning Pokémon team</span><span aria-hidden="true"><span class="w" style="--i:0">Team</span> <span class="w" style="--i:1">speed</span> <span class="w" style="--i:2">was</span> <span class="w" style="--i:3">the</span> <span class="w" style="--i:4">strongest</span> <span class="w" style="--i:5">signal</span> <span class="w" style="--i:6">of</span> <span class="w" style="--i:7">a</span> <span class="w" style="--i:8">winning</span> <span class="w" style="--i:9">Pokémon</span> <span class="w" style="--i:10">team</span></span></h1>
-<p class="lede">Pokélytics: a gradient boosting model on 86 team features that predicts whether a competitive Pokémon Champions team clears a 57% win rate, at 62% test accuracy.</p>
+<p class="lede">Pokélytics is a gradient boosting model that uses 86 team features to predict whether a competitive Pokémon Champions team wins more than 57% of its games. It reaches 62% test accuracy.</p>
 <div class="role-row"><dl class="case-role"><dt>Role</dt><dd>Responsible for data scraping, mining and wrangling, machine learning modeling and data visualization (group project, equal contributions)</dd></dl><a class="repo-card" href="https://github.com/wafvocal/Data-Colloquium-LT-8"><span class="repo-card-k">Code</span><span class="repo-card-t">View on GitHub<svg class="ext" aria-hidden="true"><use href="#ext"/></svg></span></a></div>
 <dl class="case-meta"><div><dt>Context</dt><dd>Group project, Data Colloquium (LT 8)</dd></div><div><dt>Methods and tools</dt><dd>Web scraping, feature engineering, gradient boosting</dd></div><div><dt>Data</dt><dd>6,016 tournament entries from Limitless TCG and Pikalytics; 1,365 teams analyzed</dd></div><div><dt>Date</dt><dd>May 2026</dd></div></dl>
 </header>
-<ol class="tldr" aria-label="Key results"><li><b>62%</b><span>Test accuracy predicting whether a team clears a 57% win rate</span></li><li><b>1.25×</b><span>The proportional chance criterion</span></li><li><b>86</b><span>Team features from stats, abilities, moves and type matchups</span></li></ol>
+<ol class="tldr" aria-label="Key results"><li><b>62%</b><span>Test accuracy predicting whether a team clears a 57% win rate</span></li><li><b>1.25×</b><span>Accuracy relative to the proportional chance criterion, the accuracy expected from guessing in proportion to each class</span></li><li><b>86</b><span>Team features from stats, abilities, moves and type matchups</span></li></ol>
 <div class="case-grid">
 <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#try">Explore</a></li><li><a href="#question">Question</a></li><li><a href="#data">Data</a></li><li><a href="#method">Method</a></li><li><a href="#checks">Validation</a></li><li><a href="#findings">Findings</a></li><li><a href="#source">Materials</a></li><li><a href="#why">Implications</a></li><li><a href="#limits">Limits</a></li><li><a href="#code">Code</a></li><li><a href="#related">Related</a></li></ol></nav>
 <div class="case-body">
@@ -72,7 +72,7 @@
 </div>
 </main>
 <nav class="next wrap" aria-label="More projects">
-<a class="next-main" href="reddit-bridges.html"><span class="next-label">Next project</span><span class="next-title" style="view-transition-name: t-reddit-bridges">A 12.3% minority of users active across many topics connects Reddit’s communities</span><span class="next-name">Reddit network and bridge users<svg aria-hidden="true"><use href="#right"/></svg></span></a>
+<a class="next-main" href="reddit-bridges.html"><span class="next-label">Next project</span><span class="next-title" style="view-transition-name: t-reddit-bridges">A small group of users, 12.3% of the active ones, connects Reddit’s communities</span><span class="next-name">Reddit network and bridge users<svg aria-hidden="true"><use href="#right"/></svg></span></a>
 <div class="next-side"><a href="ph-address-intelligence.html"><svg aria-hidden="true"><use href="#left"/></svg>Previous: Philippine address intelligence</a><a href="../#work">All projects</a></div>
 </nav>
 <footer class="contact" id="contact">
@@ -99,11 +99,11 @@
 <ul class="pal-list" id="pal-list" role="listbox" aria-label="Results"></ul>
 <p class="pal-count" id="pal-count" aria-live="polite"></p>
 </dialog>
-<script src="../assets/js/figures.js?v=188"></script>
-<script src="../assets/js/site.js?v=188"></script>
-<script src="../assets/js/source.js?v=188" defer></script>
-<script src="../assets/js/tryit.js?v=188" defer></script>
-<script src="../assets/js/sign.js?v=188" defer></script>
+<script src="../assets/js/figures.js?v=189"></script>
+<script src="../assets/js/site.js?v=189"></script>
+<script src="../assets/js/source.js?v=189" defer></script>
+<script src="../assets/js/tryit.js?v=189" defer></script>
+<script src="../assets/js/sign.js?v=189" defer></script>
 <script>
 {
 const m=document.getElementById('menu-btn'),n=document.getElementById('nav-links');const S=o=>{m.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o)};

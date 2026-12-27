@@ -48,7 +48,7 @@ def timeline():
         ("Jan 2026", 3, "end", 1, "vis", "lead", "AIM Visionary term ends", None, None),
         ("Jan 2026", 4, "end", 1, "photo", "lead", "AIM Photography Club term ends", None, None),
         ("Mar 2026", 3, "start", 1, "ymca", "vol", "Student Volunteer, YMCA Makati NSTP 2", "10 Mar to 28 Apr 2026. The HUMSS cluster activity of a Senior High School Career Camp", "#volunteering"),
-        ("Mar 2026", 4, "start", 1, "proj", "proj", "Reddit community network", "A 12.3% minority of users active across many topics connects them", "work/reddit-bridges.html"),
+        ("Mar 2026", 4, "start", 1, "proj", "proj", "Reddit community network", "A small group of users, 12.3% of the active ones, connects the communities", "work/reddit-bridges.html"),
         ("Apr 2026", 3, "end", 1, "ymca", "vol", "NSTP 2 ends", None, None),
         ("May 2026", 4, "commit", None, "proj", "proj", "Pokélytics: predicting Pokémon team performance", "Team speed was the strongest signal, at 62% test accuracy", "work/pokemon-team-performance.html"),
         ("Jul 2026", 4, "commit", None, "proj", "proj", "Business location intelligence for MSMEs", "No reviewed location tool meets more than two of five site-selection needs", "work/location-intelligence.html"),

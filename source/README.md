@@ -7,7 +7,7 @@ Every file the case pages embed as an original material lives in this folder. Th
 | `deadlock/s01.jpg` to `s31.jpg` | `work/deadlock-playstyles.html` | Fighting for Souls final presentation, 31 slides | Canva deck |
 | `wikipedia-notebook.html` | `work/wikipedia-routes.html` | Report notebook | `main.html` in the wikipedia-clickstream-referral-routes repo; refreshed nightly by `sync_sources.py` |
 | `coursera-notebook.html` | `work/coursera-recommender.html` | Report notebook | `main.html` in the coursera-next-course-recommender repo; refreshed nightly by `sync_sources.py` |
-| `address-notebook.html` | `work/ph-address-intelligence.html` | Technical report 02, resolver R1 | `reports/02_resolver_r1.ipynb` in the ph-address-intelligence repo |
+| `address-notebook.html` | `work/ph-address-intelligence.html` | Technical report, Resolving Free-Text Philippine Addresses to PSGC Codes | `main.html` in the ph-address-intelligence repo (synced nightly) |
 | `pokelytics/s01.jpg` to `s27.jpg` | `work/pokemon-team-performance.html` | Pokélytics final presentation, 27 slides | Canva deck |
 | `pokelytics-board.jpg`, `pokelytics-board-thumb.jpg` | `work/pokemon-team-performance.html` | Pokélytics display board and its thumbnail | Canva design |
 | `reddit/s01.jpg` to `s18.jpg` | `work/reddit-bridges.html` | Accesslab presentation, 18 slides | Slide deck |

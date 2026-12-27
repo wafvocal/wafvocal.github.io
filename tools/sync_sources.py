@@ -19,15 +19,13 @@ FIGS = {  # site figure name: (repo, path in the repo)
     "coursera-pipeline": ("coursera-next-course-recommender", "figures/fig01_pipeline.png"),
     "coursera-models": ("coursera-next-course-recommender", "figures/fig08_model_comparison.png"),
     "coursera-protocols": ("coursera-next-course-recommender", "figures/fig12_protocols.png"),
+    "address-pipeline": ("ph-address-intelligence", "figures/fig01_pipeline.png"),
+    "address-real": ("ph-address-intelligence", "figures/fig08_real_addresses.png"),
 }
-# ph-address-intelligence is still in progress: its page text and charts quote numbers that change between runs,
-# so its figures and notebook are synced only after the page is reviewed (add them back here then):
-#   "address-false-fill": ("ph-address-intelligence", "reports/figures/b0_false_fill_by_name_kind.png"),
-#   "address-tradeoff": ("ph-address-intelligence", "reports/figures/r1_tradeoff.png"),
-#   "address-notebook.html": ("ph-address-intelligence", "reports/02_resolver_r1.ipynb", "ipynb"),
 NOTEBOOKS = {  # file in source/: (repo, path, kind)
     "coursera-notebook.html": ("coursera-next-course-recommender", "main.html", "html"),
     "wikipedia-notebook.html": ("wikipedia-clickstream-referral-routes", "main.html", "html"),
+    "address-notebook.html": ("ph-address-intelligence", "main.html", "html"),
 }
 
 def fetch(repo, path):

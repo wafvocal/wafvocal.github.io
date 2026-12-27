@@ -58,7 +58,7 @@ CARDS = [  # slug, project, big figure, what it means, data trail
     ("terrorism-dashboard", "Global terrorism dashboard", "44,648", "deaths in 2014, more than five times the 2000 to 2011 average", "139,872 events · Tableau Public"),
     ("wikipedia-routes", "How readers arrive at English Wikipedia", "35.9%", "of arrivals came from article links in 2025, up from 24.0% in 2018", "2.48B referral records · Spark SQL"),
     ("coursera-recommender", "Coursera next-course recommender", "36.4%", "of next courses found by RP3beta, against 16.2% for popular courses", "1.45M reviews · 13 recommenders"),
-    ("ph-address-intelligence", "Philippine address intelligence", "90%", "of the baseline's wrong towns: province names read as towns", "50,000 addresses per suite · in development"),
+    ("ph-address-intelligence", "Philippine address intelligence", "0.7", "wrong towns per 1,000 filled by R1, against 189 for exact matching", "150,000 synthetic · 600 hand-checked addresses"),
     ("pokemon-team-performance", "Pokélytics", "62%", "test accuracy predicting a 57% win rate from the team alone", "1,365 teams · 86 features"),
     ("reddit-bridges", "Reddit network and bridge users", "12.3%", "of active users connect the communities", "46.7M interactions · 500 subreddits"),
 ]
