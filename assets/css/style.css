@@ -1663,3 +1663,7 @@ svg.fv-pic { width: min(1100px, 100%); }
 .tab-open a { display: inline-flex; align-items: center; gap: var(--s2); }
 .tab-open .ext { width: 12px; height: 12px; }
 @media print { .live-embed { display: none; } }
+/* Project previews: each key figure stays on one line; the figure column is as wide as the longest figure, shared by all rows. */
+.lp-f { grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--s4); }
+.lp-f li { grid-column: 1 / -1; grid-template-columns: subgrid; }
+.lp-f b { white-space: nowrap; }
