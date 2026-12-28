@@ -1051,6 +1051,6 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
   const v = document.querySelector('.cl-views');
   if (v) fetch('https://wafvocal.goatcounter.com/counter/TOTAL.json')
     .then(r => r.ok ? r.json() : Promise.reject())
-    .then(d => { v.querySelector('[data-views]').textContent = d.count; v.hidden = false; })
+    .then(d => { if (d.count === '0') return; v.querySelector('[data-views]').textContent = d.count; v.hidden = false; })
     .catch(() => {});
 }
