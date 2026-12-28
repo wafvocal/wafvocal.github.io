@@ -18,9 +18,9 @@
 <script>(()=>{const ok=v=>v==="light"||v==="dark";let t=null;try{t=new URLSearchParams(location.search).get("theme")}catch(e){}if(!ok(t))try{t=localStorage.getItem("theme")}catch(e){}if(!ok(t))try{t=sessionStorage.getItem("theme")}catch(e){}if(!ok(t))t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=198">
-<link rel="stylesheet" href="../assets/css/source.css?v=198">
-<link rel="stylesheet" href="../assets/css/tryit.css?v=198">
+<link rel="stylesheet" href="../assets/css/style.css?v=199">
+<link rel="stylesheet" href="../assets/css/source.css?v=199">
+<link rel="stylesheet" href="../assets/css/tryit.css?v=199">
 </head>
 <body class="case-page" data-short="Coursera recommender" data-slug="coursera-recommender">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -80,17 +80,10 @@
 <h2 class="sec-title">Contact</h2>
 <canvas class="dots-sign" data-text="LET&#39;S|TALK|DATA" aria-hidden="true"></canvas>
 <div class="ct">
-<div class="ct-row">
-<span class="ct-rule" aria-hidden="true"></span>
-<span class="ct-mail"><a class="ct-pill ct-pill--mail" href="mailto:vocalwelchallyn@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12v8H2zM2.5 4.5 8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>vocalwelchallyn@gmail.com</span></a><button class="ct-copy" type="button" id="copy-email" aria-label="Copy email address"><span id="copy-label">Copy</span></button></span>
-<a class="ct-pill" href="../resume.pdf" type="application/pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8h5l3 3v9.4H4zM9 1.8v3h3M6 8h4M6 10.5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Résumé</span></a>
-<a class="ct-pill" href="https://www.linkedin.com/in/wvocal"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="0.5" y="0.5" width="15" height="15" rx="2.6" fill="currentColor"/><g fill="var(--paper)"><circle cx="4.4" cy="4.5" r="1.25"/><rect x="3.35" y="6.4" width="2.1" height="6.4" rx="0.3"/><path d="M7.1 6.4h2v.95c.35-.62 1.08-1.1 2.13-1.1 1.67 0 2.37 1.07 2.37 2.8v3.75h-2.1V9.45c0-.86-.24-1.47-1.05-1.47-.84 0-1.25.63-1.25 1.47v3.35H7.1z"/></g></svg><span>LinkedIn</span></a>
-<a class="ct-pill" href="https://github.com/wafvocal"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
-<span class="ct-rule" aria-hidden="true"></span>
-</div>
+<ul class="ct-links"><li class="ct-l ct-l--mail"><span class="ct-k">Email</span><span class="ct-v"><a href="mailto:vocalwelchallyn@gmail.com">vocalwelchallyn@gmail.com</a><button class="ct-copy" type="button" id="copy-email" aria-label="Copy email address"><span id="copy-label">Copy</span></button></span></li><li class="ct-l"><a href="../resume.pdf" type="application/pdf"><span class="ct-k">Résumé</span><span class="ct-v">resume.pdf<svg class="ct-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li class="ct-l"><a href="https://www.linkedin.com/in/wvocal"><span class="ct-k">LinkedIn</span><span class="ct-v">in/wvocal<svg class="ct-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li class="ct-l"><a href="https://github.com/wafvocal"><span class="ct-k">GitHub</span><span class="ct-v">wafvocal<svg class="ct-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li></ul>
 <dl class="ct-stats" hidden><div><dt>Contributions, last 12 months</dt><dd data-k="n"></dd></div><div><dt>Active days</dt><dd data-k="d"></dd></div><div><dt>Repositories</dt><dd data-k="r"></dd></div><div><dt>Last commit</dt><dd data-k="l"></dd></div></dl>
 </div>
-<!--COLOPHON:start--><div class="colophon"><div class="cl-g"><span class="cl-1">Welch Allyn Vocal, 2026</span><span class="cl-2">Data Science and Business Administration student, AIM and University of Houston</span></div><div class="cl-g"><span class="cl-1">Version 35</span><span class="cl-2">Updated <time datetime="2026-12-28">28 Dec 2026</time> · <a href="https://github.com/wafvocal/wafvocal.github.io">Site source</a><span class="cl-views" hidden> · <span data-views></span> views since <time datetime="2026-12-28">28 Dec 2026</time></span></span></div><span class="cl-acts"><a class="cl-top" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a><a class="totop cl-top" href="#top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to top</a></span></div><!--COLOPHON:end-->
+<!--COLOPHON:start--><div class="colophon"><div class="cl-g"><span class="cl-1">Welch Allyn Vocal, 2026</span><span class="cl-2">Data Science and Business Administration student<br>Asian Institute of Management and University of Houston</span></div><div class="cl-g"><span class="cl-1">Version 35</span><span class="cl-2">Updated <time datetime="2026-12-28">28 Dec 2026</time> · <a href="https://github.com/wafvocal/wafvocal.github.io">Site source</a><span class="cl-views" hidden> · <span data-views></span> views since <time datetime="2026-12-28">28 Dec 2026</time></span></span></div><span class="cl-acts"><a class="cl-top" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a><a class="totop cl-top" href="#top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to top</a></span></div><!--COLOPHON:end-->
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </footer>
@@ -99,11 +92,11 @@
 <ul class="pal-list" id="pal-list" role="listbox" aria-label="Results"></ul>
 <p class="pal-count" id="pal-count" aria-live="polite"></p>
 </dialog>
-<script src="../assets/js/figures.js?v=198"></script>
-<script src="../assets/js/site.js?v=198"></script>
-<script src="../assets/js/source.js?v=198" defer></script>
-<script src="../assets/js/tryit.js?v=198" defer></script>
-<script src="../assets/js/sign.js?v=198" defer></script>
+<script src="../assets/js/figures.js?v=199"></script>
+<script src="../assets/js/site.js?v=199"></script>
+<script src="../assets/js/source.js?v=199" defer></script>
+<script src="../assets/js/tryit.js?v=199" defer></script>
+<script src="../assets/js/sign.js?v=199" defer></script>
 <script>
 {
 const m=document.getElementById('menu-btn'),n=document.getElementById('nav-links');const S=o=>{m.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o)};

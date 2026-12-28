@@ -1675,3 +1675,24 @@ svg.fv-pic { width: min(1100px, 100%); }
 .tab-embed::before { content: "Loading the dashboard from Tableau Public…"; position: absolute; inset: 0; display: grid; place-items: center; font: 400 14px/1.4 var(--font-sans); color: var(--muted); }
 .tab-embed::before { padding: 0 var(--s4); text-align: center; }
 @media (max-width: 720px) { .try > .live-pages button { flex: 1 1 auto; min-width: 0; padding: 0 10px; font-size: 13px; } }
+/* Contact links: a four-cell index that matches the stats row below it. */
+.ct-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.ct-l { min-width: 0; border-left: 1px solid var(--line-2); }
+.ct-l:first-child { border-left: 0; }
+.ct-l > a, .ct-l--mail { display: flex; flex-direction: column; gap: 6px; padding: var(--s3) var(--s4); color: var(--ink); text-decoration: none; transition: background-color 160ms var(--ease); }
+.ct-l > a:hover, .ct-l > a:focus-visible { background: var(--surface); }
+.ct-k { font: 500 11px/1.2 var(--font-mono); color: var(--muted); letter-spacing: .02em; }
+.ct-v { display: flex; align-items: center; gap: var(--s2); font-size: 16px; font-weight: 500; min-width: 0; }
+.ct-v a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.ct-v a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ct-arr { width: 14px; height: 14px; flex: none; color: var(--muted); margin-left: auto; transition: transform 160ms var(--ease), color 160ms var(--ease); }
+.ct-l > a:hover .ct-arr { color: var(--accent); transform: translate(2px,-2px); }
+.ct-links .ct-copy { min-height: 0; margin-left: auto; padding: 4px 8px; border: 1px solid var(--line-2); border-radius: 6px; }
+@media (max-width: 760px) {
+  .ct-links { grid-template-columns: repeat(3, 1fr); }
+  .ct-l--mail { grid-column: 1 / -1; border-bottom: 1px solid var(--line-2); }
+  .ct-l:nth-child(2) { border-left: 0; }
+  .ct-l > a, .ct-l--mail { padding: var(--s3); }
+  .ct-v { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ct-arr { transition: none; } }
