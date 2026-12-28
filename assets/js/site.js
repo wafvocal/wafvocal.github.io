@@ -257,8 +257,8 @@ document.documentElement.classList.add("js");
   };
   const place = () => {
     const mt = metrics[m], i = Math.round(hand), v = mt.values[i];
-    const x = L + hand * (W - L - R) / (suites.length - 1), i0 = Math.floor(hand), i1 = Math.min(suites.length - 1, i0 + 1), f = hand - i0;
-    const y = Y(mt.values[i0].v) + (Y(mt.values[i1].v) - Y(mt.values[i0].v)) * f;
+    const x = L + hand * (W - L - R) / (suites.length - 1), i0 = Math.floor(hand), i1 = Math.min(suites.length - 1, i0 + 1), fr = hand - i0;
+    const y = Y(mt.values[i0].v) + (Y(mt.values[i1].v) - Y(mt.values[i0].v)) * fr;
     handle.setAttribute('cx', x); handle.setAttribute('cy', y);
     guide.setAttribute('x1', x); guide.setAttribute('x2', x); guide.setAttribute('y1', T); guide.setAttribute('y2', H - B);
     read.textContent = `${f(v.v)}%`;
