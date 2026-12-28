@@ -395,7 +395,7 @@ details.courses[open] summary::after { content: "×"; }
 .c-arc, .c-arc-hi { fill: none; stroke-width: 2.5; stroke-linecap: round; }
 .c-arc { stroke: var(--context); }
 .c-arc-hi { stroke: var(--accent); }
-.c-cell { fill: var(--line-2); }
+.c-cell { fill: none; stroke: var(--line-2); stroke-width: 1; }
 .c-big { font: 700 34px var(--font-display); font-stretch: 75%; fill: var(--ink); }
 .c-big--sm { font-size: 24px; }
 .c-zone { fill: var(--accent); opacity: 0.14; }

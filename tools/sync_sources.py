@@ -26,6 +26,7 @@ NOTEBOOKS = {  # file in source/: (repo, path, kind)
     "coursera-notebook.html": ("coursera-next-course-recommender", "main.html", "html"),
     "wikipedia-notebook.html": ("wikipedia-clickstream-referral-routes", "main.html", "html"),
     "address-notebook.html": ("ph-address-intelligence", "main.html", "html"),
+    "reddit-notebook.html": ("reddit-community-network", "main.ipynb", "ipynb"),
 }
 
 def fetch(repo, path):
@@ -71,6 +72,7 @@ def sync_notebooks():
                 nb = os.path.join(d, "nb.ipynb"); open(nb, "wb").write(data)
                 subprocess.run([sys.executable, "-m", "nbconvert", "--to", "html", "--output-dir", d, nb], check=True, capture_output=True)
                 data = open(os.path.join(d, "nb.html"), "rb").read()
+            data = data.replace(b'src="figures/', f'src="https://raw.githubusercontent.com/{OWNER}/{repo}/HEAD/figures/'.encode())
         dest = f"source/{out}"
         if same(dest, data):
             continue
