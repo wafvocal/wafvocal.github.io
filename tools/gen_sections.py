@@ -6,13 +6,13 @@ E = html.escape
 
 ITEMS = [("Wikipedia referral records", 2.48e9, "2.48B", "work/wikipedia-routes.html"),
          ("Ranked match player rows", 65.4e6, "65.4M", "work/deadlock-playstyles.html"),
-         ("Reddit user-subreddit interactions", 46.7e6, "46.7M", "work/reddit-bridges.html"),
+         ("Reddit comments and posts", 274e6, "274M", "work/reddit-bridges.html"),
          ("Converge ICT address records", 4e6, "4M+", "#j1"),
          ("Coursera reviews", 1.45e6, "1.45M", "work/coursera-recommender.html"),
          ("Novo Nordisk rows reconciled", 1e6, "1M+", "#j2"),
          ("Address benchmark addresses, per suite", 5e4, "50,000", "work/ph-address-intelligence.html")]
 
-SHORT = ["Wikipedia referrals", "Ranked match player rows", "Reddit interactions", "Converge address records", "Coursera reviews", "Novo Nordisk rows", "Benchmark addresses, per suite"]
+SHORT = ["Wikipedia referrals", "Ranked match player rows", "Reddit comments and posts", "Converge address records", "Coursera reviews", "Novo Nordisk rows", "Benchmark addresses, per suite"]
 
 def scale():
     """A compact block for the cover: one thin bar per dataset, log axis by default, switchable to linear."""
@@ -48,7 +48,8 @@ def timeline():
         ("Jan 2026", 3, "end", 1, "vis", "lead", "AIM Visionary term ends", None, None),
         ("Jan 2026", 4, "end", 1, "photo", "lead", "AIM Photography Club term ends", None, None),
         ("Mar 2026", 3, "start", 1, "ymca", "vol", "Student Volunteer, YMCA Makati NSTP 2", "10 Mar to 28 Apr 2026. The HUMSS cluster activity of a Senior High School Career Camp", "#volunteering"),
-        ("Mar 2026", 4, "start", 1, "proj", "proj", "Reddit community network", "A small group of users, 12.3% of the active ones, connects the communities", "work/reddit-bridges.html"),
+        ("Mar 2026", 4, "start", 1, "proj", "proj", "Reddit community network", "Pair project for the ACCeSs lab, later rebuilt as a study", "work/reddit-bridges.html"),
+        ("Dec 2026", 4, "commit", None, "proj", "proj", "Reddit co-membership network", "Five network backbones tested on next-month joins; version 1.0 released", "work/reddit-bridges.html"),
         ("Apr 2026", 3, "end", 1, "ymca", "vol", "NSTP 2 ends", None, None),
         ("May 2026", 4, "commit", None, "proj", "proj", "Pokélytics: predicting Pokémon team performance", "Team speed was the strongest signal, at 62% test accuracy", "work/pokemon-team-performance.html"),
         ("Jul 2026", 4, "commit", None, "proj", "proj", "Business location intelligence for MSMEs", "No reviewed location tool meets more than two of five site-selection needs", "work/location-intelligence.html"),

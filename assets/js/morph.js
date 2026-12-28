@@ -64,12 +64,11 @@
         o.fillStyle = DM; o.fillRect(x0, y, len, 8); o.fillStyle = CX; o.fillRect(x0, y, len * v / 100, 8);
       });
     },
-    // Reddit: four groups as circles with area proportional to share, bridge users highlighted
+    // Reddit: mean next-month join AUC by network version, cosine highlighted
     (o, w, h) => {
-      const sh = [[37.5, CX], [34.9, CX], [15.1, CX], [12.3, HI]], k = sh.reduce((a, [v]) => a + Math.sqrt(v / 37.5), 0), rmax = Math.min(h * 0.34, (w * 0.82) / (2 * k));
-      let x = w * 0.06; const base = h * 0.94;
-      sh.forEach(([v, c]) => { const r = rmax * Math.sqrt(v / 37.5); o.fillStyle = c; o.beginPath(); o.arc(x + r, base - r, r, 0, 7); o.fill(); x += 2 * r + w * 0.03; });
-      big(o, '12.3%', w * 0.95, h * 0.3, h * 0.22, HI, 'right');
+      const v = [0.829, 0.799, 0.797, 0.681, 0.674, 0.430], x0 = w * 0.06, x1 = w * 0.62, X = a => x0 + (x1 - x0) * (a - 0.4) / 0.5, gap = h * 0.8 / v.length;
+      v.forEach((a, i) => { const y = h * 0.12 + i * gap; o.fillStyle = DM; o.fillRect(x0, y - 1, X(a) - x0, 2); o.fillStyle = i ? CX : HI; o.beginPath(); o.arc(X(a), y, Math.min(gap * 0.3, w * 0.02), 0, 7); o.fill(); });
+      big(o, '0.829', w * 0.95, h * 0.3, h * 0.22, HI, 'right');
     },
     // Location intelligence: five needs across; the proposed platform first, then the five tools by how many needs they meet
     (o, w, h) => {
