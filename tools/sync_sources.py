@@ -27,6 +27,7 @@ NOTEBOOKS = {  # file in source/: (repo, path, kind)
     "wikipedia-notebook.html": ("wikipedia-clickstream-referral-routes", "main.html", "html"),
     "address-notebook.html": ("ph-address-intelligence", "main.html", "html"),
     "reddit-notebook.html": ("reddit-community-network", "main.ipynb", "ipynb"),
+    "pokemon-notebook.html": ("Data-Colloquium-LT-8", "main.ipynb", "ipynb"),
 }
 
 def fetch(repo, path):

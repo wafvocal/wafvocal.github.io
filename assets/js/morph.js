@@ -51,18 +51,12 @@
       o.fillStyle = DM; o.fillRect(x0, h * 0.86, w * 0.84, 4);
       big(o, '0.7', w * 0.95, h * 0.78, h * 0.3, HI, 'right');
     },
-    // Pokémon: recall as a ring; F1, accuracy and precision as labeled bars on one 0 to 100% track, so they read
-    // as scores to compare, not as groups
+    // Pokémon: six models' mean accuracy as dots against the dashed usefulness bar
     (o, w, h) => {
-      const ring = (cx, cy, r, th, v, c) => { o.lineWidth = th; o.strokeStyle = DM; o.beginPath(); o.arc(cx, cy, r, 0, 7); o.stroke(); o.strokeStyle = c; o.beginPath(); o.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * v / 100); o.stroke(); };
-      const R = h * 0.34; ring(w * 0.25, h * 0.5, R, 18, 66, HI);
-      big(o, '66%', w * 0.25, h * 0.5 + R * 0.28, R * 0.8, HI, 'center');
-      const x0 = w * 0.56, len = w * 0.4;
-      [['F1', 63], ['ACC', 62], ['PREC', 60]].forEach(([k, v], i) => {
-        const y = h * (0.3 + i * 0.25);
-        big(o, `${k} ${v}`, x0, y - h * 0.035, h * 0.11, CX);
-        o.fillStyle = DM; o.fillRect(x0, y, len, 8); o.fillStyle = CX; o.fillRect(x0, y, len * v / 100, 8);
-      });
+      const v = [0.6222, 0.6193, 0.599, 0.5983, 0.595, 0.5923], x0 = w * 0.06, x1 = w * 0.62, X = a => x0 + (x1 - x0) * (a - 0.58) / 0.06, gap = h * 0.8 / v.length;
+      o.fillStyle = DM; o.fillRect(X(0.625) - 1, h * 0.06, 2, h * 0.86);
+      v.forEach((a, i) => { const y = h * 0.12 + i * gap; o.fillStyle = DM; o.fillRect(x0, y - 1, X(a) - x0, 2); o.fillStyle = i ? CX : HI; o.beginPath(); o.arc(X(a), y, Math.min(gap * 0.3, w * 0.02), 0, 7); o.fill(); });
+      big(o, '62.2%', w * 0.95, h * 0.3, h * 0.22, HI, 'right');
     },
     // Reddit: mean next-month join AUC by network version, cosine highlighted
     (o, w, h) => {

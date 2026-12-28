@@ -8,7 +8,7 @@
   /* Pokélytics: average team speed against win rate; select a speed range by dragging or with two sliders. */
   const scatter = (root, cfg) => {
     const svg = root.querySelector('.try-svg'), a = root.querySelector('.try-a'), b = root.querySelector('.try-b'), out = root.querySelector('.try-out');
-    const X0 = 35, X1 = 115, L = 44, R = 12, T = 12, B = 34;
+    const X0 = 35, X1 = 120, L = 44, R = 12, T = 12, B = 34;
     const all = cfg.pts.filter(p => p[1] >= cfg.cut).length / cfg.pts.length * 100;
     let W = 720, H = 300, x, y, inv, band, dots = [];
     // Drawn at the plot's real width, so labels keep their size on a phone and the plot keeps its height.
@@ -17,7 +17,7 @@
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.replaceChildren();
       x = v => L + (v - X0) / (X1 - X0) * (W - L - R); y = v => T + (1 - v) * (H - T - B); inv = px => X0 + (px - L) / (W - L - R) * (X1 - X0);
       const step = W < 560 ? 20 : 10;
-      for (let v = 40; v <= 110; v += step) { svg.append(el('line', { class: 'try-grid', x1: x(v), x2: x(v), y1: T, y2: H - B })); const t = el('text', { class: 'try-tick', x: x(v), y: H - B + 18, 'text-anchor': 'middle' }); t.textContent = v; svg.append(t); }
+      for (let v = 40; v <= 120; v += step) { svg.append(el('line', { class: 'try-grid', x1: x(v), x2: x(v), y1: T, y2: H - B })); const t = el('text', { class: 'try-tick', x: x(v), y: H - B + 18, 'text-anchor': 'middle' }); t.textContent = v; svg.append(t); }
       [0, 0.25, 0.5, 0.75, 1].forEach(v => { const t = el('text', { class: 'try-tick', x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }); t.textContent = Math.round(v * 100) + '%'; svg.append(t); });
       const xl = el('text', { class: 'try-axis', x: W - R, y: H - 2, 'text-anchor': 'end' }); xl.textContent = 'Average base speed of the team →'; svg.append(xl);
       svg.append(el('line', { class: 'try-cut', x1: L, x2: W - R, y1: y(cfg.cut), y2: y(cfg.cut) }));
