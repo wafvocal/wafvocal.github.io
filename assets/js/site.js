@@ -1046,3 +1046,11 @@ document.querySelectorAll('a.totop').forEach(a => a.addEventListener('click', e 
     });
   });
 })();
+// View count: GoatCounter's public site total, shown in the footer once it loads.
+{
+  const v = document.querySelector('.cl-views');
+  if (v) fetch('https://wafvocal.goatcounter.com/counter/TOTAL.json')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { v.querySelector('[data-views]').textContent = d.count; v.hidden = false; })
+    .catch(() => {});
+}
