@@ -1695,3 +1695,59 @@ svg.fv-pic { width: min(1100px, 100%); }
 @media (max-width: 560px) {
   .ct-mail2 { flex-basis: 100%; justify-content: center; border: 0; height: 40px; padding: 0; }
 }
+/* Reading room skin (2 Jan 2027): the owner's chosen colours, type, top bar and soft corners, applied to the live layout.
+   Tokens follow lab v3/DESIGN.md: Hanken Grotesk at 400 to 500 for headings, no divider lines, tinted panels, 18px corners. */
+:root {
+  --paper: #131416; --surface: #1b1c1f; --surface-2: #232428;
+  --ink: #ececea; --ink-2: #b6b6b2; --muted: #8d8d88;
+  --line: transparent; --line-2: rgb(236 236 234 / 0.14);
+  --accent: #6aa5f2; --accent-ink: #131416; --highlight: #f47230;
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --radius: 18px; --r-in: 12px; --r-pill: 999px;
+  --shadow-sheet: none;
+}
+:root[data-theme="light"] {
+  --paper: #f5f6f7; --surface: #ffffff; --surface-2: #eceef1;
+  --ink: #18191b; --ink-2: #404247; --muted: #63666c;
+  --line: transparent; --line-2: rgb(24 25 27 / 0.16);
+  --accent: #1b64be; --accent-ink: #ffffff; --highlight: #c2410c; --context: #9a9da3;
+}
+body { font-family: var(--font-sans); }
+
+/* headings: medium weight, sentence case, normal width */
+h1, h2, h3, h4, .display, .sec-title, .figs b, .tldr b, .c-big, .scrub-read b, .sc-tag-v, .act-tot b, .ct-mark text, .next-title {
+  font-weight: 500; font-stretch: normal; text-transform: none;
+}
+.display { letter-spacing: -0.03em; }
+.wordmark { font-size: min(150px, calc((100vw - 2 * var(--gutter)) / 9.4), 17vh); line-height: 1.02; }
+.sec-title { letter-spacing: -0.015em; }
+
+/* top bar: a plain solid bar; the floating pill keeps the same look */
+.top, .top.scrolled, .case-page .top, .top.pill { background: var(--paper); border-bottom-color: transparent; }
+.top.pill .wrap { max-width: var(--container); margin-top: 0; min-height: 60px; padding-inline: var(--gutter); border: 0; border-radius: 0; background: none; backdrop-filter: none; box-shadow: none; }
+.top.pill .progress { left: 0; width: 100%; transform: none; border-radius: 0; }
+.home { font-weight: 500; font-size: 16px; }
+.links a { font-size: 15px; font-weight: 400; }
+.iconbtn { border: 0; border-radius: var(--r-pill); background: var(--surface); }
+.iconbtn:hover { background: var(--surface-2); }
+.searchbtn { padding: 0 var(--s2) 0 var(--s3); }
+.kbd { border: 0; background: var(--surface-2); border-radius: var(--r-pill); }
+
+/* soft corners and tinted panels instead of outlines */
+.btn, .linkbtn, .menu-btn { border-radius: var(--r-pill); }
+.viewer, .proj, .job, .act-plate, .skill-panel, .tldr > li, .cfig, .rel > li, .repo-card, .case-role, .fsrc, .src-view, .next, .ct, .edu-card, .lead-card { border-radius: var(--radius); }
+.proj, .job, .viewer, .tldr > li, .cfig, .case-role { border-color: transparent; }
+.case-role { border-left: 0; }
+.kbd, .chip, .tag, .pf-chip { border-radius: var(--r-pill); }
+body::before { content: none; }
+
+/* remaining dividers go; outlined controls become tinted pills */
+.name-row, .facts, .mini-scale, .sk-g, .wordmark { border-color: transparent !important; }
+.hello.dict, .proj-role { border-left: 0 !important; padding-left: 0; }
+.pf-chip, .cg-chip, .seg, .ct-mail2, .ct-ico, .totop, .cl-top { border-color: transparent !important; background: var(--surface); border-radius: var(--r-pill); }
+.pf-chip[aria-pressed="true"], .cg-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* stacked project cards keep a soft cue instead of a heavy drop shadow; contact band loses its top rule */
+:root { --shadow-pop: 0 -10px 28px -14px rgb(0 0 0 / 0.45); }
+:root[data-theme="light"] { --shadow-pop: 0 -10px 28px -16px rgb(24 25 27 / 0.14); }
+.contact { border-top-color: transparent; }
